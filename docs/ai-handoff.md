@@ -1,0 +1,149 @@
+# AI Handover — Nirog (v1)
+
+> **Purpose:** orientation for the next coding agent. Snapshot taken 2026-12-17.
+> **This file is not a decision record.** The governing sources are `../AGENTS.md`
+> (rules, wins on conflict) and the documents linked below. Do not duplicate,
+> reinterpret or "improve" those documents from this handover; reference them.
+
+---
+
+## 1. Current stage
+
+**Docs + client app shell, OP-001…OP-007 complete (2026-12-17).** One Git
+repository at the root holds `AGENTS.md`, `docs/`, and both packages with
+installed dependencies, lockfiles and pinned versions. The client has a minimal
+layout/fonts/home page; the server still has no `.ts` files. The owner makes all
+commits (target: 32 total). OP-006 resolved UD-06.
+
+Release target: live demo on Vercel for both packages (two projects) by 2026-12-22,
+with both public GitHub repositories and the submission credentials documented.
+
+---
+
+## 2. Approved decisions and technology (summary with references)
+
+| Topic | Decision | Source of truth |
+| --- | --- | --- |
+| Shape | Two independent packages `client/` and `server/`; no monorepo tooling; HTTP only between them. | `../AGENTS.md` §3.1, ADR-001 |
+| Frontend | Next.js App Router + TypeScript + Tailwind CSS v4; emerald/lime tokens plus semantic status colors. | `../AGENTS.md` §2, §8 decision 8 |
+| Backend | Standalone Express REST API, TypeScript; four-file modules (`model`, `service`, `controller`, `routes`); `app.ts` exports app, `server.ts` listens. | `../AGENTS.md` §3.2/§3.3, ADR-001 |
+| Data | MongoDB Atlas; native `mongodb` driver + typed interfaces + `express-validator`. No package installed yet. | ADR-002 (Accepted), `database-design.md` |
+| Auth | **BetterAuth only**, mounted on the Express server at `/api/auth/*`; its session/JWT is the token; no second JWT system. Three roles on the user record. | ADR-003 (amended OP-003), `architecture.md` §2 |
+| Roles | Role chosen at signup (`patient` / `operator`); `admin` never self-registered; operator starts unverified until admin approval. | ADR-004 |
+| API | REST plural nouns; `{ data, meta }` / `{ error: { code, message } }`; `401`/`403`/`409`/`422`; no stack traces. | `../AGENTS.md` §3.6 |
+| Concurrency | Unique compound index `(doctorId, date, startTime)` partial on `status: "Confirmed"` → `409`. | `../AGENTS.md` §3.7, ADR-002 |
+| UI rules | Sonner/toast only — never `alert()`/`confirm()`/`prompt()`; no Lorem Ipsum; realistic medical content. | `../AGENTS.md` §5 |
+| Security scope | Assignment-level only; no CSRF tokens, rate limits, `helmet`, CSP, or extra auth layers. | `../AGENTS.md` §5 |
+| Optional features | Theme toggle, PDF invoice, wishlist are out of v1 unless owner adds them. | `../AGENTS.md` §1 |
+
+---
+
+## 3. Completed work
+
+- Root `AGENTS.md` — governing rules, stack, architecture, docs-first, security
+  scope, anti-overengineering, incremental approval protocol.
+- `docs/README.md` — living index with statuses and open-decision register.
+- `docs/PRD.md` (OP-001) — stable FR-01…FR-44, NFR-01…NFR-10, BR-01…BR-10,
+  AC-01…AC-29, assumptions, resolved/open decisions.
+- `docs/project-scope.md` (OP-001) — MVP boundary, credential-dependent items,
+  optional/out-of-scope, priorities, dependencies, ambiguity register, cut list.
+- `docs/adr/ADR-002` — Accepted by owner (OP-002); resolves UD-02.
+- `docs/database-design.md` (OP-002) — collections, fields, indexes (including
+  the partial unique slot index), date model, aggregation shape, OD-01…OD-05.
+- `docs/adr/ADR-003` — amended by OP-003: UD-01 resolved, BetterAuth on Express.
+- `docs/architecture.md` (OP-003) — system shape, module boundaries, request
+  flows, integration points, deployment topology, trade-offs. Vercel for both packages.
+- `docs/ui-ux-plan.md` (OP-004) — sitemap, page inventory, navbar/footer states,
+  wireframes, component inventory, emerald/lime tokens + semantic status colors.
+- OP-005 config skeletons: root `.gitignore`; `client/` package.json, tsconfig,
+  next.config.ts, postcss/eslint configs, `.env.example`, Tailwind token
+  `globals.css`; `server/` package.json, tsconfigs, eslint config, `.env.example`;
+  `.gitkeep` placeholders for the agreed module folders. No installs, no app code.
+- OP-006 — `npm install` in both packages, two lockfiles, exact versions pinned
+  in both manifests (UD-06 resolved). Node v24.14.0, npm 11.9.0.
+- OP-007 — client `layout.tsx` with `next/font` (Manrope display + Public Sans
+  body), `globals.css` tokens wired, minimal `page.tsx`. `build` + `typecheck` pass.
+- Owner decision (2026-12-17): **one repository, owner makes all commits**. The
+  two nested `.git` folders were removed and one root repo initialized.
+- OP-008 — static Navbar + Footer (text wordmark only, no icon mark) mounted in
+  `layout.tsx`; `build`, `lint`, `typecheck` pass.
+- Owner decision (2026-12-17): product renamed **Nirog**; code, Tailwind tokens,
+  package names, lockfiles and all docs updated. No `caresync` text remains.
+- OP-009 — hero with remote Unsplash photo (host allow-listed in
+  `next.config.ts`), centered search form, one `motion` entrance respecting
+  reduced motion; navbar gained a search icon, active-link underline and a
+  CSS-only department hover panel. `build`, `lint`, `typecheck` pass.
+- `docs/adr/README.md` — ADR format and index.
+- `docs/adr/ADR-001` — two packages + modular server (Accepted).
+- `docs/adr/ADR-002` — data layer and validation (Proposed, needs approval).
+- `docs/adr/ADR-003` — BetterAuth only (Accepted; mounting location open).
+- `docs/adr/ADR-004` — role model + doctor verification (Accepted).
+- `docs/commands/prepare-question.md` — compact-context command for another LLM.
+
+---
+
+## 4. Pending work
+
+All application work is open. Planning docs listed as *Planned* in
+`docs/README.md` are created as work begins, not all at once: PRD, scope,
+user flows, API specification,
+roadmap, backlog, traceability, getting-started, testing, and per-operation specs.
+
+Feature work: auth, doctor discovery, slots + appointments, payments, dashboards,
+aggregations, AI assistant, profile/contact, deployment, READMEs, seeds, commits.
+
+---
+
+## 5. Unresolved decisions and known issues
+
+| Item | Status / handling |
+| --- | --- |
+| UD-01 — BetterAuth mount point (Express vs Next.js client) | **Resolved (OP-003):** Express server; ADR-003 amended. |
+| UD-02 — Native driver vs Mongoose; validation approach | **Resolved (OP-002):** native driver + `express-validator`; ADR-002 Accepted. |
+| UD-03 — Payment gateway | SSLCommerz sandbox vs Stripe; keep a swappable module, decide before the payment operation. |
+| UD-04 — AI provider SDK | Gemini / OpenAI / Vercel AI / Anthropic; env key stays generic until decided. |
+| UD-05 — Component kit and test tooling | shadcn / Hero UI / DaisyUI; no test runner without approval. |
+| UD-06 — Exact versions | **Resolved (OP-006):** pinned in both manifests + lockfiles. |
+| UD-07 — Google OAuth | Attempt or document as a gap? Owner decision before the auth operation (PRD FR-03). |
+| Commit counts | **32 meaningful commits total in the one repo**, made by the owner. Progress: 0 (no commits in the root repo yet). Do not batch at the end. |
+
+---
+
+## 6. Exact next operation (not yet approved)
+
+**Next operation proposed: `OP-010 — Browse by Department cards (static)`.**
+Scope: add a section under the hero with six equal-height cards (Cardiology,
+Neurology, Pediatrics, Dermatology, Orthopedics, General Medicine) using the
+Lucide icons already installed and the emerald/lime tokens. Links go to the
+departments page anchors. No API calls, no new dependency.
+Completion criteria: client `build`, `lint`, `typecheck` pass. The owner commits
+the change. **Do not start without explicit owner instruction.**
+
+After that, each operation follows: **PLAN → WAIT FOR APPROVAL → IMPLEMENT ONE
+OPERATION → EXPLAIN → VERIFY → WAIT FOR NEXT APPROVAL** (`../AGENTS.md` §9).
+
+---
+
+## 7. Constraints every agent must follow
+
+1. **Docs-first and same-change.** Spec in `docs/` before non-trivial code;
+   docs updated in the same change. `AGENTS.md` wins on conflict.
+2. **No unilateral decisions.** Scope, dependencies, API/data-model/security
+   changes and framework/driver switches need an ADR and explicit owner approval.
+3. **Do not scaffold, install, or implement yet** beyond the approved docs.
+4. **One operation per response.** Never implement two operations together.
+5. **No dependencies without justification** (problem, why existing tools fail,
+   footprint, reuse). One tool per job; prefer boring technology; delete dead code.
+6. **Server structure** as in ADR-001; business rules in services, DB access in
+   model/service, no generic `utils/` dumping ground.
+7. **Security is assignment-scoped** (`AGENTS.md` §5): BetterAuth roles checked
+   server-side, derived identity, env-only secrets, generic errors, toast-only UI.
+   Do not add untaught security layers.
+8. **Never use browser `alert()`, `confirm()`, or `prompt()`**; no Lorem Ipsum.
+9. **Testing:** no runner chosen; typecheck/build + manual smoke per operation;
+   final checks for 401/403, slot collision, payment callbacks, private-route refresh.
+10. **Keep docs useful, not ceremonial** — short, concrete, example-driven;
+    reference the PRD/ADRs instead of copying them.
+11. **Environment note:** workspace is Windows at
+    `C:\Users\mahfu\Desktop\MERN\Programming Hero\nirog`; the directory is not
+    yet a Git repository.

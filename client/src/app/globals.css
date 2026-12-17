@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Design tokens — emerald/lime palette approved by the owner.
+   Status colors are status-only and are never used as brand accents. */
+@theme {
+  --color-nirog-bg: #f5faf6;
+  --color-nirog-primary: #18794e;
+  --color-nirog-mint: #ddf4e5;
+  --color-nirog-ink: #101b16;
+  --color-nirog-dark: #101b16;
+  --color-nirog-surface: #1a2a21;
+  --color-nirog-lime: #69d69b;
+  --color-nirog-forest: #203d30;
+  --color-nirog-border-dark: #24372d;
+
+  --color-status-pending: #f59e0b;
+  --color-status-progress: #b45309;
+  --color-status-confirmed: #2563eb;
+  --color-status-completed: #18794e;
+  --color-status-cancelled: #dc2626;
+
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-sans);
+
+  --text-caption: 0.75rem;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-title: 1.25rem;
+  --text-section: 1.5rem;
+  --text-page: 2rem;
+  --text-hero: 2.5rem;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-nirog-bg);
+    color: var(--color-nirog-ink);
+    font-family: var(--font-sans);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
