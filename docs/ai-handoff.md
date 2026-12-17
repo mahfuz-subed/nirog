@@ -73,6 +73,8 @@ with both public GitHub repositories and the submission credentials documented.
   `next.config.ts`), centered search form, one `motion` entrance respecting
   reduced motion; navbar gained a search icon, active-link underline and a
   CSS-only department hover panel. `build`, `lint`, `typecheck` pass.
+  Owner then removed the navbar search icon (kept Login/Register and the
+  underline + hover panel).
 - `docs/adr/README.md` — ADR format and index.
 - `docs/adr/ADR-001` — two packages + modular server (Accepted).
 - `docs/adr/ADR-002` — data layer and validation (Proposed, needs approval).
@@ -111,13 +113,18 @@ aggregations, AI assistant, profile/contact, deployment, READMEs, seeds, commits
 
 ## 6. Exact next operation (not yet approved)
 
-**Next operation proposed: `OP-010 — Browse by Department cards (static)`.**
-Scope: add a section under the hero with six equal-height cards (Cardiology,
-Neurology, Pediatrics, Dermatology, Orthopedics, General Medicine) using the
-Lucide icons already installed and the emerald/lime tokens. Links go to the
-departments page anchors. No API calls, no new dependency.
-Completion criteria: client `build`, `lint`, `typecheck` pass. The owner commits
-the change. **Do not start without explicit owner instruction.**
+**Next feature split into micro-operations — approve ONE at a time:**
+- `OP-010` — Department section shell: `<section>` + heading only, mounted under
+  the hero. No cards, no data. **Complete (build/lint/typecheck pass).**
+- `OP-011` — Department card component: one reusable card (icon + name + link).
+  **Complete (build/lint/typecheck pass).**
+- `OP-012` — Department data array and render six cards in the section.
+  **Complete (build/lint/typecheck pass).**
+- `OP-013` — Equal-height responsive grid styling for the six cards.
+  **Complete (build/lint/typecheck pass).**
+
+Each step: client `build`, `lint`, `typecheck` pass; the owner commits.
+**Do not start any step without explicit owner instruction naming it.**
 
 After that, each operation follows: **PLAN → WAIT FOR APPROVAL → IMPLEMENT ONE
 OPERATION → EXPLAIN → VERIFY → WAIT FOR NEXT APPROVAL** (`../AGENTS.md` §9).
@@ -144,6 +151,9 @@ OPERATION → EXPLAIN → VERIFY → WAIT FOR NEXT APPROVAL** (`../AGENTS.md` §
    final checks for 401/403, slot collision, payment callbacks, private-route refresh.
 10. **Keep docs useful, not ceremonial** — short, concrete, example-driven;
     reference the PRD/ADRs instead of copying them.
-11. **Environment note:** workspace is Windows at
+11. **Micro-operations:** one component or one behavior per operation; list the
+    breakdown and get approval for each step (`../AGENTS.md` incremental rules
+    11–13). Approval of a feature is not approval of its steps.
+12. **Environment note:** workspace is Windows at
     `C:\Users\mahfu\Desktop\MERN\Programming Hero\nirog`; the directory is not
     yet a Git repository.

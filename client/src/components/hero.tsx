@@ -1,7 +1,9 @@
 "use client";
 
+import type { FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
@@ -38,15 +40,15 @@ export function Hero() {
           {...entrance}
           className="font-display text-hero font-bold leading-tight tracking-tight text-white sm:text-5xl"
         >
-          The right specialist, right when you need them
+          The right specialists, right when you need them
         </motion.h1>
 
         <motion.p
           {...entrance}
           className="mx-auto mt-5 max-w-2xl text-body text-white/85"
         >
-          Search verified doctors, see real availability, and book a consultation
-          in minutes.
+          Search verified doctors, see real availability, and book a
+          consultation in minutes.
         </motion.p>
 
         <motion.form

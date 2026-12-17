@@ -304,6 +304,14 @@ understandable and reviewable.
 8. Do not generate large bundles of code or unnecessary abstractions.
 9. Prefer simple, readable, maintainable solutions over clever code.
 10. Do not skip steps, even if they seem straightforward.
+11. **An operation changes one component or one behavior.** A hero image, a
+    search form, an animation, and a navbar change are four operations — never
+    one. If a request spans more than one, split it into micro-operations and
+    list them before any code is written.
+12. Show the micro-operation breakdown and get explicit approval for **each**
+    step. Approval of a parent feature is not approval of its steps.
+13. Never bundle a follow-up into the same response — finish, explain, verify,
+    and wait.
 
 ### Learning Rules
 - Explain concepts before using unfamiliar patterns.
@@ -320,3 +328,5 @@ Use this cycle:
 
 My approval applies only to the current operation.
 Never interpret it as permission to complete the entire feature.
+If a feature needs several steps, list the micro-operations first, then approve
+and implement them **one at a time** — never together.

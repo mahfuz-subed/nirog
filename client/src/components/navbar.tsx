@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search } from "lucide-react";
 
 const links = [
   { href: "/", label: "Home" },
@@ -91,14 +90,7 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <Link
-            href="/doctors"
-            aria-label="Search specialists"
-            className="rounded-md p-2 text-nirog-primary transition-colors hover:bg-nirog-mint"
-          >
-            <Search size={18} strokeWidth={1.8} aria-hidden="true" />
-          </Link>
+        <div className="hidden items-center gap-2 md:flex">
           <Link
             href="/login"
             className="rounded-md border border-nirog-primary px-4 py-2 text-small font-medium text-nirog-primary transition-colors hover:bg-nirog-mint"
