@@ -11,7 +11,22 @@ const heroImage =
   "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1920&q=80";
 
 export function Hero() {
+  const router = useRouter();
   const reducedMotion = useReducedMotion();
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const params = new URLSearchParams();
+    const specialty = String(data.get("specialty") ?? "").trim();
+    const city = String(data.get("city") ?? "").trim();
+
+    if (specialty) params.set("specialty", specialty);
+    if (city) params.set("city", city);
+
+    const query = params.toString();
+    router.push(query ? `/doctors?${query}` : "/doctors");
+  };
 
   const entrance = reducedMotion
     ? {}
@@ -53,7 +68,7 @@ export function Hero() {
 
         <motion.form
           {...entrance}
-          onSubmit={(event) => event.preventDefault()}
+          onSubmit={handleSubmit}
           className="mt-9 grid gap-3 rounded-lg bg-white p-3 text-left shadow-lg sm:grid-cols-[1fr_1fr_auto]"
         >
           <div>

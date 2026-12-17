@@ -122,9 +122,69 @@ aggregations, AI assistant, profile/contact, deployment, READMEs, seeds, commits
   **Complete (build/lint/typecheck pass).**
 - `OP-013` — Equal-height responsive grid styling for the six cards.
   **Complete (build/lint/typecheck pass).**
+- `OP-014` — Hero search submit wiring: reads the two fields and pushes to
+  `/doctors?specialty=…&city=…`. **Complete (build/lint/typecheck pass).**
 
 Each step: client `build`, `lint`, `typecheck` pass; the owner commits.
-**Do not start any step without explicit owner instruction naming it.**
+All micro-operations planned for 2026-12-17 are done.
+
+## Day 18 split — auth + doctor discovery (owner requested 2026-12-17)
+
+One component or one behavior per step. Approve and implement **one at a time**.
+This is a backlog, not a promise that all steps fit in one day.
+
+### A. Server foundation
+| ID | Step |
+| --- | --- |
+| S-01 | `server/src/config/env.ts` — parse env vars once at startup |
+| S-02 | `server/src/db/mongo.ts` — MongoDB connect/close helper |
+| S-03 | `server/src/middlewares/error.ts` — error envelope + `409` mapping |
+| S-04 | `server/src/app.ts` — Express app, CORS, JSON, `/api/health` |
+| S-05 | `server/src/server.ts` — `listen()` only |
+
+### B. Authentication
+| ID | Step |
+| --- | --- |
+| S-06 | BetterAuth instance + MongoDB adapter + role fields (`auth.model.ts`) |
+| S-07 | Mount `/api/auth/*` on the Express app |
+| S-08 | `middlewares/session.ts` — read session server-side |
+| S-09 | `middlewares/require-role.ts` — `401` / `403` |
+| C-01 | `client/src/api/auth.ts` — browser authClient config |
+| C-02 | `/login` page + sign-in behavior |
+| C-03 | `/register` page + role selection + sign-up |
+| C-04 | Client session hook |
+| C-05 | Navbar authenticated dropdown |
+| C-06 | Toast provider (add Sonner, pinned) |
+| C-07 | Logout behavior + toast |
+
+### C. Doctor profile + verification
+| ID | Step |
+| --- | --- |
+| S-10 | Doctor model + indexes |
+| S-11 | Doctor profile service (upsert own profile) |
+| S-12 | Operator profile endpoints (`GET/PATCH /api/doctors/me`) |
+| S-13 | Admin verification endpoint (list pending, approve/reject) |
+
+### D. Discovery — Challenge 4
+| ID | Step |
+| --- | --- |
+| S-14 | Compound filter + sort in doctor service |
+| S-15 | Server-side `.skip()`/`.limit()` + `meta` |
+| S-16 | `GET /api/doctors` route |
+| C-08 | `client/src/api/doctors.ts` |
+| C-09 | `/doctors` page shell |
+| C-10 | DoctorCard component |
+| C-11 | Filter controls UI |
+| C-12 | Results grid + pagination wiring |
+
+### E. Demo data
+| ID | Step |
+| --- | --- |
+| S-17 | Seed script: three demo accounts + realistic verified doctors |
+
+**Prerequisites before starting:** `MONGODB_URI` and `BETTER_AUTH_SECRET` values,
+a decision on UD-07 (Google OAuth), a decision on UD-05 (component kit), and
+approval to add the Sonner dependency at C-06.
 
 After that, each operation follows: **PLAN → WAIT FOR APPROVAL → IMPLEMENT ONE
 OPERATION → EXPLAIN → VERIFY → WAIT FOR NEXT APPROVAL** (`../AGENTS.md` §9).
