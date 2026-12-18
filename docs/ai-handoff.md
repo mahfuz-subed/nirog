@@ -139,8 +139,8 @@ This is a backlog, not a promise that all steps fit in one day.
 | S-01 | `server/src/config/env.ts` — parse env vars once at startup. **Complete (typecheck/lint pass).** |
 | S-02 | `server/src/db/mongo.ts` — MongoDB connect/close helper. **Complete (typecheck/lint/build pass).** |
 | S-03 | `server/src/middlewares/error.ts` — error envelope + `409` mapping. **Complete (typecheck/lint/build pass).** |
-| S-04 | `server/src/app.ts` — Express app, CORS, JSON, `/api/health` |
-| S-05 | `server/src/server.ts` — `listen()` only |
+| S-04 | `server/src/app.ts` — Express app, CORS, JSON, `/api/health`. **Complete (typecheck/lint/build pass).** |
+| S-05 | `server/src/server.ts` — `listen()` only. **Complete (typecheck/lint/build pass).** |
 
 ### B. Authentication
 | ID | Step |
