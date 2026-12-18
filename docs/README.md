@@ -11,7 +11,7 @@ Nirog — documentation + client app shell, OP-001…OP-008 complete (synced 202
 **One Git repository at the root** holds `AGENTS.md`, this `docs/` tree, and the
 `client/` and `server/` packages with installed dependencies, lockfiles and
 pinned versions. The client has a layout with fonts, Navbar/Footer and a hero
-with search bar; the server has no `.ts` files yet. The owner makes all commits. Docs added: PRD + scope
+with search bar; the server has its env config module (S-01). The owner makes all commits. Docs added: PRD + scope
 (OP-001), database design (OP-002), architecture (OP-003), UI/UX plan (OP-004).
 Remaining planning documents below are created **as work begins** — do not
 generate them all at once or fill them with placeholders.

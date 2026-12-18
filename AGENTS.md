@@ -70,8 +70,8 @@ and no unnecessary dependency was added.
 holds `AGENTS.md`, `docs/`, and the `client/` and `server/` packages with
 installed dependencies, pinned versions, and lockfiles. The client has a root
 layout with fonts, Navbar/Footer, and a home page with a hero image and search
-bar (`build` passes); the server has no `.ts` files yet. **The owner makes all
-commits — agents never commit.**
+bar (`build` passes); the server has its env config and Mongo helper (S-01/02).
+**The owner makes all commits — agents never commit.**
 Implement only after the owner approves the relevant operation.
 
 ---
@@ -136,6 +136,8 @@ server/src/
 - Types/interfaces `PascalCase`; variables/functions `camelCase`; constants
   `UPPER_SNAKE_CASE`; booleans `isX` / `hasX` / `canX`.
 - No default exports except where the framework requires them. Named exports elsewhere.
+- Server uses NodeNext ESM: relative imports carry a `.js` extension even when
+  the source file is `.ts` (e.g. `../config/env.js`).
 - TypeScript `strict: true` both sides. No `any`, no `@ts-ignore`, no
   commented-out code, no `console.log` in committed code.
 - One formatter, configured in the repo. Formatting is not a debate.
