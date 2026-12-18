@@ -149,7 +149,7 @@ This is a backlog, not a promise that all steps fit in one day.
 | --- | --- |
 | S-06 | BetterAuth instance + MongoDB adapter + role fields (`auth.model.ts`). **Complete (typecheck/lint/build pass).** Google enabled; all signups default to `patient` except explicit `operator`. |
 | S-07 | Mount `/api/auth/*` on the Express app. **Complete (typecheck/lint/build + runtime smoke pass):** health 200, auth route 200. Local `PORT` in owner's `.env` is 5000. |
-| S-08 | `middlewares/session.ts` — read session server-side |
+| S-08 | `middlewares/session.ts` — read session server-side. **Complete (typecheck/lint/build pass).** Stores `session`/`user` in `res.locals`; not mounted yet. |
 | S-09 | `middlewares/require-role.ts` — `401` / `403` |
 | C-01 | `client/src/api/auth.ts` — browser authClient config |
 | C-02 | `/login` page + sign-in behavior |
