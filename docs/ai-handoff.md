@@ -106,7 +106,7 @@ aggregations, AI assistant, profile/contact, deployment, READMEs, seeds, commits
 | UD-04 — AI provider SDK | Gemini / OpenAI / Vercel AI / Anthropic; env key stays generic until decided. |
 | UD-05 — Component kit and test tooling | shadcn / Hero UI / DaisyUI; no test runner without approval. |
 | UD-06 — Exact versions | **Resolved (OP-006):** pinned in both manifests + lockfiles. |
-| UD-07 — Google OAuth | Attempt or document as a gap? Owner decision before the auth operation (PRD FR-03). |
+| UD-07 — Google OAuth | **Resolved (S-06):** credentials supplied by owner; Google provider enabled. Google signups default to `patient`. |
 | Commit counts | **32 meaningful commits total in the one repo**, made by the owner. Progress: 0 (no commits in the root repo yet). Do not batch at the end. |
 
 ---
@@ -139,13 +139,15 @@ This is a backlog, not a promise that all steps fit in one day.
 | S-01 | `server/src/config/env.ts` — parse env vars once at startup. **Complete (typecheck/lint pass).** |
 | S-02 | `server/src/db/mongo.ts` — MongoDB connect/close helper. **Complete (typecheck/lint/build pass).** |
 | S-03 | `server/src/middlewares/error.ts` — error envelope + `409` mapping. **Complete (typecheck/lint/build pass).** |
+| S-03a | 404 JSON handler in `app.ts` → `{ error: { code: "NOT_FOUND", message: "Route not found" } }`. **Complete (typecheck/lint/build pass).** |
+| S-03b | `console.error` of unexpected errors in the central handler (owner-approved approach 2026-12-18). **Complete (typecheck/lint/build pass):** logs timestamp, method, path, status, error name and stack only; client still gets generic 500. |
 | S-04 | `server/src/app.ts` — Express app, CORS, JSON, `/api/health`. **Complete (typecheck/lint/build pass).** |
 | S-05 | `server/src/server.ts` — `listen()` only. **Complete (typecheck/lint/build pass).** |
 
 ### B. Authentication
 | ID | Step |
 | --- | --- |
-| S-06 | BetterAuth instance + MongoDB adapter + role fields (`auth.model.ts`) |
+| S-06 | BetterAuth instance + MongoDB adapter + role fields (`auth.model.ts`). **Complete (typecheck/lint/build pass).** Google enabled; all signups default to `patient` except explicit `operator`. |
 | S-07 | Mount `/api/auth/*` on the Express app |
 | S-08 | `middlewares/session.ts` — read session server-side |
 | S-09 | `middlewares/require-role.ts` — `401` / `403` |

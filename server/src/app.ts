@@ -12,4 +12,10 @@ app.get("/api/health", (_request, response) => {
   response.status(200).json({ data: { status: "ok" } });
 });
 
+app.use((_request, response) => {
+  response.status(404).json({
+    error: { code: "NOT_FOUND", message: "Route not found" },
+  });
+});
+
 app.use(errorHandler);

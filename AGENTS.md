@@ -139,7 +139,10 @@ server/src/
 - Server uses NodeNext ESM: relative imports carry a `.js` extension even when
   the source file is `.ts` (e.g. `../config/env.js`).
 - TypeScript `strict: true` both sides. No `any`, no `@ts-ignore`, no
-  commented-out code, no `console.log` in committed code.
+  commented-out code, no `console.log` in committed code. `console.error` is
+  permitted only in the central error handler for server-side debugging
+  (owner decision 2026-12-18). Never log secrets, tokens, env values, medical
+  data, or raw duplicate-key details.
 - One formatter, configured in the repo. Formatting is not a debate.
 
 ### 3.6 API conventions
@@ -266,6 +269,7 @@ exist; the remaining ones do not yet.
 | 8 | Tailwind v4 + emerald/lime tokens + semantic status colors | Owner-approved palette; no new CSS framework. |
 | 9 | BetterAuth mounted on Express at `/api/auth/*` | UD-01 resolved by OP-003; ADR-003 amended; no second JWT validator. |
 | 10 | Product name is **Nirog** | Owner decision 2026-12-17; replaces the requirement doc's "CareSync" everywhere. |
+| 11 | Google OAuth enabled; Google signups default to `patient` | Owner decision 2026-12-18; S-06. `admin` can never be self-registered. |
 
 ---
 

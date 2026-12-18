@@ -58,7 +58,7 @@ installed until the install operation is approved.
 | UD-04 | AI provider SDK (Gemini / OpenAI / Vercel AI / Anthropic) | Decide during the AI operation; env key stays generic until then. |
 | UD-05 | Component kit (shadcn / Hero UI / DaisyUI) and test tooling | Decide with the first UI operation; do not add two of each. |
 | UD-06 | Exact Node / package versions | **Resolved (OP-006):** exact versions pinned in both manifests + lockfiles. |
-| UD-07 | Google OAuth — attempt or document as a gap? | Owner decision before the auth operation (PRD FR-03). |
+| UD-07 | Google OAuth — attempt or document as a gap? | **Resolved (S-06):** enabled; Google signups default to `patient`. |
 
 ## How to add a document
 

@@ -22,7 +22,7 @@ function isDuplicateKeyError(error: unknown): boolean {
 
 export function errorHandler(
   error: unknown,
-  _request: Request,
+  request: Request,
   response: Response,
   _next: NextFunction,
 ): void {
@@ -44,6 +44,16 @@ export function errorHandler(
     });
     return;
   }
+
+  // Developer-only detail: the client receives the generic message below.
+  // Only the error name and stack are logged — never the full error object,
+  // which may carry connection strings, keys, or request data.
+  const errorName = error instanceof Error ? error.name : "UnknownError";
+  const stack = error instanceof Error ? error.stack : undefined;
+  console.error(
+    `[${new Date().toISOString()}] ${request.method} ${request.originalUrl} 500 INTERNAL_ERROR`,
+    { name: errorName, stack },
+  );
 
   response.status(500).json({
     error: {

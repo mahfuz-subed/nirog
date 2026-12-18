@@ -16,6 +16,8 @@ export const env = {
   mongoUri: requiredEnv("MONGODB_URI"),
   betterAuthSecret: requiredEnv("BETTER_AUTH_SECRET"),
   betterAuthUrl: requiredEnv("BETTER_AUTH_URL"),
+  googleClientId: requiredEnv("GOOGLE_CLIENT_ID"),
+  googleClientSecret: requiredEnv("GOOGLE_CLIENT_SECRET"),
   clientOrigin: requiredEnv("CLIENT_ORIGIN"),
   port: Number(process.env.PORT ?? "4000"),
 
