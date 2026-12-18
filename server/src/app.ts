@@ -1,11 +1,17 @@
 import cors from "cors";
 import express from "express";
+import { toNodeHandler } from "better-auth/node";
 import { env } from "./config/env.js";
 import { errorHandler } from "./middlewares/error.js";
+import { auth } from "./modules/auth/auth.model.js";
 
 export const app = express();
 
 app.use(cors({ origin: env.clientOrigin, credentials: true }));
+
+// Auth handler reads the raw request body, so it must run before express.json().
+app.all("/api/auth/*", toNodeHandler(auth));
+
 app.use(express.json());
 
 app.get("/api/health", (_request, response) => {
