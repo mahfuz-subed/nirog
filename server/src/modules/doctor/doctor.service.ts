@@ -1,0 +1,52 @@
+import { ObjectId } from "mongodb";
+import { doctorCollection, type DoctorDocument } from "./doctor.model.js";
+
+export interface DoctorProfileInput {
+  name: string;
+  department: string;
+  location: string;
+  clinicAffiliation: string;
+  fee: number;
+  qualification: string;
+  registrationNumber: string;
+  bio?: string;
+  profileImage?: string;
+  licenseDocumentUrl?: string;
+}
+
+export async function upsertDoctorProfile(
+  userId: ObjectId,
+  input: DoctorProfileInput,
+): Promise<DoctorDocument | null> {
+  const now = new Date();
+
+  return doctorCollection.findOneAndUpdate(
+    { userId },
+    {
+      $set: {
+        name: input.name,
+        department: input.department,
+        location: input.location,
+        clinicAffiliation: input.clinicAffiliation,
+        fee: input.fee,
+        qualification: input.qualification,
+        registrationNumber: input.registrationNumber,
+        ...(input.bio !== undefined ? { bio: input.bio } : {}),
+        ...(input.profileImage !== undefined
+          ? { profileImage: input.profileImage }
+          : {}),
+        ...(input.licenseDocumentUrl !== undefined
+          ? { licenseDocumentUrl: input.licenseDocumentUrl }
+          : {}),
+        updatedAt: now,
+      },
+      $setOnInsert: {
+        userId,
+        isVerified: false,
+        isSuspended: false,
+        createdAt: now,
+      },
+    },
+    { upsert: true, returnDocument: "after" },
+  );
+}

@@ -171,7 +171,7 @@ This is a backlog, not a promise that all steps fit in one day.
 | --- | --- |
 | S-10 | Doctor model + indexes. **Complete (typecheck/lint/build pass).** `modules/doctor/doctor.model.ts`: typed document, unique `userId`, compound search index. `ensureDoctorIndexes()` not called yet. |
 | S-10a | Refined doctor document: `rating?`, added `clinicAffiliation` + `bio?`, optional image/licence URL, reordered compound index (range field `fee` last). `database-design.md` synced. **Complete (typecheck/lint/build pass).** |
-| S-11 | Doctor profile service (upsert own profile) |
+| S-11 | Doctor profile service (upsert own profile). **Complete (typecheck/lint/build pass).** Explicit input allow-list; `isVerified`/`isSuspended` forced false on insert, never client-writable. |
 | S-12 | Operator profile endpoints (`GET/PATCH /api/doctors/me`) |
 | S-13 | Admin verification endpoint (list pending, approve/reject) |
 
