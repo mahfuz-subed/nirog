@@ -54,20 +54,42 @@ function doctorSort(sort: DoctorSearchFilters["sort"]): Sort {
   }
 }
 
+export interface DoctorSearchResult {
+  data: DoctorDocument[];
+  meta: {
+    page: number;
+    pageSize: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
 export async function searchDoctors(
   filters: DoctorSearchFilters,
   page = 1,
   pageSize = 12,
-): Promise<DoctorDocument[]> {
+): Promise<DoctorSearchResult> {
   const safePage = Math.max(1, Math.floor(page));
   const safePageSize = Math.min(50, Math.max(1, Math.floor(pageSize)));
+  const filter = buildDoctorFilter(filters);
 
-  return doctorCollection
-    .find(buildDoctorFilter(filters))
+  const total = await doctorCollection.countDocuments(filter);
+  const data = await doctorCollection
+    .find(filter)
     .sort(doctorSort(filters.sort))
     .skip((safePage - 1) * safePageSize)
     .limit(safePageSize)
     .toArray();
+
+  return {
+    data,
+    meta: {
+      page: safePage,
+      pageSize: safePageSize,
+      total,
+      totalPages: Math.ceil(total / safePageSize),
+    },
+  };
 }
 
 export interface DoctorProfileInput {
