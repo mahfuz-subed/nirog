@@ -185,7 +185,7 @@ This is a backlog, not a promise that all steps fit in one day.
 | S-15a | `.skip()`/`.limit()` in `searchDoctors`, page/pageSize clamped (max 50). **Complete (typecheck/lint/build pass).** |
 | S-15b | `countDocuments` + `meta` (page, pageSize, total, totalPages) in `DoctorSearchResult`. **Complete (typecheck/lint/build pass).** |
 | S-16 | `GET /api/doctors` route. **Complete (typecheck/lint/build pass; runtime: 200 with `{data,meta}`, invalid `pageSize` → 422).** Public route before `attachSession`; query validation; wires `searchDoctors`. |
-| C-08 | `client/src/api/doctors.ts` |
+| C-08 | `client/src/api/doctors.ts`. **Complete (build/lint/typecheck pass).** Typed `searchDoctors(query)` with URLSearchParams and error-envelope handling. |
 | C-09 | `/doctors` page shell |
 | C-10 | DoctorCard component |
 | C-11 | Filter controls UI |
@@ -228,6 +228,8 @@ without an ID.
 | DEPLOY | Vercel for both projects, production env, hard-refresh + CORS verification | Pending |
 | SUBMIT-COMMITS | Verify 32 meaningful commits in the single repo — owner makes them | Pending |
 | UI-SHADCN | Set up shadcn in `client/`, add the needed primitives, and replace the hand-written UI components. **Not implemented — decision recorded 2026-12-19.** | Pending |
+| S-16a | Sanitize `GET /api/doctors` response: remove raw `_id`, expose `id` (AGENTS §3.6 — no ObjectIds in responses). Discovered while typing C-08. | Pending |
+| S-12a | Sanitize `/api/doctors/me` response the same way. | Pending |
 
 The register holds **operations only**. Day 20 and Day 21 have not been split
 into operation IDs yet — split them before implementing; a "day" is not an
