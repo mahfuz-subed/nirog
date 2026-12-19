@@ -56,10 +56,17 @@ function doctorSort(sort: DoctorSearchFilters["sort"]): Sort {
 
 export async function searchDoctors(
   filters: DoctorSearchFilters,
+  page = 1,
+  pageSize = 12,
 ): Promise<DoctorDocument[]> {
+  const safePage = Math.max(1, Math.floor(page));
+  const safePageSize = Math.min(50, Math.max(1, Math.floor(pageSize)));
+
   return doctorCollection
     .find(buildDoctorFilter(filters))
     .sort(doctorSort(filters.sort))
+    .skip((safePage - 1) * safePageSize)
+    .limit(safePageSize)
     .toArray();
 }
 
