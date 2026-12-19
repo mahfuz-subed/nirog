@@ -14,6 +14,12 @@ export interface DoctorProfileInput {
   licenseDocumentUrl?: string;
 }
 
+export async function getDoctorByUserId(
+  userId: ObjectId,
+): Promise<DoctorDocument | null> {
+  return doctorCollection.findOne({ userId });
+}
+
 export async function upsertDoctorProfile(
   userId: ObjectId,
   input: DoctorProfileInput,

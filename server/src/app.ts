@@ -4,6 +4,7 @@ import { toNodeHandler } from "better-auth/node";
 import { env } from "./config/env.js";
 import { errorHandler } from "./middlewares/error.js";
 import { auth } from "./modules/auth/auth.model.js";
+import { doctorRoutes } from "./modules/doctor/doctor.routes.js";
 
 export const app = express();
 
@@ -17,6 +18,8 @@ app.use(express.json());
 app.get("/api/health", (_request, response) => {
   response.status(200).json({ data: { status: "ok" } });
 });
+
+app.use("/api/doctors", doctorRoutes);
 
 app.use((_request, response) => {
   response.status(404).json({
