@@ -149,7 +149,7 @@ This is a backlog, not a promise that all steps fit in one day.
 | ID | Step |
 | --- | --- |
 | S-06 | BetterAuth instance + MongoDB adapter + role fields (`auth.model.ts`). **Complete (typecheck/lint/build pass).** Google enabled; all signups default to `patient` except explicit `operator`. |
-| S-06a | Enforce password rule at signup: min 6 chars, at least one uppercase and one lowercase (PRD FR-04). **Pending — was missing from the backlog; do not start without approval.** |
+| S-06a | Password policy in one operation: min 6 chars + one uppercase + one lowercase (PRD FR-04). Enforced server-side in `databaseHooks.user.create.before` via `APIError("BAD_REQUEST")`,BetterAuth's own `minPasswordLength: 6` overrides its default of 8; register form shows the rule. **Complete (build/lint/typecheck pass; runtime rejection not exercised).** |
 | S-07 | Mount `/api/auth/*` on the Express app. **Complete (typecheck/lint/build + runtime smoke pass):** health 200, auth route 200. Local `PORT` in owner's `.env` is 5000. |
 | S-08 | `middlewares/session.ts` — read session server-side. **Complete (typecheck/lint/build pass).** Stores `session`/`user` in `res.locals`; not mounted yet. |
 | S-09 | `middlewares/require-role.ts` — `401` / `403`. **Complete (typecheck/lint/build pass).** Reads `res.locals` from S-08; not mounted yet. |
@@ -164,7 +164,7 @@ This is a backlog, not a promise that all steps fit in one day.
 | C-05 | Navbar authenticated dropdown. **Complete (build/lint/typecheck pass).** Avatar initials, name, role badge, role-based Dashboard/Queue/Profile links; Logout button is visual only until C-07. Desktop only. |
 | C-05a | Show `user.image` as avatar via `next/image` with initials fallback; ImgBB host `i.ibb.co` allow-listed in `next.config.ts`. **Complete (build/lint/typecheck pass).** |
 | C-06 | Toast provider: Sonner `2.0.8` pinned and `<Toaster />` mounted in `layout.tsx`. **Complete (build/lint/typecheck pass).** |
-| C-07 | Logout behavior + toast |
+| C-07 | Logout behavior + toast. **Complete (build/lint/typecheck pass).** Navbar button calls `authClient.signOut()`, shows a Sonner toast, redirects to `/`. Desktop only. |
 
 ### C. Doctor profile + verification
 | ID | Step |

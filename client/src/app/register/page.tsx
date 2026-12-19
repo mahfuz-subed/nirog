@@ -110,6 +110,9 @@ export default function RegisterPage() {
               onChange={(event) => setPassword(event.target.value)}
               className="mt-1 w-full rounded-md border border-nirog-mint px-4 py-3 text-body focus:border-nirog-primary focus:outline-none focus:ring-2 focus:ring-nirog-primary/20"
             />
+            <p className="mt-1 text-caption text-nirog-ink/60">
+              At least 6 characters, with one uppercase and one lowercase letter.
+            </p>
           </div>
 
           <div>

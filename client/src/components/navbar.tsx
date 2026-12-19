@@ -172,6 +172,7 @@ export function Navbar() {
                 </ul>
                 <button
                   type="button"
+                  onClick={handleLogout}
                   className="mt-1 block w-full rounded-md border-t border-nirog-mint px-3 py-2 text-left text-small text-status-cancelled"
                 >
                   Logout
