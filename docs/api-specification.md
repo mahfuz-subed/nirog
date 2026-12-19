@@ -1,0 +1,141 @@
+# API Specification — Nirog (v1)
+
+> **Status: Created by DOC-01 (2026-12-19).** Governing rules: `../AGENTS.md`.
+> Decisions: ADR-001…ADR-004, `database-design.md`, `PRD.md`.
+> Only `/api/health` and `/api/auth/*` are implemented so far; everything else
+> below is the agreed contract to build against, one operation at a time.
+
+## 1. Conventions
+
+- Base URL: `NEXT_PUBLIC_API_URL` on the client (local: `http://localhost:5000`).
+- All bodies are JSON. Success: `{ "data": ..., "meta": ... }`.
+  Error: `{ "error": { "code": "...", "message": "...", "details?": ... } }`.
+- No bare arrays, scalars, stack traces, DB details, or ObjectIds in responses.
+- Timestamps on the wire are ISO-8601 UTC strings.
+- Calendar dates are `YYYY-MM-DD`; local times are `HH:mm` with Asia/Dhaka
+  metadata. Audit timestamps are UTC instants and never derive a schedule date.
+- Validate body, params, and query at the boundary. Unknown query fields are
+  ignored, not trusted.
+- Never trust client-supplied doctor id/name, clinic, fee, status, or identity.
+  Derive them from the BetterAuth session server-side.
+
+### Status codes
+`200` OK · `201` Created · `204` No Content · `400` Bad Request · `401` No
+session · `403` Wrong role · `404` Not Found · `409` Conflict (double-booking) ·
+`422` Validation failed · `500` Genuine fault only.
+
+### Error codes
+`AUTH_REQUIRED` · `ROLE_FORBIDDEN` · `VALIDATION_FAILED` · `NOT_FOUND` ·
+`SLOT_CONFLICT` · `BOOKING_CONFLICT` · `PAYMENT_FAILED` · `INTERNAL_ERROR`.
+
+### Auth and roles
+Session cookie is set by BetterAuth at `/api/auth/*`; the browser must send
+credentials. `attachSession` reads it into `res.locals`; `requireRole(...)` guards
+routes. Roles: `patient`, `operator`, `admin`. Operator must be verified to appear
+in public listings. Unauthenticated → `401`; wrong role → `403`.
+
+### Pagination
+Query: `page` (default 1), `pageSize` (default 12, max 50).
+Meta: `{ "page": 1, "pageSize": 12, "total": 48, "totalPages": 4 }`.
+
+## 2. Implemented endpoints
+
+### `GET /api/health`
+Public. `200` → `{ "data": { "status": "ok" } }`. Used for smoke checks.
+
+### `/api/auth/*`
+BetterAuth's own handler (sign-up, sign-in, sign-out, session, Google OAuth).
+Mounted before `express.json()` because it reads the raw body. Contract is
+library-owned; our additions are the user fields `role`, `isVerified`,
+`isSuspended`. Sign-up enforces min 6 chars + upper + lower case.
+
+## 3. Planned endpoints
+
+### Doctors — public discovery
+| Endpoint | Auth | Notes |
+| --- | --- | --- |
+| `GET /api/doctors` | none | Compound filter: `department`, `minFee`, `maxFee`, `location`, `q`, `sort`. Page/limit via `.skip()`/`.limit()`. Only verified, non-suspended doctors. **(Challenge 4)** |
+| `GET /api/doctors/:id` | none | Verified-only public profile. |
+
+`200` example:
+```json
+{
+  "data": [{ "id": "...", "name": "Dr. Ayesha Rahman", "department": "cardiology", "location": "Dhaka", "fee": 800, "rating": 4.8 }],
+  "meta": { "page": 1, "pageSize": 12, "total": 48, "totalPages": 4 }
+}
+```
+
+### Doctors — operator profile
+| Endpoint | Auth | Notes |
+| --- | --- | --- |
+| `GET /api/doctors/me` | `operator` | Own profile. |
+| `POST /api/doctors/me` | `operator` | Create profile, submit licence document. |
+| `PATCH /api/doctors/me` | `operator` | Update profile. |
+
+### Slots — operator
+| Endpoint | Auth | Notes |
+| --- | --- | --- |
+| `GET /api/slots` | `operator` | `?date=&doctorId=`; own doctor only. |
+| `POST /api/slots` | `operator` | Body: `date`, `startTime`, `endTime`, `fee`, `mode`. `doctorId`, `doctorName`, clinic derived from session. Duplicate time → `409 SLOT_CONFLICT`. |
+| `PATCH /api/slots/:id` | `operator` | Own slots only. |
+| `DELETE /api/slots/:id` | `operator` | Own slots only. |
+
+### Appointments
+| Endpoint | Auth | Notes |
+| --- | --- | --- |
+| `POST /api/appointments` | `patient` | Body: `slotId`, `symptoms`, `medicalHistory`. Fee from slot. Conflicting confirmed booking → `409 BOOKING_CONFLICT`. **(Challenge 2)** |
+| `GET /api/appointments` | `patient` | Own appointments, newest first. |
+| `GET /api/appointments/:id` | owner | Owner, assigned operator, or admin. |
+| `PATCH /api/appointments/:id/cancel` | owner patient | Pending only; `BR-05`. |
+| `GET /api/appointments/queue` | `operator` | Own doctor's patients for a date. |
+| `PATCH /api/appointments/:id/status` | `operator` | `Pending → In-Progress → Completed`. |
+| `PATCH /api/appointments/:id/prescription` | `operator` | Prescription text + consultation note URL. |
+| `PATCH /api/appointments/:id/attendance` | `operator` | Mark attendance. |
+
+Status values: `Pending`, `Confirmed`, `In-Progress`, `Completed`, `Cancelled`
+(OD-02 in `database-design.md` proposes five states).
+
+### Payments (gateway deferred — UD-03)
+| Endpoint | Auth | Notes |
+| --- | --- | --- |
+| `POST /api/payments/init` | `patient` | Returns gateway redirect URL; gateway code stays in `modules/payments`. |
+| `GET/POST /api/payments/success` | gateway | Verify, save transaction, confirm appointment, redirect to client. |
+| `GET/POST /api/payments/fail` | gateway | Save failed record, redirect. |
+| `GET/POST /api/payments/cancel` | gateway | Save cancelled record, redirect. |
+| `GET /api/payments/history` | `patient` | Own transactions. |
+
+### Analytics
+| Endpoint | Auth | Notes |
+| --- | --- | --- |
+| `GET /api/analytics/operator` | `operator` | `$match`, `$group`, `$project`: revenue, monthly volume, avg rating per doctor. **(Challenge 1)** |
+| `GET /api/analytics/admin` | `admin` | Revenue, users, active appointments, top specialties. |
+
+### Admin
+| Endpoint | Auth | Notes |
+| --- | --- | --- |
+| `GET /api/admin/doctors/pending` | `admin` | Applications with licence documents. |
+| `PATCH /api/admin/doctors/:id/verify` | `admin` | Approve or reject; action decides `isVerified`. |
+| `PATCH /api/admin/users/:id/suspend` | `admin` | Toggle `isSuspended`. |
+| `PATCH /api/admin/users/:id/role` | `admin` | Role change; never from signup. |
+| `GET /api/admin/users` | `admin` | Accounts with role counts. |
+| `GET /api/admin/bookings` | `admin` | All bookings. |
+| `GET /api/admin/transactions` | `admin` | Transaction audit. |
+| `POST /api/admin/departments` | `admin` | Create department. |
+| `PATCH /api/admin/departments/:id` | `admin` | Update / toggle active. |
+
+### AI assistant
+| Endpoint | Auth | Notes |
+| --- | --- | --- |
+| `POST /api/ai/chat` | `patient` | Body: `message`. Returns triage guidance, suggested department, relevant specialists, and a mandatory safety disclaimer. Provider deferred (UD-04). |
+
+### Profile and contact
+| Endpoint | Auth | Notes |
+| --- | --- | --- |
+| `PATCH /api/profile` | any | Name, bio, phone. |
+| `POST /api/profile/avatar` | any | Uploads to ImgBB; stores URL on `user.image`. |
+| `POST /api/contact` | none | Name, email, subject, message → support ticket. |
+
+## 4. Same-change rule
+
+Any endpoint added or changed must update this document in the same change,
+and `AGENTS.md` §3.6 conventions apply even where a row above is still planned.

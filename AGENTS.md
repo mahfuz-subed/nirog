@@ -196,11 +196,10 @@ server/src/
 
 ### Planned documents (create as work begins, not all at once)
 `PRD.md`, `project-scope.md`, `user-flows.md`,
-`api-specification.md`,
 `development-roadmap.md`, `implementation-backlog.md`,
 `requirements-traceability.md`, `getting-started.md`, `testing.md`, and
-per-operation specs. PRD, scope, database design, architecture and UI/UX plan
-exist; the remaining ones do not yet.
+per-operation specs. PRD, scope, database design, architecture, UI/UX plan and
+API specification exist; the remaining ones do not yet.
 
 ---
 

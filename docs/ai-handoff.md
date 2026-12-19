@@ -169,7 +169,8 @@ This is a backlog, not a promise that all steps fit in one day.
 ### C. Doctor profile + verification
 | ID | Step |
 | --- | --- |
-| S-10 | Doctor model + indexes |
+| S-10 | Doctor model + indexes. **Complete (typecheck/lint/build pass).** `modules/doctor/doctor.model.ts`: typed document, unique `userId`, compound search index. `ensureDoctorIndexes()` not called yet. |
+| S-10a | Refined doctor document: `rating?`, added `clinicAffiliation` + `bio?`, optional image/licence URL, reordered compound index (range field `fee` last). `database-design.md` synced. **Complete (typecheck/lint/build pass).** |
 | S-11 | Doctor profile service (upsert own profile) |
 | S-12 | Operator profile endpoints (`GET/PATCH /api/doctors/me`) |
 | S-13 | Admin verification endpoint (list pending, approve/reject) |
@@ -198,7 +199,7 @@ Sonner dependency needs approval at C-06.
 ### F. Documentation gate
 | ID | Step |
 | --- | --- |
-| DOC-01 | Create `docs/api-specification.md` (endpoint contracts, envelopes, error codes) before any endpoint operation in sections C or D begins. **Pending — was missing from the backlog.** |
+| DOC-01 | `docs/api-specification.md` — envelopes, status/error codes, pagination, auth, implemented vs planned endpoints. **Complete (2026-12-19).** |
 
 After that, each operation follows: **PLAN → WAIT FOR APPROVAL → IMPLEMENT ONE
 OPERATION → EXPLAIN → VERIFY → WAIT FOR NEXT APPROVAL** (`../AGENTS.md` §9).

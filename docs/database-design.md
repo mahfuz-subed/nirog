@@ -44,12 +44,14 @@ serialized to clients. All dates on the wire are ISO-8601 UTC strings.
 | `name` | `string` | Denormalized from the active session for display. |
 | `department` | `string` | Slug matching `department.slug`. |
 | `location` | `string` | City for location filtering (FR-14). |
+| `clinicAffiliation` | `string` | Source for the value injected into slots (BR-04). |
+| `bio` | `string` (optional) | Professional profile text. |
 | `fee` | `number` | Consultation fee; source of truth for pricing (BR-10). |
-| `rating` | `number` | Display rating; derived from feedback where available. |
+| `rating` | `number` (optional) | Denormalized display cache from feedback; absent until first rating. Challenge 1 averages `appointment.feedbackScore` directly. |
 | `qualification` | `string` | e.g. `MBBS, MD (Cardiology)`. |
 | `registrationNumber` | `string` | Medical council registration; required on invoices/receipts. |
-| `profileImage` | `string` | URL. |
-| `licenseDocumentUrl` | `string` | Submitted certificate for admin review (FR-30). |
+| `profileImage` | `string` (optional) | URL; falls back to initials in the UI. |
+| `licenseDocumentUrl` | `string` (optional) | Submitted certificate for admin review (FR-30); may be empty until uploaded. |
 | `isVerified` | `boolean` | Denormalized from `user` for fast public queries — see OD-01. |
 | `isSuspended` | `boolean` | Denormalized from `user` — see OD-01. |
 | `createdAt`, `updatedAt` | `Date` | UTC audit timestamps. |
@@ -112,7 +114,7 @@ serialized to clients. All dates on the wire are ISO-8601 UTC strings.
 | --- | --- | --- | --- |
 | `user` | `{ email: 1 }` | unique | BetterAuth identity (library-managed). |
 | `doctor` | `{ userId: 1 }` | unique | One profile per operator. |
-| `doctor` | `{ isVerified: 1, isSuspended: 1, department: 1, fee: 1, location: 1 }` | normal | Challenge 4 compound search. |
+| `doctor` | `{ isVerified: 1, isSuspended: 1, department: 1, location: 1, fee: 1 }` | normal | Challenge 4 compound search; range field `fee` last. |
 | `slot` | `{ doctorId: 1, date: 1, startTime: 1 }` | **unique** | BR-03 — no two slots at the same time for one doctor. |
 | `appointment` | `{ doctorId: 1, date: 1, startTime: 1 }` partial filter `{ status: "Confirmed" }` | **unique** | Challenge 2 / FR-44 — no double-booking. |
 | `appointment` | `{ bookingReference: 1 }` | unique | Stable reference lookup. |

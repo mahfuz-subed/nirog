@@ -30,7 +30,7 @@ generate them all at once or fill them with placeholders.
 | `user-flows.md` | Planned | User stories by role, main and alternative flows, failure scenarios. |
 | `architecture.md` | Created (OP-003) | System shape, module boundaries, request flows, auth placement, integrations, deployment. |
 | `database-design.md` | Created (OP-002) | Collections, fields, indexes, date model, aggregation shape, open design decisions. |
-| `api-specification.md` | Planned | Endpoint-by-endpoint REST contract. |
+| `api-specification.md` | Created (DOC-01) | REST contract, envelopes, error codes, implemented vs planned endpoints. |
 | `ui-ux-plan.md` | Created (OP-004) | Sitemap, page inventory, wireframes, component inventory, emerald/lime design system. |
 | `development-roadmap.md` | Planned | Epics, task map, order, sprints, milestones. |
 | `implementation-backlog.md` | Planned | Task IDs, dependencies, effort, outcomes, completion criteria, testing. |
