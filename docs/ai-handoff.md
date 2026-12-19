@@ -132,6 +132,7 @@ All micro-operations planned for 2026-12-17 are done.
 
 One component or one behavior per step. Approve and implement **one at a time**.
 This is a backlog, not a promise that all steps fit in one day.
+**Next step is C-02b — do not start C-03 until the Google button is done.**
 
 ### A. Server foundation
 | ID | Step |
@@ -148,11 +149,14 @@ This is a backlog, not a promise that all steps fit in one day.
 | ID | Step |
 | --- | --- |
 | S-06 | BetterAuth instance + MongoDB adapter + role fields (`auth.model.ts`). **Complete (typecheck/lint/build pass).** Google enabled; all signups default to `patient` except explicit `operator`. |
+| S-06a | Enforce password rule at signup: min 6 chars, at least one uppercase and one lowercase (PRD FR-04). **Pending — was missing from the backlog; do not start without approval.** |
 | S-07 | Mount `/api/auth/*` on the Express app. **Complete (typecheck/lint/build + runtime smoke pass):** health 200, auth route 200. Local `PORT` in owner's `.env` is 5000. |
 | S-08 | `middlewares/session.ts` — read session server-side. **Complete (typecheck/lint/build pass).** Stores `session`/`user` in `res.locals`; not mounted yet. |
 | S-09 | `middlewares/require-role.ts` — `401` / `403`. **Complete (typecheck/lint/build pass).** Reads `res.locals` from S-08; not mounted yet. |
+| S-09a | Apply `attachSession` + `requireRole` to the protected route groups once those routes exist (`/api/appointments`, `/api/slots`, `/api/admin/*`). **Pending — was missing from the backlog.** |
 | C-01 | `client/src/api/auth.ts` — browser authClient config. **Complete (build/lint/typecheck pass).** Uses `NEXT_PUBLIC_API_URL` + `credentials: "include"`. |
-| C-02 | `/login` page + sign-in behavior |
+| C-02 | `/login` page + email sign-in behavior. **Complete (build/lint/typecheck pass).** Role-based redirect after login; Google button is a separate step. |
+| C-02b | "Continue with Google" button on `/login` calling `authClient.signIn.social({ provider: "google", callbackURL: "/dashboard/patient" })`. **Pending — skipped earlier; do this before C-03.** |
 | C-03 | `/register` page + role selection + sign-up |
 | C-04 | Client session hook |
 | C-05 | Navbar authenticated dropdown |
@@ -184,9 +188,14 @@ This is a backlog, not a promise that all steps fit in one day.
 | --- | --- |
 | S-17 | Seed script: three demo accounts + realistic verified doctors |
 
-**Prerequisites before starting:** `MONGODB_URI` and `BETTER_AUTH_SECRET` values,
-a decision on UD-07 (Google OAuth), a decision on UD-05 (component kit), and
-approval to add the Sonner dependency at C-06.
+**Prerequisites:** env values are configured by the owner; UD-07 is resolved.
+Still open: UD-03 (payment), UD-04 (AI), UD-05 (component kit/test tooling).
+Sonner dependency needs approval at C-06.
+
+### F. Documentation gate
+| ID | Step |
+| --- | --- |
+| DOC-01 | Create `docs/api-specification.md` (endpoint contracts, envelopes, error codes) before any endpoint operation in sections C or D begins. **Pending — was missing from the backlog.** |
 
 After that, each operation follows: **PLAN → WAIT FOR APPROVAL → IMPLEMENT ONE
 OPERATION → EXPLAIN → VERIFY → WAIT FOR NEXT APPROVAL** (`../AGENTS.md` §9).
