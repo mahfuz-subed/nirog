@@ -56,7 +56,7 @@ installed until the install operation is approved.
 | UD-02 | Data layer: native MongoDB driver vs Mongoose; validation approach | **Resolved (OP-002):** native driver + `express-validator`, ADR-002 Accepted. |
 | UD-03 | Payment gateway: SSLCommerz sandbox vs Stripe | Keep a swappable gateway module; decide before the payment operation. |
 | UD-04 | AI provider SDK (Gemini / OpenAI / Vercel AI / Anthropic) | Decide during the AI operation; env key stays generic until then. |
-| UD-05 | Component kit (shadcn / Hero UI / DaisyUI) and test tooling | Decide with the first UI operation; do not add two of each. |
+| UD-05 | Component kit and test tooling | **Component kit resolved (2026-12-19): shadcn**; setup tracked as `UI-SHADCN`. Test tooling still open. |
 | UD-06 | Exact Node / package versions | **Resolved (OP-006):** exact versions pinned in both manifests + lockfiles. |
 | UD-07 | Google OAuth — attempt or document as a gap? | **Resolved (S-06):** enabled; Google signups default to `patient`. |
 

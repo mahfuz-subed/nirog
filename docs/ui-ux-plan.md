@@ -186,6 +186,7 @@ Pending doctors → name, licence no., [View certificate], [Approve] [Reject]
 
 ## 5. Component inventory
 
+Component kit: **shadcn** (owner decision 2026-12-19; setup via `UI-SHADCN`).
 `Button`, `Input`, `Select`, `Textarea`, `Badge` (status), `Card`, `Avatar`,
 `Tabs`, `Table`, `Dialog`/`Sheet`, `Toast`, `SearchBar`, `DoctorCard`,
 `SlotCard`, `MetricCard`, `EmptyState`, `Skeleton`, `ChatBubble`, `FileUpload`,

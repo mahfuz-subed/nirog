@@ -269,6 +269,7 @@ API specification exist; the remaining ones do not yet.
 | 9 | BetterAuth mounted on Express at `/api/auth/*` | UD-01 resolved by OP-003; ADR-003 amended; no second JWT validator. |
 | 10 | Product name is **Nirog** | Owner decision 2026-12-17; replaces the requirement doc's "CareSync" everywhere. |
 | 11 | Google OAuth enabled; Google signups default to `patient` | Owner decision 2026-12-18; S-06. `admin` can never be self-registered. |
+| 12 | shadcn is the UI component kit | Owner decision 2026-12-19; setup tracked as `UI-SHADCN`. No second kit. |
 
 ---
 
@@ -317,6 +318,14 @@ understandable and reviewable.
     step. Approval of a parent feature is not approval of its steps.
 13. Never bundle a follow-up into the same response — finish, explain, verify,
     and wait.
+14. **No orphan work.** Splitting an operation is never a reason to drop a
+    required step. If, during an operation, I discover wiring, cleanup, or a
+    follow-up that is needed for the feature to work, I must add it to the
+    backlog with an ID **in that same change**, before calling the operation
+    done. A "later" note in chat is not enough.
+15. **Definition of done** for each operation: the code works, its dependencies
+    are wired, any follow-ups are in the backlog, and no new dead code remains.
+    If a helper is created but never called, the operation is not done.
 
 ### Learning Rules
 - Explain concepts before using unfamiliar patterns.

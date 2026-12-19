@@ -3,9 +3,22 @@ import { ObjectId } from "mongodb";
 import { AppError } from "../../middlewares/error.js";
 import {
   getDoctorByUserId,
+  searchDoctors,
   upsertDoctorProfile,
   type DoctorProfileInput,
+  type DoctorSearchFilters,
 } from "./doctor.service.js";
+
+function queryString(value: unknown): string | undefined {
+  return typeof value === "string" && value.length > 0 ? value : undefined;
+}
+
+function queryNumber(value: unknown): number | undefined {
+  const text = queryString(value);
+  if (text === undefined) return undefined;
+  const parsed = Number(text);
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
 
 type AsyncHandler = (
   request: Request,
@@ -26,6 +39,26 @@ function actorId(response: Response): ObjectId {
   }
   return new ObjectId(user.id);
 }
+
+export const searchDoctorsHandler = asyncHandler(
+  async (request: Request, response: Response): Promise<void> => {
+    const filters: DoctorSearchFilters = {
+      department: queryString(request.query.department),
+      location: queryString(request.query.location),
+      q: queryString(request.query.q),
+      minFee: queryNumber(request.query.minFee),
+      maxFee: queryNumber(request.query.maxFee),
+      sort: queryString(request.query.sort) as DoctorSearchFilters["sort"],
+    };
+
+    const result = await searchDoctors(
+      filters,
+      queryNumber(request.query.page) ?? 1,
+      queryNumber(request.query.pageSize) ?? 12,
+    );
+    response.status(200).json(result);
+  },
+);
 
 export const getMyDoctorProfile = asyncHandler(
   async (_request: Request, response: Response): Promise<void> => {

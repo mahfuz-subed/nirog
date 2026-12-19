@@ -43,11 +43,11 @@ serialized to clients. All dates on the wire are ISO-8601 UTC strings.
 | `userId` | `ObjectId` | Ref `user._id`; one doctor profile per operator. |
 | `name` | `string` | Denormalized from the active session for display. |
 | `department` | `string` | Slug matching `department.slug`. |
-| `location` | `string` | City for location filtering (FR-14). |
+| `location` | `string` | City for location filtering (FR-14); normalized to lowercase on save so prefix matching works. |
 | `clinicAffiliation` | `string` | Source for the value injected into slots (BR-04). |
 | `bio` | `string` (optional) | Professional profile text. |
 | `fee` | `number` | Consultation fee; source of truth for pricing (BR-10). |
-| `rating` | `number` (optional) | Denormalized display cache from feedback; absent until first rating. Challenge 1 averages `appointment.feedbackScore` directly. |
+| `rating` | `number` (optional) | Denormalized display cache from feedback; absent until first rating. Challenge 1 averages `appointment.feedbackScore` directly. In `{ rating: -1 }` sort, missing/null sorts **after** numbers (BSON order), so unrated doctors appear last. |
 | `qualification` | `string` | e.g. `MBBS, MD (Cardiology)`. |
 | `registrationNumber` | `string` | Medical council registration; required on invoices/receipts. |
 | `profileImage` | `string` (optional) | URL; falls back to initials in the UI. |
@@ -209,7 +209,7 @@ BetterAuth owns `session`, `account`, `verification` linked to `user`.
 
 | ID | Item |
 | --- | --- |
-| OD-01 | Confirm denormalized `isVerified`/`isSuspended` on `doctor` and the rule that only the admin service updates them. |
+| OD-01 | Denormalized `isVerified`/`isSuspended` on `doctor` is implemented; S-13's admin service is the only writer and syncs `user.isVerified`. **Owner confirmation still pending.** |
 | OD-02 | Exact `appointment.status` set: PRD badges list four (Pending/Confirmed/Completed/Cancelled), operator flow mentions In-Progress (five states). |
 | OD-03 | Money unit and rounding (integer taka vs paisa) before the payment operation. |
 | OD-04 | Booking reference format — proposed `CS-YYYYMMDD-XXXXXX` with unique index + bounded retry. |

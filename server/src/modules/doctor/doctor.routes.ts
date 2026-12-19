@@ -1,11 +1,44 @@
 import { Router } from "express";
-import { body, validationResult } from "express-validator";
+import { body, query, validationResult } from "express-validator";
+import type { NextFunction, Request, Response } from "express";
 import { AppError } from "../../middlewares/error.js";
 import { attachSession } from "../../middlewares/session.js";
 import { requireRole } from "../../middlewares/require-role.js";
-import { getMyDoctorProfile, saveMyDoctorProfile } from "./doctor.controller.js";
+import {
+  getMyDoctorProfile,
+  saveMyDoctorProfile,
+  searchDoctorsHandler,
+} from "./doctor.controller.js";
 
 export const doctorRoutes = Router();
+
+function checkValidation(
+  request: Request,
+  _response: Response,
+  next: NextFunction,
+): void {
+  if (!validationResult(request).isEmpty()) {
+    next(new AppError(422, "VALIDATION_FAILED", "Invalid request data"));
+    return;
+  }
+  next();
+}
+
+const searchQueryRules = [
+  query("department").optional().isString(),
+  query("location").optional().isString(),
+  query("q").optional().isString(),
+  query("minFee").optional().isFloat({ min: 0 }),
+  query("maxFee").optional().isFloat({ min: 0 }),
+  query("page").optional().isInt({ min: 1 }),
+  query("pageSize").optional().isInt({ min: 1, max: 50 }),
+  query("sort")
+    .optional()
+    .isIn(["fee_asc", "fee_desc", "rating_desc", "name_asc"]),
+];
+
+// Public route: placed before attachSession so no session lookup is needed.
+doctorRoutes.get("/", searchQueryRules, checkValidation, searchDoctorsHandler);
 
 doctorRoutes.use(attachSession);
 
@@ -21,18 +54,6 @@ const profileRules = [
   body("profileImage").optional().isString(),
   body("licenseDocumentUrl").optional().isString(),
 ];
-
-function checkValidation(
-  request: import("express").Request,
-  _response: import("express").Response,
-  next: import("express").NextFunction,
-): void {
-  if (!validationResult(request).isEmpty()) {
-    next(new AppError(422, "VALIDATION_FAILED", "Invalid profile data"));
-    return;
-  }
-  next();
-}
 
 doctorRoutes.get("/me", requireRole("operator"), getMyDoctorProfile);
 doctorRoutes.post(

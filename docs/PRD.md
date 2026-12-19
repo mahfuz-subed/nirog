@@ -202,7 +202,7 @@ payment choice.
 | UD-02 | Native driver vs Mongoose; validation approach | **Resolved (OP-002):** native driver + `express-validator`; ADR-002 Accepted. |
 | UD-03 | SSLCommerz sandbox vs Stripe | Payment operation; new ADR. |
 | UD-04 | AI provider SDK | AI operation; new ADR. |
-| UD-05 | Component kit and test tooling | First UI operation; no duplicate tools. |
+| UD-05 | Component kit and test tooling | **Component kit resolved (2026-12-19): shadcn**; test tooling still open. |
 | UD-06 | Exact package versions | **Resolved (OP-006):** pinned in both manifests and lockfiles. |
 | UD-07 | Google OAuth: attempt or document as a gap if credentials are unavailable? | **Resolved (S-06):** credentials provided; enabled; Google signups default to `patient`. |
 

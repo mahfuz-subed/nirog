@@ -15,7 +15,7 @@ installed dependencies, lockfiles and pinned versions. The client has a minimal
 layout/fonts/home page; the server still has no `.ts` files. The owner makes all
 commits (target: 32 total). OP-006 resolved UD-06.
 
-Release target: live demo on Vercel for both packages (two projects) by 2026-12-22,
+Release target (owner decision 2026-12-19): live demo on Vercel for both packages (two projects) by 2026-12-21,
 with both public GitHub repositories and the submission credentials documented.
 
 ---
@@ -104,7 +104,7 @@ aggregations, AI assistant, profile/contact, deployment, READMEs, seeds, commits
 | UD-02 — Native driver vs Mongoose; validation approach | **Resolved (OP-002):** native driver + `express-validator`; ADR-002 Accepted. |
 | UD-03 — Payment gateway | SSLCommerz sandbox vs Stripe; keep a swappable module, decide before the payment operation. |
 | UD-04 — AI provider SDK | Gemini / OpenAI / Vercel AI / Anthropic; env key stays generic until decided. |
-| UD-05 — Component kit and test tooling | shadcn / Hero UI / DaisyUI; no test runner without approval. |
+| UD-05 — Component kit and test tooling | **Component kit resolved (owner 2026-12-19): shadcn.** Test tooling still open; no runner without approval. Setup tracked as `UI-SHADCN`. |
 | UD-06 — Exact versions | **Resolved (OP-006):** pinned in both manifests + lockfiles. |
 | UD-07 — Google OAuth | **Resolved (S-06):** credentials supplied by owner; Google provider enabled. Google signups default to `patient`. |
 | Commit counts | **32 meaningful commits total in the one repo**, made by the owner. Progress: 0 (no commits in the root repo yet). Do not batch at the end. |
@@ -151,8 +151,8 @@ This is a backlog, not a promise that all steps fit in one day.
 | S-06 | BetterAuth instance + MongoDB adapter + role fields (`auth.model.ts`). **Complete (typecheck/lint/build pass).** Google enabled; all signups default to `patient` except explicit `operator`. |
 | S-06a | Password policy in one operation: min 6 chars + one uppercase + one lowercase (PRD FR-04). Enforced server-side in `databaseHooks.user.create.before` via `APIError("BAD_REQUEST")`,BetterAuth's own `minPasswordLength: 6` overrides its default of 8; register form shows the rule. **Complete (build/lint/typecheck pass; runtime rejection not exercised).** |
 | S-07 | Mount `/api/auth/*` on the Express app. **Complete (typecheck/lint/build + runtime smoke pass):** health 200, auth route 200. Local `PORT` in owner's `.env` is 5000. |
-| S-08 | `middlewares/session.ts` — read session server-side. **Complete (typecheck/lint/build pass).** Stores `session`/`user` in `res.locals`; not mounted yet. |
-| S-09 | `middlewares/require-role.ts` — `401` / `403`. **Complete (typecheck/lint/build pass).** Reads `res.locals` from S-08; not mounted yet. |
+| S-08 | `middlewares/session.ts` — read session server-side. **Complete (typecheck/lint/build pass).** Stores `session`/`user` in `res.locals`; mounted on doctor/admin routers. |
+| S-09 | `middlewares/require-role.ts` — `401` / `403`. **Complete (typecheck/lint/build pass).** Reads `res.locals` from S-08; mounted on doctor/admin routers. |
 | S-09a | Apply `attachSession` + `requireRole` to the protected route groups once those routes exist (`/api/appointments`, `/api/slots`, `/api/admin/*`). **Pending — was missing from the backlog.** |
 | C-01 | `client/src/api/auth.ts` — browser authClient config. **Complete (build/lint/typecheck pass).** Uses `NEXT_PUBLIC_API_URL` + `credentials: "include"`. |
 | C-02 | `/login` page + email sign-in behavior. **Complete (build/lint/typecheck pass).** Role-based redirect after login; Google button is a separate step. |
@@ -171,16 +171,20 @@ This is a backlog, not a promise that all steps fit in one day.
 | --- | --- |
 | S-10 | Doctor model + indexes. **Complete (typecheck/lint/build pass).** `modules/doctor/doctor.model.ts`: typed document, unique `userId`, compound search index. `ensureDoctorIndexes()` not called yet. |
 | S-10a | Refined doctor document: `rating?`, added `clinicAffiliation` + `bio?`, optional image/licence URL, reordered compound index (range field `fee` last). `database-design.md` synced. **Complete (typecheck/lint/build pass).** |
+| S-10b | Call `ensureDoctorIndexes()` in `server.ts` before `listen()` so the unique `userId` and compound search indexes actually exist in Atlas. **Pending — orphaned from S-10.** |
 | S-11 | Doctor profile service (upsert own profile). **Complete (typecheck/lint/build pass).** Explicit input allow-list; `isVerified`/`isSuspended` forced false on insert, never client-writable. |
-| S-12 | Operator profile endpoints (`GET/PATCH /api/doctors/me`) |
-| S-13 | Admin verification endpoint (list pending, approve/reject) |
+| S-12 | Operator profile endpoints (`GET/POST/PATCH /api/doctors/me`). **Complete (typecheck/lint/build pass; unauthenticated request returns 401).** `attachSession` + `requireRole("operator")` on the router; `userId` from session; express-validator on writes; mounted at `/api/doctors`. |
+| S-13 | Admin verification endpoint (`GET /api/admin/doctors/pending`, `PATCH /api/admin/doctors/:id/verify`). **Complete (typecheck/lint/build pass).** Admin-only; updates both doctor and user `isVerified`. |
 
 ### D. Discovery — Challenge 4
 | ID | Step |
 | --- | --- |
-| S-14 | Compound filter + sort in doctor service |
-| S-15 | Server-side `.skip()`/`.limit()` + `meta` |
-| S-16 | `GET /api/doctors` route |
+| S-14 | Compound filter + sort in doctor service. **Complete (typecheck/lint/build pass).** `buildDoctorFilter` (verified + non-suspended + department/location/fee range/name regex), `searchDoctors` with sort map. Pagination in S-15. |
+| S-14a | Location matching: anchored case-insensitive prefix regex; lowercase normalization on profile save. Ratings rely on MongoDB null ordering (owner decision 2026-12-19). **Complete (typecheck/lint/build pass).** |
+| S-15 (parent) | Server-side `.skip()`/`.limit()` + `meta` — split into S-15a and S-15b. |
+| S-15a | `.skip()`/`.limit()` in `searchDoctors`, page/pageSize clamped (max 50). **Complete (typecheck/lint/build pass).** |
+| S-15b | `countDocuments` + `meta` (page, pageSize, total, totalPages) in `DoctorSearchResult`. **Complete (typecheck/lint/build pass).** |
+| S-16 | `GET /api/doctors` route. **Complete (typecheck/lint/build pass; runtime: 200 with `{data,meta}`, invalid `pageSize` → 422).** Public route before `attachSession`; query validation; wires `searchDoctors`. |
 | C-08 | `client/src/api/doctors.ts` |
 | C-09 | `/doctors` page shell |
 | C-10 | DoctorCard component |
@@ -194,12 +198,40 @@ This is a backlog, not a promise that all steps fit in one day.
 
 **Prerequisites:** env values are configured by the owner; UD-07 is resolved.
 Still open: UD-03 (payment), UD-04 (AI), UD-05 (component kit/test tooling).
-Sonner dependency needs approval at C-06.
+Sonner was approved and added at C-06.
 
 ### F. Documentation gate
 | ID | Step |
 | --- | --- |
 | DOC-01 | `docs/api-specification.md` — envelopes, status/error codes, pagination, auth, implemented vs planned endpoints. **Complete (2026-12-19).** |
+
+## 6b. Orphan work register
+
+Per `../AGENTS.md` rule 14, any wiring or follow-up discovered during an
+operation gets an ID **here in the same change**. Nothing is "for later"
+without an ID.
+
+| ID | Item | Status |
+| --- | --- | --- |
+| S-05a | Call `closeDatabase()` on SIGINT/SIGTERM — currently unused (optional, not in assignment) | Pending |
+| APPT-INDEX | Unique partial index `(doctorId, date, startTime)` on `status: Confirmed` — must be created with the appointment model | Pending; part of the Day 20 split |
+| DASH-ROUTES | Role dashboard routes linked from the navbar (`/dashboard/*`) — currently 404 | Pending; part of the Day 21 split |
+| PUB-PAGES | Public routes linked from navbar but missing: `/departments`, `/how-it-works`, `/ai-assistant`, `/about`, `/contact` (`/doctors` is C-09) | Pending; split before build |
+| HOME-SECTIONS | Featured verified doctors (dynamic), trust metrics, testimonial slider, how-it-works section | Pending; split before build |
+| AUTH-GUARD | Client private-route guards so refresh keeps auth state (no 404/504 on reload) | Pending |
+| MOBILE-AUTH | Mobile navbar still shows Login/Register when logged in | Pending |
+| PROFILE-API | `PATCH /api/profile` + `POST /api/profile/avatar` (ImgBB upload) | Pending; split before build |
+| PROFILE-PAGE | Profile page: personal info, bio, phone, avatar (FR-21) | Pending |
+| ADMIN-UI | Admin screen for pending doctors + approve/reject (server S-13 exists) | Pending |
+| PAYMENT-UI | Client callback pages `/payment/success|fail|cancel`, payment history + receipt download (FR-19) | Pending |
+| SUBMIT-README | Both READMEs: name, summary, live URL, test credentials, local setup, features (NFR-07) | Pending |
+| DEPLOY | Vercel for both projects, production env, hard-refresh + CORS verification | Pending |
+| SUBMIT-COMMITS | Verify 32 meaningful commits in the single repo — owner makes them | Pending |
+| UI-SHADCN | Set up shadcn in `client/`, add the needed primitives, and replace the hand-written UI components. **Not implemented — decision recorded 2026-12-19.** | Pending |
+
+The register holds **operations only**. Day 20 and Day 21 have not been split
+into operation IDs yet — split them before implementing; a "day" is not an
+operation.
 
 After that, each operation follows: **PLAN → WAIT FOR APPROVAL → IMPLEMENT ONE
 OPERATION → EXPLAIN → VERIFY → WAIT FOR NEXT APPROVAL** (`../AGENTS.md` §9).
