@@ -1,5 +1,67 @@
-import { ObjectId } from "mongodb";
+import { ObjectId, type Filter, type Sort } from "mongodb";
 import { doctorCollection, type DoctorDocument } from "./doctor.model.js";
+
+export interface DoctorSearchFilters {
+  department?: string;
+  minFee?: number;
+  maxFee?: number;
+  location?: string;
+  q?: string;
+  sort?: "fee_asc" | "fee_desc" | "rating_desc" | "name_asc";
+}
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export function buildDoctorFilter(
+  filters: DoctorSearchFilters,
+): Filter<DoctorDocument> {
+  const filter: Filter<DoctorDocument> = {
+    isVerified: true,
+    isSuspended: false,
+  };
+
+  if (filters.department) filter.department = filters.department;
+  if (filters.location) {
+    // Prefix match: "sylhet" finds "sylhet city" and "sylhet, bangladesh".
+    filter.location = {
+      $regex: `^${escapeRegex(filters.location.trim().toLowerCase())}`,
+      $options: "i",
+    };
+  }
+  if (filters.q) filter.name = { $regex: escapeRegex(filters.q), $options: "i" };
+
+  if (filters.minFee !== undefined || filters.maxFee !== undefined) {
+    filter.fee = {};
+    if (filters.minFee !== undefined) filter.fee.$gte = filters.minFee;
+    if (filters.maxFee !== undefined) filter.fee.$lte = filters.maxFee;
+  }
+
+  return filter;
+}
+
+function doctorSort(sort: DoctorSearchFilters["sort"]): Sort {
+  switch (sort) {
+    case "fee_asc":
+      return { fee: 1 };
+    case "fee_desc":
+      return { fee: -1 };
+    case "name_asc":
+      return { name: 1 };
+    default:
+      return { rating: -1, name: 1 };
+  }
+}
+
+export async function searchDoctors(
+  filters: DoctorSearchFilters,
+): Promise<DoctorDocument[]> {
+  return doctorCollection
+    .find(buildDoctorFilter(filters))
+    .sort(doctorSort(filters.sort))
+    .toArray();
+}
 
 export interface DoctorProfileInput {
   name: string;
@@ -32,7 +94,7 @@ export async function upsertDoctorProfile(
       $set: {
         name: input.name,
         department: input.department,
-        location: input.location,
+        location: input.location.trim().toLowerCase(),
         clinicAffiliation: input.clinicAffiliation,
         fee: input.fee,
         qualification: input.qualification,
