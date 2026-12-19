@@ -101,6 +101,21 @@ export default function LoginPage() {
           </button>
         </form>
 
+        <div className="my-6 flex items-center gap-3">
+          <span className="h-px flex-1 bg-nirog-mint" />
+          <span className="text-caption text-nirog-ink/50">or</span>
+          <span className="h-px flex-1 bg-nirog-mint" />
+        </div>
+
+        <button
+          type="button"
+          onClick={handleGoogle}
+          disabled={isSubmitting}
+          className="w-full rounded-md border border-nirog-primary px-4 py-3 text-small font-medium text-nirog-primary transition-colors hover:bg-nirog-mint disabled:opacity-60"
+        >
+          Continue with Google
+        </button>
+
         <p className="mt-6 text-small text-nirog-ink/70">
           New to Nirog?{" "}
           <Link href="/register" className="text-nirog-primary underline">

@@ -156,8 +156,10 @@ This is a backlog, not a promise that all steps fit in one day.
 | S-09a | Apply `attachSession` + `requireRole` to the protected route groups once those routes exist (`/api/appointments`, `/api/slots`, `/api/admin/*`). **Pending — was missing from the backlog.** |
 | C-01 | `client/src/api/auth.ts` — browser authClient config. **Complete (build/lint/typecheck pass).** Uses `NEXT_PUBLIC_API_URL` + `credentials: "include"`. |
 | C-02 | `/login` page + email sign-in behavior. **Complete (build/lint/typecheck pass).** Role-based redirect after login; Google button is a separate step. |
-| C-02b | "Continue with Google" button on `/login` calling `authClient.signIn.social({ provider: "google", callbackURL: "/dashboard/patient" })`. **Pending — skipped earlier; do this before C-03.** |
-| C-03 | `/register` page + role selection + sign-up |
+| C-02b | "Continue with Google" button on `/login` calling `authClient.signIn.social({ provider: "google", callbackURL: "/dashboard/patient" })`. **Complete (build/lint/typecheck pass) — skipped item now fixed.** |
+| C-03 | `/register` page + role selection + sign-up. **Complete (build/lint/typecheck pass).** Sends `role` as `patient`/`operator`; server hook blocks `admin`. Uses a variable workaround because the client type lacks `role`. |
+| C-03a | Declare extra user fields (`role`, `isVerified`, `isSuspended`) on the browser client via `inferAdditionalFields` so types are accurate. **Pending — follow-up to C-03.** |
+| C-03b | "Continue with Google" button on `/register` using `signIn.social` with `callbackURL: "/dashboard/patient"`. **Complete (build/lint/typecheck pass).** |
 | C-04 | Client session hook |
 | C-05 | Navbar authenticated dropdown |
 | C-06 | Toast provider (add Sonner, pinned) |
