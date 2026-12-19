@@ -24,8 +24,9 @@ exact field names are confirmed in the auth operation (OD-05).
 
 ## 2. Document shapes
 
-Types below are TypeScript-style; `_id` is an `ObjectId` and is **never**
-serialized to clients. All dates on the wire are ISO-8601 UTC strings.
+Types below are TypeScript-style; `_id` is an `ObjectId`. It **is** returned in
+API responses as a 24-character hex string (owner decision 2026-12-19); do not
+strip or rename it. All dates on the wire are ISO-8601 UTC strings.
 
 ### 2.1 `user` (our added fields)
 | Field | Type | Notes |
@@ -181,8 +182,9 @@ distort the average. Admin analytics reuse the same stages with a broader
 - Doctor search (Challenge 4) is a `find()` with a compound filter, `sort()`,
   `.skip()`, and `.limit()` — not an in-memory filter.
 - Boundary validation with `express-validator`; domain rules in services.
-- ObjectIds never appear in responses; references are exposed as IDs only where
-  the contract allows, never `_id` of the user document.
+- `_id` is exposed in responses as a hex string; reference fields (`userId`,
+  `doctorId`, `slotId`, `patientId`) are likewise serialized as hex strings.
+  Do not rename `_id` to `id`.
 
 ## 7. ER diagram (simplified)
 

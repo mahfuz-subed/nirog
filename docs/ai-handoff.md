@@ -186,9 +186,11 @@ This is a backlog, not a promise that all steps fit in one day.
 | S-15b | `countDocuments` + `meta` (page, pageSize, total, totalPages) in `DoctorSearchResult`. **Complete (typecheck/lint/build pass).** |
 | S-16 | `GET /api/doctors` route. **Complete (typecheck/lint/build pass; runtime: 200 with `{data,meta}`, invalid `pageSize` → 422).** Public route before `attachSession`; query validation; wires `searchDoctors`. |
 | C-08 | `client/src/api/doctors.ts`. **Complete (build/lint/typecheck pass).** Typed `searchDoctors(query)` with URLSearchParams and error-envelope handling. |
-| C-09 | `/doctors` page shell |
-| C-10 | DoctorCard component |
-| C-11 | Filter controls UI |
+| C-09 | `/doctors` page shell. **Complete (build/lint/typecheck pass).** Heading + description route; no data/cards/filters yet. Plain Tailwind — shadcn refactor tracked as `UI-SHADCN`. |
+| C-10 | DoctorCard component. **Complete (build/lint/typecheck pass).** Shows avatar/initials, name, qualification, department/location, fee, rating or "New"; links to `/doctors/${_id}`. Plain Tailwind — shadcn refactor tracked as `UI-SHADCN`. |
+| C-11 (parent) | Filter controls UI — split into C-11a and C-11b. |
+| C-11a | Presentational `DoctorFilters` form: name, department, location, fee range, sort, submit. No state or API wiring. **Complete (build/lint/typecheck pass).** Plain Tailwind — shadcn refactor tracked as `UI-SHADCN`. |
+| C-11b | Filter state + wiring to `searchDoctors`. **Complete (build/lint/typecheck pass).** Controlled `DoctorFilters`, page fetches on mount and on submit, loading/error/result-count states. Results grid/pagination in C-12. |
 | C-12 | Results grid + pagination wiring |
 
 ### E. Demo data
@@ -228,8 +230,9 @@ without an ID.
 | DEPLOY | Vercel for both projects, production env, hard-refresh + CORS verification | Pending |
 | SUBMIT-COMMITS | Verify 32 meaningful commits in the single repo — owner makes them | Pending |
 | UI-SHADCN | Set up shadcn in `client/`, add the needed primitives, and replace the hand-written UI components. **Not implemented — decision recorded 2026-12-19.** | Pending |
-| S-16a | Sanitize `GET /api/doctors` response: remove raw `_id`, expose `id` (AGENTS §3.6 — no ObjectIds in responses). Discovered while typing C-08. | Pending |
-| S-12a | Sanitize `/api/doctors/me` response the same way. | Pending |
+| S-16a | Sanitize `GET /api/doctors` response: remove raw `_id`, expose `id`. **No longer required (owner decision 2026-12-19): `_id` is kept as a string; no sanitization. Retained for traceability.** |
+| S-12a | Sanitize `/api/doctors/me` response the same way. **No longer required (owner decision 2026-12-19): `_id` is kept as a string; no sanitization. Retained for traceability.** |
+| DOCTOR-DETAIL-PAGE | `/doctors/[id]` page linked from DoctorCard — currently 404. Needed for the booking link (FR-14). Discovered while building C-10. | Pending |
 
 The register holds **operations only**. Day 20 and Day 21 have not been split
 into operation IDs yet — split them before implementing; a "day" is not an

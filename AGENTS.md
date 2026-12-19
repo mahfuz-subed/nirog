@@ -154,10 +154,12 @@ server/src/
 - Status codes: `200`, `201`, `204`, `400`, `401` (no session), `403` (wrong
   role), `404`, `409` (slot collision), `422` (validation), `500` (fault only).
 - All wire timestamps are ISO-8601 UTC.
+- MongoDB `_id` **is** returned in API responses, serialized as a 24-character
+  hex string (the standard JSON form of an ObjectId). Do not strip it or rename
+  it to `id` — owner decision 2026-12-19. Frontend types declare `_id: string`.
 - Never trust client-supplied doctor id/name, fee, status, or identity — derive
   them from the active BetterAuth session server-side.
-- The full contract will live in `docs/api-specification.md` (not yet created);
-  until then these conventions apply.
+- The full contract lives in `docs/api-specification.md` (created by DOC-01).
 
 ### 3.7 Data and concurrency
 - All database access goes through the feature service/model layer.

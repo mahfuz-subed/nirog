@@ -10,7 +10,10 @@
 - Base URL: `NEXT_PUBLIC_API_URL` on the client (local: `http://localhost:5000`).
 - All bodies are JSON. Success: `{ "data": ..., "meta": ... }`.
   Error: `{ "error": { "code": "...", "message": "...", "details?": ... } }`.
-- No bare arrays, scalars, stack traces, DB details, or ObjectIds in responses.
+- No bare arrays, scalars, stack traces, or DB details in responses.
+- MongoDB `_id` **is** returned, serialized as a 24-character hex string
+  (owner decision 2026-12-19). Frontend types declare `_id: string`; do not
+  rename it to `id` or strip it.
 - Timestamps on the wire are ISO-8601 UTC strings.
 - Calendar dates are `YYYY-MM-DD`; local times are `HH:mm` with Asia/Dhaka
   metadata. Audit timestamps are UTC instants and never derive a schedule date.

@@ -5,6 +5,7 @@ if (!baseURL) {
 }
 
 export interface DoctorSummary {
+  _id: string;
   name: string;
   department: string;
   location: string;
