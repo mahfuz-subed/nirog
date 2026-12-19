@@ -28,10 +28,13 @@ export default function RegisterPage() {
     setError("");
     setIsSubmitting(true);
 
-    // Assigned to a variable first: BetterAuth forwards extra fields to the
-    // server, but the browser client's generated type doesn't declare `role`.
-    const payload = { name, email, password, image, role };
-    const result = await authClient.signUp.email(payload);
+    const result = await authClient.signUp.email({
+      name,
+      email,
+      password,
+      image,
+      role,
+    });
 
     if (result.error) {
       setError(result.error.message ?? "Unable to create account");

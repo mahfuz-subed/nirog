@@ -158,11 +158,12 @@ This is a backlog, not a promise that all steps fit in one day.
 | C-02 | `/login` page + email sign-in behavior. **Complete (build/lint/typecheck pass).** Role-based redirect after login; Google button is a separate step. |
 | C-02b | "Continue with Google" button on `/login` calling `authClient.signIn.social({ provider: "google", callbackURL: "/dashboard/patient" })`. **Complete (build/lint/typecheck pass) — skipped item now fixed.** |
 | C-03 | `/register` page + role selection + sign-up. **Complete (build/lint/typecheck pass).** Sends `role` as `patient`/`operator`; server hook blocks `admin`. Uses a variable workaround because the client type lacks `role`. |
-| C-03a | Declare extra user fields (`role`, `isVerified`, `isSuspended`) on the browser client via `inferAdditionalFields` so types are accurate. **Pending — follow-up to C-03.** |
+| C-03a | Declare extra user fields on the browser client via `inferAdditionalFields`. **Complete (build/lint/typecheck pass).** Field config mirrors the server: `role` has a default, booleans are `input: false`. The C-03 variable workaround was removed. |
 | C-03b | "Continue with Google" button on `/register` using `signIn.social` with `callbackURL: "/dashboard/patient"`. **Complete (build/lint/typecheck pass).** |
-| C-04 | Client session hook |
-| C-05 | Navbar authenticated dropdown |
-| C-06 | Toast provider (add Sonner, pinned) |
+| C-04 | Client session hook. **Complete (build/lint/typecheck pass).** `useSession()` returns session, user, typed role, `isPending`, error; not consumed yet. |
+| C-05 | Navbar authenticated dropdown. **Complete (build/lint/typecheck pass).** Avatar initials, name, role badge, role-based Dashboard/Queue/Profile links; Logout button is visual only until C-07. Desktop only. |
+| C-05a | Show `user.image` as avatar via `next/image` with initials fallback; ImgBB host `i.ibb.co` allow-listed in `next.config.ts`. **Complete (build/lint/typecheck pass).** |
+| C-06 | Toast provider: Sonner `2.0.8` pinned and `<Toaster />` mounted in `layout.tsx`. **Complete (build/lint/typecheck pass).** |
 | C-07 | Logout behavior + toast |
 
 ### C. Doctor profile + verification

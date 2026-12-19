@@ -1,7 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { authClient } from "@/api/auth";
+import { useSession } from "@/api/session";
 
 const links = [
   { href: "/", label: "Home" },
@@ -21,6 +25,31 @@ const departments = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, role, isPending } = useSession();
+
+  const handleLogout = async () => {
+    try {
+      await authClient.signOut();
+      toast.success("You have been logged out");
+      router.push("/");
+    } catch {
+      toast.error("Unable to log out");
+    }
+  };
+
+  const roleLabel =
+    role === "operator" ? "Doctor" : role === "admin" ? "Admin" : "Patient";
+  const dashboardPath =
+    role === "operator"
+      ? "/dashboard/operator"
+      : role === "admin"
+        ? "/dashboard/admin"
+        : "/dashboard/patient";
+  const listPath =
+    role === "operator"
+      ? "/dashboard/operator/patients"
+      : "/dashboard/patient/appointments";
 
   const linkClass = (href: string) =>
     `border-b-2 pb-1 text-small transition-colors ${
@@ -91,18 +120,80 @@ export function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-2 md:flex">
-          <Link
-            href="/login"
-            className="rounded-md border border-nirog-primary px-4 py-2 text-small font-medium text-nirog-primary transition-colors hover:bg-nirog-mint"
-          >
-            Login
-          </Link>
-          <Link
-            href="/register"
-            className="rounded-md bg-nirog-primary px-4 py-2 text-small font-medium text-nirog-bg transition-colors hover:bg-nirog-forest"
-          >
-            Register
-          </Link>
+          {isPending ? (
+            <span className="text-small text-nirog-ink/50">…</span>
+          ) : user ? (
+            <details className="relative">
+              <summary className="flex cursor-pointer list-none items-center gap-2 rounded-md border border-nirog-mint px-3 py-2">
+                {user.image ? (
+                  <Image
+                    src={user.image}
+                    alt={`${user.name ?? "User"} avatar`}
+                    width={32}
+                    height={32}
+                    className="size-8 rounded-full object-cover"
+                  />
+                ) : (
+                  <span className="flex size-8 items-center justify-center rounded-full bg-nirog-primary text-small font-semibold text-white">
+                    {user.name?.charAt(0).toUpperCase()}
+                  </span>
+                )}
+                <span className="text-small text-nirog-ink">{user.name}</span>
+                <span className="rounded-full bg-nirog-mint px-2 py-0.5 text-caption font-medium text-nirog-primary">
+                  {roleLabel}
+                </span>
+              </summary>
+              <div className="absolute right-0 top-full mt-2 w-56 rounded-md border border-nirog-mint bg-nirog-bg p-2 shadow-lg">
+                <ul className="flex flex-col">
+                  <li>
+                    <Link
+                      href={dashboardPath}
+                      className="block rounded-md px-3 py-2 text-small text-nirog-ink hover:bg-nirog-mint"
+                    >
+                      Dashboard
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href={listPath}
+                      className="block rounded-md px-3 py-2 text-small text-nirog-ink hover:bg-nirog-mint"
+                    >
+                      {role === "operator" ? "Schedule Queue" : "My Appointments"}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href={`${dashboardPath}/profile`}
+                      className="block rounded-md px-3 py-2 text-small text-nirog-ink hover:bg-nirog-mint"
+                    >
+                      Profile Settings
+                    </Link>
+                  </li>
+                </ul>
+                <button
+                  type="button"
+                  className="mt-1 block w-full rounded-md border-t border-nirog-mint px-3 py-2 text-left text-small text-status-cancelled"
+                >
+                  Logout
+                </button>
+              </div>
+            </details>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="rounded-md border border-nirog-primary px-4 py-2 text-small font-medium text-nirog-primary transition-colors hover:bg-nirog-mint"
+              >
+                Login
+              </Link>
+              <Link
+                href="/register"
+                className="rounded-md bg-nirog-primary px-4 py-2 text-small font-medium text-nirog-bg transition-colors hover:bg-nirog-forest"
+              >
+                Register
+              </Link>
+            </>
+          )}
         </div>
 
         <details className="md:hidden">
