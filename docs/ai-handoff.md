@@ -119,6 +119,7 @@ aggregations, AI assistant, profile/contact, deployment, READMEs, seeds, commits
 - `OP-011` — Department card component: one reusable card (icon + name + link).
   **Complete (build/lint/typecheck pass).**
 - `OP-012` — Department data array and render six cards in the section.
+- `OP-012a` — Home department cards link to `/doctors?department=<slug>` (filtered results) instead of `/departments#slug`. **Pending — bug reported 2026-12-20.**
   **Complete (build/lint/typecheck pass).**
 - `OP-013` — Equal-height responsive grid styling for the six cards.
   **Complete (build/lint/typecheck pass).**
@@ -227,7 +228,7 @@ without an ID.
 | PUB-PAGES-a | `/departments` page with 6 shadcn cards and anchor IDs matching the navbar hover links; each links to `/doctors?department=<slug>`. **Complete (build/lint/typecheck pass).** |
 | PUB-PAGES-b | `/how-it-works` page. **No longer required (owner decision 2026-12-20): requirement only needs the home section + navbar link.** ID retained for traceability; replaced by anchor `/#how-it-works` on the navbar and `id="how-it-works"` on the home section. |
 | PUB-PAGES-c | `/about` page: vision, mission, advisory team, partner centers, clinical standards using shadcn cards. **Complete (build/lint/typecheck pass).** |
-| PUB-PAGES-d | `/contact` page + `CONTACT-API`. **Pending.** |
+| PUB-PAGES-d | `/contact` page + `CONTACT-API`. **Complete (build/lint/typecheck pass; API smoke: valid → 201, invalid → 422).** shadcn form with toast, hotlines, emergency number, OSM embed map. |
 | HOME-SECTIONS (parent) | Featured doctors, trust metrics/testimonials, how-it-works — split into a/b/c. |
 | HOME-SECTIONS-a | Featured verified specialists section on home: fetches `searchDoctors({ sort: "rating_desc", pageSize: 4 })` and renders shadcn `DoctorCard`s. **Complete (build/lint/typecheck pass).** |
 | HOME-SECTIONS-b | Trust metrics banner + testimonial slider (3 realistic patient quotes) using shadcn `Card`/`Button`. Metrics count up 0→target via `motion` `animate`, respecting reduced motion. **Complete (build/lint/typecheck pass).** |
@@ -243,7 +244,7 @@ without an ID.
 | SUBMIT-COMMITS | Verify 32 meaningful commits in the single repo — owner makes them | Pending |
 | UI-SHADCN (parent) | shadcn setup + doctors-page refactor — completed as UI-SHADCN-a/b/c. |
 | UI-SHADCN-a | `shadcn init` + theme variables mapped to Nirog emerald/lime; exact versions pinned. **Complete (2026-12-20).** |
-| UI-SHADCN-b | Added primitives: button, input, select, card, badge. **Complete (2026-12-20).** |
+| UI-SHADCN-b | Added primitives: button, input, select, card, badge, textarea (textarea added with the contact page). **Complete (2026-12-20).** |
 | UI-SHADCN-c | Refactored only doctors-page components (DoctorCard, DoctorFilters, pagination) to shadcn primitives. Other components unchanged. **Complete (build/lint/typecheck pass).** |
 | S-16a | Sanitize `GET /api/doctors` response: remove raw `_id`, expose `id`. **No longer required (owner decision 2026-12-19): `_id` is kept as a string; no sanitization. Retained for traceability.** |
 | S-12a | Sanitize `/api/doctors/me` response the same way. **No longer required (owner decision 2026-12-19): `_id` is kept as a string; no sanitization. Retained for traceability.** |

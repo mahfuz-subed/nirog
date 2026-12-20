@@ -5,6 +5,7 @@ import { env } from "./config/env.js";
 import { errorHandler } from "./middlewares/error.js";
 import { auth } from "./modules/auth/auth.model.js";
 import { adminRoutes } from "./modules/admin/admin.routes.js";
+import { contactRoutes } from "./modules/contact/contact.routes.js";
 import { doctorRoutes } from "./modules/doctor/doctor.routes.js";
 
 export const app = express();
@@ -21,6 +22,7 @@ app.get("/api/health", (_request, response) => {
 });
 
 app.use("/api/doctors", doctorRoutes);
+app.use("/api", contactRoutes);
 app.use("/api/admin", adminRoutes);
 
 app.use((_request, response) => {
