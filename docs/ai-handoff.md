@@ -123,7 +123,7 @@ aggregations, AI assistant, profile/contact, deployment, READMEs, seeds, commits
 - `OP-013` — Equal-height responsive grid styling for the six cards.
   **Complete (build/lint/typecheck pass).**
 - `OP-014` — Hero search submit wiring: reads the two fields and pushes to
-  `/doctors?specialty=…&city=…`. **Complete (build/lint/typecheck pass).**
+  `/doctors?q=…&city=…` (doctor name + city; owner decision 2026-12-20). **Complete (build/lint/typecheck pass).**
 
 Each step: client `build`, `lint`, `typecheck` pass; the owner commits.
 All micro-operations planned for 2026-12-17 are done.
@@ -191,6 +191,8 @@ This is a backlog, not a promise that all steps fit in one day.
 | C-11 (parent) | Filter controls UI — split into C-11a and C-11b. |
 | C-11a | Presentational `DoctorFilters` form: name, department, location, fee range, sort, submit. No state or API wiring. **Complete (build/lint/typecheck pass).** Plain Tailwind — shadcn refactor tracked as `UI-SHADCN`. |
 | C-11b | Filter state + wiring to `searchDoctors`. **Complete (build/lint/typecheck pass).** Controlled `DoctorFilters`, page fetches on mount and on submit, loading/error/result-count states. Results grid/pagination in C-12. |
+| C-11c | Read hero `q` (doctor name) and `city` query params on `/doctors` and apply them to the filter state and first search. **Complete (build/lint/typecheck pass).** Uses `useSearchParams` inside a Suspense boundary; legacy `specialty`/`location` aliases still accepted. |
+| C-11d | Render human-readable labels in shadcn Select triggers (department name, sort label) instead of raw `value` strings. **Complete (build/lint/typecheck pass) — bug fixed 2026-12-20.** |
 | C-12 (parent) | Results grid + pagination wiring — split into C-12a and C-12b. |
 | C-12a | Responsive results grid of `DoctorCard` + empty state. **Complete (build/lint/typecheck pass).** |
 | C-12b | Pagination controls using `meta.totalPages`. **Complete (build/lint/typecheck pass).** Previous/Next + page indicator; new searches reset to page 1. |
@@ -221,9 +223,12 @@ without an ID.
 | APPT-INDEX | Unique partial index `(doctorId, date, startTime)` on `status: Confirmed` — must be created with the appointment model | Pending; part of the Day 20 split |
 | DASH-ROUTES | Role dashboard routes linked from the navbar (`/dashboard/*`) — currently 404 | Pending; part of the Day 21 split |
 | PUB-PAGES | Public routes linked from navbar but missing: `/departments`, `/how-it-works`, `/ai-assistant`, `/about`, `/contact` (`/doctors` is C-09) | Pending; split before build |
-| HOME-SECTIONS | Featured verified doctors (dynamic), trust metrics, testimonial slider, how-it-works section | Pending; split before build |
+| HOME-SECTIONS (parent) | Featured doctors, trust metrics/testimonials, how-it-works — split into a/b/c. |
+| HOME-SECTIONS-a | Featured verified specialists section on home: fetches `searchDoctors({ sort: "rating_desc", pageSize: 4 })` and renders shadcn `DoctorCard`s. **Complete (build/lint/typecheck pass).** |
+| HOME-SECTIONS-b | Trust metrics banner + testimonial slider (3 realistic patient quotes) using shadcn `Card`/`Button`. Metrics count up 0→target via `motion` `animate`, respecting reduced motion. **Complete (build/lint/typecheck pass).** |
+| HOME-SECTIONS-c | How CareSync Works section. **Pending.** |
 | AUTH-GUARD | Client private-route guards so refresh keeps auth state (no 404/504 on reload) | Pending |
-| MOBILE-AUTH | Mobile navbar still shows Login/Register when logged in | Pending |
+| MOBILE-AUTH | Mobile navbar authenticated state. **Complete (build/lint/typecheck pass).** Mobile menu now shows avatar/initials, name, role Badge, role-based links and shadcn Logout Button; guests still see Login/Register. |
 | PROFILE-API | `PATCH /api/profile` + `POST /api/profile/avatar` (ImgBB upload) | Pending; split before build |
 | PROFILE-PAGE | Profile page: personal info, bio, phone, avatar (FR-21) | Pending |
 | ADMIN-UI | Admin screen for pending doctors + approve/reject (server S-13 exists) | Pending |

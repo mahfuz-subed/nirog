@@ -121,7 +121,7 @@ readable at a glance. Feedback/rating stars may use the Pending amber.
 └─────────────────────────────────────────────────┘
 ┌──────────────────── HERO ──────────────────────┐
 │  Find verified specialist care, near you       │
-│  [ Specialty / City ............ ] [ Search ]  │
+│  [ Doctor name / City .......... ] [ Search ]  │
 └─────────────────────────────────────────────────┘
    FEATURED VERIFIED SPECIALISTS  →  4 equal cards
    BROWSE BY DEPARTMENT           →  6 category cards

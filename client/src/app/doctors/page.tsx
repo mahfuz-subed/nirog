@@ -1,14 +1,26 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { searchDoctors } from "@/api/doctors";
 import type { DoctorQuery, DoctorSearchResult } from "@/api/doctors";
 import { Button } from "@/components/ui/button";
 import { DoctorCard } from "@/components/doctor-card";
 import { DoctorFilters } from "@/components/doctor-filters";
 
-export default function DoctorsPage() {
-  const [query, setQuery] = useState<DoctorQuery>({});
+function DoctorsContent() {
+  const searchParams = useSearchParams();
+
+  const initialQuery = useMemo<DoctorQuery>(
+    () => ({
+      q: searchParams.get("specialty") ?? searchParams.get("q") ?? undefined,
+      location:
+        searchParams.get("city") ?? searchParams.get("location") ?? undefined,
+    }),
+    [searchParams],
+  );
+
+  const [query, setQuery] = useState<DoctorQuery>(initialQuery);
   const [result, setResult] = useState<DoctorSearchResult | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -47,8 +59,11 @@ export default function DoctorsPage() {
 
     const load = async () => {
       try {
-        const initial = await searchDoctors({});
-        if (active) setResult(initial);
+        const initial = await searchDoctors(initialQuery);
+        if (active) {
+          setQuery(initialQuery);
+          setResult(initial);
+        }
       } catch (caught) {
         if (active) {
           setError(
@@ -66,7 +81,7 @@ export default function DoctorsPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialQuery]);
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -137,5 +152,19 @@ export default function DoctorsPage() {
         </div>
       )}
     </main>
+  );
+}
+
+export default function DoctorsPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto max-w-7xl px-4 py-12 text-small text-nirog-ink/70">
+          Loading specialists…
+        </main>
+      }
+    >
+      <DoctorsContent />
+    </Suspense>
   );
 }

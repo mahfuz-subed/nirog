@@ -6,6 +6,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { authClient } from "@/api/auth";
 import { useSession } from "@/api/session";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 const links = [
   { href: "/", label: "Home" },
@@ -216,19 +218,63 @@ export function Navbar() {
                 </Link>
               </li>
             </ul>
-            <div className="mt-3 flex gap-2 border-t border-nirog-mint pt-3">
-              <Link
-                href="/login"
-                className="flex-1 rounded-md border border-nirog-primary px-3 py-2 text-center text-small text-nirog-primary"
-              >
-                Login
-              </Link>
-              <Link
-                href="/register"
-                className="flex-1 rounded-md bg-nirog-primary px-3 py-2 text-center text-small text-nirog-bg"
-              >
-                Register
-              </Link>
+            <div className="mt-3 border-t border-nirog-mint pt-3">
+              {isPending ? (
+                <p className="text-small text-nirog-ink/50">…</p>
+              ) : user ? (
+                <>
+                  <div className="flex items-center gap-2">
+                    <span className="flex size-8 items-center justify-center rounded-full bg-nirog-primary text-small font-semibold text-white">
+                      {user.name?.charAt(0).toUpperCase()}
+                    </span>
+                    <span className="text-small text-nirog-ink">{user.name}</span>
+                    <Badge variant="secondary">{roleLabel}</Badge>
+                  </div>
+                  <ul className="mt-3 flex flex-col gap-2">
+                    <li>
+                      <Link href={dashboardPath} className="text-small text-nirog-ink">
+                        Dashboard
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={listPath} className="text-small text-nirog-ink">
+                        {role === "operator" ? "Schedule Queue" : "My Appointments"}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href={`${dashboardPath}/profile`}
+                        className="text-small text-nirog-ink"
+                      >
+                        Profile Settings
+                      </Link>
+                    </li>
+                  </ul>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleLogout}
+                    className="mt-3 w-full text-status-cancelled"
+                  >
+                    Logout
+                  </Button>
+                </>
+              ) : (
+                <div className="flex gap-2">
+                  <Link
+                    href="/login"
+                    className={buttonVariants({ variant: "outline", className: "flex-1" })}
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    href="/register"
+                    className={buttonVariants({ className: "flex-1" })}
+                  >
+                    Register
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </details>

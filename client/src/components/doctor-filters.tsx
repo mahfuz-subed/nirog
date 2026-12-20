@@ -22,6 +22,21 @@ const departments = [
 
 const labelClass = "text-small text-nirog-ink";
 
+const sortLabels: Record<NonNullable<DoctorQuery["sort"]>, string> = {
+  rating_desc: "Highest rated",
+  fee_asc: "Fee: low to high",
+  fee_desc: "Fee: high to low",
+  name_asc: "Name: A to Z",
+};
+
+function departmentLabel(slug: string | undefined): string {
+  if (!slug) return "All departments";
+  return (
+    departments.find((department) => department.toLowerCase().replace(/\s+/g, "-") === slug) ??
+    "All departments"
+  );
+}
+
 function numberOrUndefined(value: string): number | undefined {
   if (value === "") return undefined;
   const parsed = Number(value);
@@ -70,7 +85,7 @@ export function DoctorFilters({ value, onChange, onSearch }: DoctorFiltersProps)
           }
         >
           <SelectTrigger className="mt-1 w-full" aria-label="Department">
-            <SelectValue placeholder="All departments" />
+            <SelectValue>{departmentLabel(value.department)}</SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All departments</SelectItem>
@@ -142,7 +157,7 @@ export function DoctorFilters({ value, onChange, onSearch }: DoctorFiltersProps)
           }
         >
           <SelectTrigger className="mt-1 w-full" aria-label="Sort by">
-            <SelectValue />
+            <SelectValue>{sortLabels[value.sort ?? "rating_desc"]}</SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="rating_desc">Highest rated</SelectItem>
