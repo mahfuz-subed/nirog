@@ -16,6 +16,7 @@ function DoctorsContent() {
       q: searchParams.get("specialty") ?? searchParams.get("q") ?? undefined,
       location:
         searchParams.get("city") ?? searchParams.get("location") ?? undefined,
+      department: searchParams.get("department") ?? undefined,
     }),
     [searchParams],
   );

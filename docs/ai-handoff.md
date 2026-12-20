@@ -193,6 +193,7 @@ This is a backlog, not a promise that all steps fit in one day.
 | C-11b | Filter state + wiring to `searchDoctors`. **Complete (build/lint/typecheck pass).** Controlled `DoctorFilters`, page fetches on mount and on submit, loading/error/result-count states. Results grid/pagination in C-12. |
 | C-11c | Read hero `q` (doctor name) and `city` query params on `/doctors` and apply them to the filter state and first search. **Complete (build/lint/typecheck pass).** Uses `useSearchParams` inside a Suspense boundary; legacy `specialty`/`location` aliases still accepted. |
 | C-11d | Render human-readable labels in shadcn Select triggers (department name, sort label) instead of raw `value` strings. **Complete (build/lint/typecheck pass) — bug fixed 2026-12-20.** |
+| C-11e | Read `department` query param on `/doctors` (from department cards) into the filter state and first search. **Complete (build/lint/typecheck pass) — bug fixed 2026-12-20.** |
 | C-12 (parent) | Results grid + pagination wiring — split into C-12a and C-12b. |
 | C-12a | Responsive results grid of `DoctorCard` + empty state. **Complete (build/lint/typecheck pass).** |
 | C-12b | Pagination controls using `meta.totalPages`. **Complete (build/lint/typecheck pass).** Previous/Next + page indicator; new searches reset to page 1. |
@@ -222,7 +223,11 @@ without an ID.
 | S-05a | Call `closeDatabase()` on SIGINT/SIGTERM — currently unused (optional, not in assignment) | Pending |
 | APPT-INDEX | Unique partial index `(doctorId, date, startTime)` on `status: Confirmed` — must be created with the appointment model | Pending; part of the Day 20 split |
 | DASH-ROUTES | Role dashboard routes linked from the navbar (`/dashboard/*`) — currently 404 | Pending; part of the Day 21 split |
-| PUB-PAGES | Public routes linked from navbar but missing: `/departments`, `/how-it-works`, `/ai-assistant`, `/about`, `/contact` (`/doctors` is C-09) | Pending; split before build |
+| PUB-PAGES (parent) | Public routes linked from navbar — split into a/b/c/d. |
+| PUB-PAGES-a | `/departments` page with 6 shadcn cards and anchor IDs matching the navbar hover links; each links to `/doctors?department=<slug>`. **Complete (build/lint/typecheck pass).** |
+| PUB-PAGES-b | `/how-it-works` page. **Pending.** |
+| PUB-PAGES-c | `/about` page. **Pending.** |
+| PUB-PAGES-d | `/contact` page + `CONTACT-API`. **Pending.** |
 | HOME-SECTIONS (parent) | Featured doctors, trust metrics/testimonials, how-it-works — split into a/b/c. |
 | HOME-SECTIONS-a | Featured verified specialists section on home: fetches `searchDoctors({ sort: "rating_desc", pageSize: 4 })` and renders shadcn `DoctorCard`s. **Complete (build/lint/typecheck pass).** |
 | HOME-SECTIONS-b | Trust metrics banner + testimonial slider (3 realistic patient quotes) using shadcn `Card`/`Button`. Metrics count up 0→target via `motion` `animate`, respecting reduced motion. **Complete (build/lint/typecheck pass).** |
