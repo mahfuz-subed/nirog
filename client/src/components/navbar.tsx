@@ -12,7 +12,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 const links = [
   { href: "/", label: "Home" },
   { href: "/doctors", label: "Find Specialists" },
-  { href: "/how-it-works", label: "How It Works" },
+  { href: "/#how-it-works", label: "How It Works" },
   { href: "/ai-assistant", label: "AI Health Assistant" },
 ];
 

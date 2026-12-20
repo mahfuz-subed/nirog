@@ -43,7 +43,7 @@ distinction feature (out of v1 unless added).
 
 | ID | Requirement | Pri | Refs |
 | --- | --- | --- | --- |
-| FR-08 | Navbar: Nirog brand + health icon, Home / Find Specialists / Clinics & Departments / How It Works / AI Health Assistant; unauthenticated Login + Register; authenticated avatar, name, role badge, dropdown (dashboard, appointments/schedule, profile, logout). | P0 | NFR-04 |
+| FR-08 | Navbar: Nirog brand wordmark, Home / Find Specialists / Clinics & Departments / How It Works (links to `/#how-it-works` home section) / AI Health Assistant; unauthenticated Login + Register; authenticated avatar, name, role badge, dropdown (dashboard, appointments/schedule, profile, logout). | P0 | NFR-04 |
 | FR-09 | Footer: brand logo, health disclaimer, copyright, quick links, social links with X logo. | P0 | NFR-04 |
 | FR-10 | Animated hero banner with quick search by doctor name or city (owner decision 2026-12-20; the name field maps to the API's `q`). | P0 | NFR-04 |
 | FR-11 | Featured verified specialists fetched dynamically from MongoDB. | P0 | BR-01 |

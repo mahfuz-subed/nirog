@@ -33,7 +33,10 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <section
+      id="how-it-works"
+      className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 sm:px-6 lg:px-8"
+    >
       <h2 className="text-center font-display text-section font-semibold text-nirog-ink">
         How Nirog works
       </h2>

@@ -225,8 +225,8 @@ without an ID.
 | DASH-ROUTES | Role dashboard routes linked from the navbar (`/dashboard/*`) — currently 404 | Pending; part of the Day 21 split |
 | PUB-PAGES (parent) | Public routes linked from navbar — split into a/b/c/d. |
 | PUB-PAGES-a | `/departments` page with 6 shadcn cards and anchor IDs matching the navbar hover links; each links to `/doctors?department=<slug>`. **Complete (build/lint/typecheck pass).** |
-| PUB-PAGES-b | `/how-it-works` page. **Pending.** |
-| PUB-PAGES-c | `/about` page. **Pending.** |
+| PUB-PAGES-b | `/how-it-works` page. **No longer required (owner decision 2026-12-20): requirement only needs the home section + navbar link.** ID retained for traceability; replaced by anchor `/#how-it-works` on the navbar and `id="how-it-works"` on the home section. |
+| PUB-PAGES-c | `/about` page: vision, mission, advisory team, partner centers, clinical standards using shadcn cards. **Complete (build/lint/typecheck pass).** |
 | PUB-PAGES-d | `/contact` page + `CONTACT-API`. **Pending.** |
 | HOME-SECTIONS (parent) | Featured doctors, trust metrics/testimonials, how-it-works — split into a/b/c. |
 | HOME-SECTIONS-a | Featured verified specialists section on home: fetches `searchDoctors({ sort: "rating_desc", pageSize: 4 })` and renders shadcn `DoctorCard`s. **Complete (build/lint/typecheck pass).** |
