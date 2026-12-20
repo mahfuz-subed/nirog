@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { searchDoctors } from "@/api/doctors";
 import type { DoctorSummary } from "@/api/doctors";
 import { DoctorCard } from "@/components/doctor-card";
 
 export function FeaturedDoctors() {
+  const reducedMotion = useReducedMotion();
   const [doctors, setDoctors] = useState<DoctorSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -61,11 +63,16 @@ export function FeaturedDoctors() {
         )}
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+      >
         {doctors.map((doctor) => (
           <DoctorCard key={doctor._id} doctor={doctor} />
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }

@@ -226,7 +226,7 @@ without an ID.
 | HOME-SECTIONS (parent) | Featured doctors, trust metrics/testimonials, how-it-works — split into a/b/c. |
 | HOME-SECTIONS-a | Featured verified specialists section on home: fetches `searchDoctors({ sort: "rating_desc", pageSize: 4 })` and renders shadcn `DoctorCard`s. **Complete (build/lint/typecheck pass).** |
 | HOME-SECTIONS-b | Trust metrics banner + testimonial slider (3 realistic patient quotes) using shadcn `Card`/`Button`. Metrics count up 0→target via `motion` `animate`, respecting reduced motion. **Complete (build/lint/typecheck pass).** |
-| HOME-SECTIONS-c | How CareSync Works section. **Pending.** |
+| HOME-SECTIONS-c | How Nirog Works section: 4 shadcn cards (Find a doctor → Pick a slot → Pay securely → Get consultation) with Lucide icons. **Complete (build/lint/typecheck pass).** |
 | AUTH-GUARD | Client private-route guards so refresh keeps auth state (no 404/504 on reload) | Pending |
 | MOBILE-AUTH | Mobile navbar authenticated state. **Complete (build/lint/typecheck pass).** Mobile menu now shows avatar/initials, name, role Badge, role-based links and shadcn Logout Button; guests still see Login/Register. |
 | PROFILE-API | `PATCH /api/profile` + `POST /api/profile/avatar` (ImgBB upload) | Pending; split before build |
