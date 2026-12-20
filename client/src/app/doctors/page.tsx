@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { searchDoctors } from "@/api/doctors";
 import type { DoctorQuery, DoctorSearchResult } from "@/api/doctors";
+import { DoctorCard } from "@/components/doctor-card";
 import { DoctorFilters } from "@/components/doctor-filters";
 
 export default function DoctorsPage() {
@@ -24,6 +25,21 @@ export default function DoctorsPage() {
       setIsLoading(false);
     }
   }, []);
+
+  const handleSearch = () => {
+    const next = { ...query, page: 1 };
+    setQuery(next);
+    void runSearch(next);
+  };
+
+  const goToPage = (page: number) => {
+    const next = { ...query, page };
+    setQuery(next);
+    void runSearch(next);
+  };
+
+  const currentPage = query.page ?? 1;
+  const totalPages = result?.meta.totalPages ?? 0;
 
   useEffect(() => {
     let active = true;
@@ -64,7 +80,7 @@ export default function DoctorsPage() {
         <DoctorFilters
           value={query}
           onChange={setQuery}
-          onSearch={() => void runSearch(query)}
+          onSearch={handleSearch}
         />
       </div>
 
@@ -76,11 +92,49 @@ export default function DoctorsPage() {
           </p>
         )}
         {result && (
-          <p className="text-small text-nirog-ink/70">
-            {result.meta.total} specialists found
-          </p>
+          <>
+            <p className="text-small text-nirog-ink/70">
+              {result.meta.total} specialists found
+            </p>
+            {result.data.length === 0 ? (
+              <p className="mt-4 text-small text-nirog-ink/70">
+                No specialists match these filters. Try a different department
+                or location.
+              </p>
+            ) : (
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {result.data.map((doctor) => (
+                  <DoctorCard key={doctor._id} doctor={doctor} />
+                ))}
+              </div>
+            )}
+          </>
         )}
       </div>
+
+      {result && totalPages > 1 && (
+        <div className="mt-6 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            disabled={currentPage <= 1 || isLoading}
+            onClick={() => goToPage(currentPage - 1)}
+            className="rounded-md border border-nirog-primary px-4 py-2 text-small font-medium text-nirog-primary transition-colors hover:bg-nirog-mint disabled:opacity-50"
+          >
+            Previous
+          </button>
+          <span className="text-small text-nirog-ink/70">
+            Page {currentPage} of {totalPages}
+          </span>
+          <button
+            type="button"
+            disabled={currentPage >= totalPages || isLoading}
+            onClick={() => goToPage(currentPage + 1)}
+            className="rounded-md border border-nirog-primary px-4 py-2 text-small font-medium text-nirog-primary transition-colors hover:bg-nirog-mint disabled:opacity-50"
+          >
+            Next
+          </button>
+        </div>
+      )}
     </main>
   );
 }

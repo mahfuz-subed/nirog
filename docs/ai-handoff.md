@@ -191,7 +191,9 @@ This is a backlog, not a promise that all steps fit in one day.
 | C-11 (parent) | Filter controls UI — split into C-11a and C-11b. |
 | C-11a | Presentational `DoctorFilters` form: name, department, location, fee range, sort, submit. No state or API wiring. **Complete (build/lint/typecheck pass).** Plain Tailwind — shadcn refactor tracked as `UI-SHADCN`. |
 | C-11b | Filter state + wiring to `searchDoctors`. **Complete (build/lint/typecheck pass).** Controlled `DoctorFilters`, page fetches on mount and on submit, loading/error/result-count states. Results grid/pagination in C-12. |
-| C-12 | Results grid + pagination wiring |
+| C-12 (parent) | Results grid + pagination wiring — split into C-12a and C-12b. |
+| C-12a | Responsive results grid of `DoctorCard` + empty state. **Complete (build/lint/typecheck pass).** |
+| C-12b | Pagination controls using `meta.totalPages`. **Complete (build/lint/typecheck pass).** Previous/Next + page indicator; new searches reset to page 1. |
 
 ### E. Demo data
 | ID | Step |
