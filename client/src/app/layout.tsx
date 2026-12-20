@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Manrope, Public_Sans } from "next/font/google";
+import { Manrope, Public_Sans, Geist } from "next/font/google";
 import { Toaster } from "sonner";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const publicSans = Public_Sans({
   subsets: ["latin"],
@@ -28,7 +31,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${publicSans.variable} ${manrope.variable}`}>
+    <html lang="en" className={cn(publicSans.variable, manrope.variable, "font-sans", geist.variable)}>
       <body className="flex min-h-screen flex-col">
         <Navbar />
         <div className="flex-1">{children}</div>

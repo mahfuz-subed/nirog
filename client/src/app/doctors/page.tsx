@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { searchDoctors } from "@/api/doctors";
 import type { DoctorQuery, DoctorSearchResult } from "@/api/doctors";
+import { Button } from "@/components/ui/button";
 import { DoctorCard } from "@/components/doctor-card";
 import { DoctorFilters } from "@/components/doctor-filters";
 
@@ -114,25 +115,25 @@ export default function DoctorsPage() {
 
       {result && totalPages > 1 && (
         <div className="mt-6 flex items-center justify-center gap-4">
-          <button
+          <Button
             type="button"
+            variant="outline"
             disabled={currentPage <= 1 || isLoading}
             onClick={() => goToPage(currentPage - 1)}
-            className="rounded-md border border-nirog-primary px-4 py-2 text-small font-medium text-nirog-primary transition-colors hover:bg-nirog-mint disabled:opacity-50"
           >
             Previous
-          </button>
+          </Button>
           <span className="text-small text-nirog-ink/70">
             Page {currentPage} of {totalPages}
           </span>
-          <button
+          <Button
             type="button"
+            variant="outline"
             disabled={currentPage >= totalPages || isLoading}
             onClick={() => goToPage(currentPage + 1)}
-            className="rounded-md border border-nirog-primary px-4 py-2 text-small font-medium text-nirog-primary transition-colors hover:bg-nirog-mint disabled:opacity-50"
           >
             Next
-          </button>
+          </Button>
         </div>
       )}
     </main>

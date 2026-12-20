@@ -185,7 +185,7 @@ distinction feature (out of v1 unless added).
 | A-05 | Google OAuth credentials are available (see UD-07). |
 | A-06 | One public GitHub repository holds both packages and the docs. |
 | A-07 | A Vercel account is available for both projects. |
-| A-08 | Submission identity derived from the rename: `admin@nirog.com` and `nirog-health.vercel.app` — confirm before submission. |
+| A-08 | Submission identity derived from the rename: `admin@nirog.com` and `nirog-health.vercel.app`. Admin account created by S-17 (`Admin@123`); live URL still to be confirmed at deployment. |
 
 ## 8. Resolved decisions
 

@@ -1,6 +1,15 @@
 "use client";
 
 import type { DoctorQuery } from "@/api/doctors";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const departments = [
   "Cardiology",
@@ -10,9 +19,6 @@ const departments = [
   "Orthopedics",
   "General Medicine",
 ];
-
-const fieldClass =
-  "mt-1 w-full rounded-md border border-nirog-mint px-3 py-2 text-small text-nirog-ink focus:border-nirog-primary focus:outline-none focus:ring-2 focus:ring-nirog-primary/20";
 
 const labelClass = "text-small text-nirog-ink";
 
@@ -41,11 +47,10 @@ export function DoctorFilters({ value, onChange, onSearch }: DoctorFiltersProps)
         <label htmlFor="q" className={labelClass}>
           Search by name
         </label>
-        <input
+        <Input
           id="q"
-          name="q"
           type="search"
-          className={fieldClass}
+          className="mt-1"
           value={value.q ?? ""}
           onChange={(event) =>
             onChange({ ...value, q: event.target.value || undefined })
@@ -54,39 +59,41 @@ export function DoctorFilters({ value, onChange, onSearch }: DoctorFiltersProps)
       </div>
 
       <div>
-        <label htmlFor="department" className={labelClass}>
-          Department
-        </label>
-        <select
-          id="department"
-          name="department"
-          className={fieldClass}
-          value={value.department ?? ""}
-          onChange={(event) =>
-            onChange({ ...value, department: event.target.value || undefined })
+        <p className={labelClass}>Department</p>
+        <Select
+          value={value.department ?? "all"}
+          onValueChange={(next) =>
+            onChange({
+              ...value,
+              department: !next || next === "all" ? undefined : next,
+            })
           }
         >
-          <option value="">All departments</option>
-          {departments.map((department) => (
-            <option
-              key={department}
-              value={department.toLowerCase().replace(/\s+/g, "-")}
-            >
-              {department}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger className="mt-1 w-full" aria-label="Department">
+            <SelectValue placeholder="All departments" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All departments</SelectItem>
+            {departments.map((department) => (
+              <SelectItem
+                key={department}
+                value={department.toLowerCase().replace(/\s+/g, "-")}
+              >
+                {department}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       <div>
         <label htmlFor="location" className={labelClass}>
           Location
         </label>
-        <input
+        <Input
           id="location"
-          name="location"
           type="text"
-          className={fieldClass}
+          className="mt-1"
           value={value.location ?? ""}
           onChange={(event) =>
             onChange({ ...value, location: event.target.value || undefined })
@@ -98,12 +105,11 @@ export function DoctorFilters({ value, onChange, onSearch }: DoctorFiltersProps)
         <label htmlFor="minFee" className={labelClass}>
           Minimum fee
         </label>
-        <input
+        <Input
           id="minFee"
-          name="minFee"
           type="number"
           min="0"
-          className={fieldClass}
+          className="mt-1"
           value={value.minFee ?? ""}
           onChange={(event) =>
             onChange({ ...value, minFee: numberOrUndefined(event.target.value) })
@@ -115,12 +121,11 @@ export function DoctorFilters({ value, onChange, onSearch }: DoctorFiltersProps)
         <label htmlFor="maxFee" className={labelClass}>
           Maximum fee
         </label>
-        <input
+        <Input
           id="maxFee"
-          name="maxFee"
           type="number"
           min="0"
-          className={fieldClass}
+          className="mt-1"
           value={value.maxFee ?? ""}
           onChange={(event) =>
             onChange({ ...value, maxFee: numberOrUndefined(event.target.value) })
@@ -129,35 +134,27 @@ export function DoctorFilters({ value, onChange, onSearch }: DoctorFiltersProps)
       </div>
 
       <div>
-        <label htmlFor="sort" className={labelClass}>
-          Sort by
-        </label>
-        <select
-          id="sort"
-          name="sort"
-          className={fieldClass}
+        <p className={labelClass}>Sort by</p>
+        <Select
           value={value.sort ?? "rating_desc"}
-          onChange={(event) =>
-            onChange({
-              ...value,
-              sort: event.target.value as DoctorQuery["sort"],
-            })
+          onValueChange={(next) =>
+            onChange({ ...value, sort: next as DoctorQuery["sort"] })
           }
         >
-          <option value="rating_desc">Highest rated</option>
-          <option value="fee_asc">Fee: low to high</option>
-          <option value="fee_desc">Fee: high to low</option>
-          <option value="name_asc">Name: A to Z</option>
-        </select>
+          <SelectTrigger className="mt-1 w-full" aria-label="Sort by">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="rating_desc">Highest rated</SelectItem>
+            <SelectItem value="fee_asc">Fee: low to high</SelectItem>
+            <SelectItem value="fee_desc">Fee: high to low</SelectItem>
+            <SelectItem value="name_asc">Name: A to Z</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="sm:col-span-2 lg:col-span-3">
-        <button
-          type="submit"
-          className="rounded-md bg-nirog-primary px-6 py-2 text-small font-medium text-white transition-colors hover:bg-nirog-forest"
-        >
-          Search specialists
-        </button>
+        <Button type="submit">Search specialists</Button>
       </div>
     </form>
   );

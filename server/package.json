@@ -9,6 +9,7 @@
     "start": "node dist/server.js",
     "lint": "eslint . --ext .ts",
     "typecheck": "tsc --noEmit",
+    "seed": "tsx src/db/seed.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

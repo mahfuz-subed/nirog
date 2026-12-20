@@ -171,7 +171,7 @@ This is a backlog, not a promise that all steps fit in one day.
 | --- | --- |
 | S-10 | Doctor model + indexes. **Complete (typecheck/lint/build pass).** `modules/doctor/doctor.model.ts`: typed document, unique `userId`, compound search index. `ensureDoctorIndexes()` not called yet. |
 | S-10a | Refined doctor document: `rating?`, added `clinicAffiliation` + `bio?`, optional image/licence URL, reordered compound index (range field `fee` last). `database-design.md` synced. **Complete (typecheck/lint/build pass).** |
-| S-10b | Call `ensureDoctorIndexes()` in `server.ts` before `listen()` so the unique `userId` and compound search indexes actually exist in Atlas. **Pending — orphaned from S-10.** |
+| S-10b | Call `ensureDoctorIndexes()` in `server.ts` before `listen()`. **Verified by S-17 seed run:** Atlas shows `_id_`, `userId_1`, and the compound index. |
 | S-11 | Doctor profile service (upsert own profile). **Complete (typecheck/lint/build pass).** Explicit input allow-list; `isVerified`/`isSuspended` forced false on insert, never client-writable. |
 | S-12 | Operator profile endpoints (`GET/POST/PATCH /api/doctors/me`). **Complete (typecheck/lint/build pass; unauthenticated request returns 401).** `attachSession` + `requireRole("operator")` on the router; `userId` from session; express-validator on writes; mounted at `/api/doctors`. |
 | S-13 | Admin verification endpoint (`GET /api/admin/doctors/pending`, `PATCH /api/admin/doctors/:id/verify`). **Complete (typecheck/lint/build pass).** Admin-only; updates both doctor and user `isVerified`. |
@@ -198,7 +198,7 @@ This is a backlog, not a promise that all steps fit in one day.
 ### E. Demo data
 | ID | Step |
 | --- | --- |
-| S-17 | Seed script: three demo accounts + realistic verified doctors |
+| S-17 | Seed script: 3 accounts + 18 verified doctors. **Complete (typecheck/lint/build pass; seed + API smoke verified).** Re-runnable; confirms doctor indexes exist. Credentials: `admin@nirog.com`/`Admin@123`, `doctor@nirog.com`/`Doctor@123`, `patient@nirog.com`/`Patient@123`. |
 
 **Prerequisites:** env values are configured by the owner; UD-07 is resolved.
 Still open: UD-03 (payment), UD-04 (AI), UD-05 (component kit/test tooling).
@@ -231,7 +231,10 @@ without an ID.
 | SUBMIT-README | Both READMEs: name, summary, live URL, test credentials, local setup, features (NFR-07) | Pending |
 | DEPLOY | Vercel for both projects, production env, hard-refresh + CORS verification | Pending |
 | SUBMIT-COMMITS | Verify 32 meaningful commits in the single repo — owner makes them | Pending |
-| UI-SHADCN | Set up shadcn in `client/`, add the needed primitives, and replace the hand-written UI components. **Not implemented — decision recorded 2026-12-19.** | Pending |
+| UI-SHADCN (parent) | shadcn setup + doctors-page refactor — completed as UI-SHADCN-a/b/c. |
+| UI-SHADCN-a | `shadcn init` + theme variables mapped to Nirog emerald/lime; exact versions pinned. **Complete (2026-12-20).** |
+| UI-SHADCN-b | Added primitives: button, input, select, card, badge. **Complete (2026-12-20).** |
+| UI-SHADCN-c | Refactored only doctors-page components (DoctorCard, DoctorFilters, pagination) to shadcn primitives. Other components unchanged. **Complete (build/lint/typecheck pass).** |
 | S-16a | Sanitize `GET /api/doctors` response: remove raw `_id`, expose `id`. **No longer required (owner decision 2026-12-19): `_id` is kept as a string; no sanitization. Retained for traceability.** |
 | S-12a | Sanitize `/api/doctors/me` response the same way. **No longer required (owner decision 2026-12-19): `_id` is kept as a string; no sanitization. Retained for traceability.** |
 | DOCTOR-DETAIL-PAGE | `/doctors/[id]` page linked from DoctorCard — currently 404. Needed for the booking link (FR-14). Discovered while building C-10. | Pending |

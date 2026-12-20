@@ -271,7 +271,7 @@ API specification exist; the remaining ones do not yet.
 | 9 | BetterAuth mounted on Express at `/api/auth/*` | UD-01 resolved by OP-003; ADR-003 amended; no second JWT validator. |
 | 10 | Product name is **Nirog** | Owner decision 2026-12-17; replaces the requirement doc's "CareSync" everywhere. |
 | 11 | Google OAuth enabled; Google signups default to `patient` | Owner decision 2026-12-18; S-06. `admin` can never be self-registered. |
-| 12 | shadcn is the UI component kit | Owner decision 2026-12-19; setup tracked as `UI-SHADCN`. No second kit. |
+| 12 | shadcn is the UI component kit | Owner decision 2026-12-19; setup/refactor completed 2026-12-20. **All future UI uses shadcn.** No second kit. |
 
 ---
 
