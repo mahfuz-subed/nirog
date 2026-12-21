@@ -280,8 +280,8 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 | SLOT-API | — | Operator `GET/POST /api/slots`, `PATCH/DELETE /api/slots/:id`. **Complete (typecheck/lint/build pass; smoke: unauth 401, create 201, duplicate 409, delete ok).** Doctor id/name/clinic from session lookup. |
 | SLOT-UI (parent) | Split into SLOT-UI-a/b/c with owner approval 2026-12-20. |
 | SLOT-UI-a | Typed `client/src/api/slots.ts` (list/create/update/delete) with credentials + error envelope. **Complete (build/lint/typecheck pass).** |
-| SLOT-UI-b | Slot form component with shadcn. **Pending.** |
-| SLOT-UI-c | `/dashboard/operator/slots` page. **Pending.** |
+| SLOT-UI-b | Slot form component with shadcn `Input`/`Select`/`Button`: date, mode, start/end, fee, optional cancel. Calls parent `onSubmit`; no API call inside. **Complete (build/lint/typecheck pass).** |
+| SLOT-UI-c1/c2/c3 | `/dashboard/operator/slots` page: list, create via `SlotForm`, edit and delete with Sonner feedback. Done together with owner approval 2026-12-21. **Complete (build/lint/typecheck pass).** |
 | APPT-SERVICE | — | Booking service with confirmed-slot collision check | Pending |
 | APPT-API | — | Booking, cancel, status, attendance, prescription endpoints | Pending |
 | APPT-PATIENT-UI | — | Patient appointments page, status badges, cancel | Pending |
