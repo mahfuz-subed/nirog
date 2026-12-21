@@ -98,7 +98,7 @@ library-owned; our additions are the user fields `role`, `isVerified`,
 Status values: `Pending`, `Confirmed`, `In-Progress`, `Completed`, `Cancelled`
 (OD-02 in `database-design.md` proposes five states).
 
-### Payments (gateway deferred — UD-03)
+### Payments (Stripe sandbox — owner decision 2026-12-21)
 | Endpoint | Auth | Notes |
 | --- | --- | --- |
 | `POST /api/payments/init` | `patient` | Returns gateway redirect URL; gateway code stays in `modules/payments`. |
@@ -129,7 +129,7 @@ Status values: `Pending`, `Confirmed`, `In-Progress`, `Completed`, `Cancelled`
 ### AI assistant
 | Endpoint | Auth | Notes |
 | --- | --- | --- |
-| `POST /api/ai/chat` | `patient` | Body: `message`. Returns triage guidance, suggested department, relevant specialists, and a mandatory safety disclaimer. Provider deferred (UD-04). |
+| `POST /api/ai/chat` | `patient` | Body: `message`. Returns triage guidance, suggested department, relevant specialists, and a mandatory safety disclaimer. Provider: Gemini / Google AI Studio. |
 
 ### Profile and contact
 | Endpoint | Auth | Notes |

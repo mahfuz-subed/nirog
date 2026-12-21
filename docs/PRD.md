@@ -86,7 +86,7 @@ distinction feature (out of v1 unless added).
 | FR-34 | Transaction audit across all payment records. | P0 | FR-38 |
 | FR-35 | Oversee all system bookings. | P0 | FR-06 |
 
-### 3.6 Payments (gateway deferred — UD-03)
+### 3.6 Payments (Stripe sandbox — owner decision 2026-12-21)
 
 | ID | Requirement | Pri | Refs |
 | --- | --- | --- | --- |
@@ -191,8 +191,8 @@ distinction feature (out of v1 unless added).
 
 See `adr/README.md` and `../AGENTS.md` §8: two packages + modular server
 (ADR-001), BetterAuth only with roles (ADR-003), role at signup + operator
-verification (ADR-004), assignment-scoped security, toast-only UI, deferred
-payment choice.
+verification (ADR-004), assignment-scoped security, toast-only UI, Stripe
+sandbox payments and Gemini AI (owner decisions 2026-12-21).
 
 ## 9. Open decisions
 
@@ -200,8 +200,8 @@ payment choice.
 | --- | --- | --- |
 | UD-01 | BetterAuth mount point (Express server vs Next.js client) | **Resolved (OP-003):** Express server, `/api/auth/*`; ADR-003 amended. |
 | UD-02 | Native driver vs Mongoose; validation approach | **Resolved (OP-002):** native driver + `express-validator`; ADR-002 Accepted. |
-| UD-03 | SSLCommerz sandbox vs Stripe | Payment operation; new ADR. |
-| UD-04 | AI provider SDK | AI operation; new ADR. |
+| UD-03 | SSLCommerz sandbox vs Stripe | **Resolved (2026-12-21): Stripe sandbox.** |
+| UD-04 | AI provider SDK | **Resolved (2026-12-21): Gemini / Google AI Studio.** |
 | UD-05 | Component kit and test tooling | **Component kit resolved (2026-12-19): shadcn**; test tooling still open. |
 | UD-06 | Exact package versions | **Resolved (OP-006):** pinned in both manifests and lockfiles. |
 | UD-07 | Google OAuth: attempt or document as a gap if credentials are unavailable? | **Resolved (S-06):** credentials provided; enabled; Google signups default to `patient`. |

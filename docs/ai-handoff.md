@@ -102,8 +102,8 @@ aggregations, AI assistant, profile/contact, deployment, READMEs, seeds, commits
 | --- | --- |
 | UD-01 — BetterAuth mount point (Express vs Next.js client) | **Resolved (OP-003):** Express server; ADR-003 amended. |
 | UD-02 — Native driver vs Mongoose; validation approach | **Resolved (OP-002):** native driver + `express-validator`; ADR-002 Accepted. |
-| UD-03 — Payment gateway | SSLCommerz sandbox vs Stripe; keep a swappable module, decide before the payment operation. |
-| UD-04 — AI provider SDK | Gemini / OpenAI / Vercel AI / Anthropic; env key stays generic until decided. |
+| UD-03 — Payment gateway | **Resolved (2026-12-21): Stripe sandbox.** Env placeholders for Stripe; SDK added with `PAY-MODULE`. |
+| UD-04 — AI provider SDK | **Resolved (2026-12-21): Gemini / Google AI Studio.** `@google/genai` added with `AI-API`. |
 | UD-05 — Component kit and test tooling | **Component kit resolved (owner 2026-12-19): shadcn.** Test tooling still open; no runner without approval. Setup tracked as `UI-SHADCN`. |
 | UD-06 — Exact versions | **Resolved (OP-006):** pinned in both manifests + lockfiles. |
 | UD-07 — Google OAuth | **Resolved (S-06):** credentials supplied by owner; Google provider enabled. Google signups default to `patient`. |
@@ -154,7 +154,7 @@ This is a backlog, not a promise that all steps fit in one day.
 | S-07 | Mount `/api/auth/*` on the Express app. **Complete (typecheck/lint/build + runtime smoke pass):** health 200, auth route 200. Local `PORT` in owner's `.env` is 5000. |
 | S-08 | `middlewares/session.ts` — read session server-side. **Complete (typecheck/lint/build pass).** Stores `session`/`user` in `res.locals`; mounted on doctor/admin routers. |
 | S-09 | `middlewares/require-role.ts` — `401` / `403`. **Complete (typecheck/lint/build pass).** Reads `res.locals` from S-08; mounted on doctor/admin routers. |
-| S-09a | Apply `attachSession` + `requireRole` to the protected route groups once those routes exist (`/api/appointments`, `/api/slots`, `/api/admin/*`). **Pending — was missing from the backlog.** |
+| S-09a | Apply `attachSession` + `requireRole` to protected routes. **Complete (2026-12-21):** `/api/appointments` (patient), `/api/slots` (operator), `/api/admin/*` (admin) all guarded. Children S-09a-1/2 are covered by this. |
 | C-01 | `client/src/api/auth.ts` — browser authClient config. **Complete (build/lint/typecheck pass).** Uses `NEXT_PUBLIC_API_URL` + `credentials: "include"`. |
 | C-02 | `/login` page + email sign-in behavior. **Complete (build/lint/typecheck pass).** Role-based redirect after login; Google button is a separate step. |
 | C-02b | "Continue with Google" button on `/login` calling `authClient.signIn.social({ provider: "google", callbackURL: "/dashboard/patient" })`. **Complete (build/lint/typecheck pass) — skipped item now fixed.** |
@@ -205,7 +205,7 @@ This is a backlog, not a promise that all steps fit in one day.
 | S-17 | Seed script: 3 accounts + 18 verified doctors. **Complete (typecheck/lint/build pass; seed + API smoke verified).** Re-runnable; confirms doctor indexes exist. Credentials: `admin@nirog.com`/`Admin@123`, `doctor@nirog.com`/`Doctor@123`, `patient@nirog.com`/`Patient@123`. |
 
 **Prerequisites:** env values are configured by the owner; UD-07 is resolved.
-Still open: UD-03 (payment), UD-04 (AI), UD-05 (component kit/test tooling).
+Still open: UD-05 (test tooling only — shadcn was resolved earlier). UD-03 = Stripe, UD-04 = Gemini (both resolved 2026-12-21).
 Sonner was approved and added at C-06.
 
 ### F. Documentation gate
@@ -264,14 +264,15 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 
 | ID | Parent | Description | Status |
 | --- | --- | --- | --- |
-| PAY-DECISION | — | Resolve UD-03 (SSLCommerz vs Stripe) + env keys | Pending |
-| AI-DECISION | — | Resolve UD-04 (AI provider) + env key | Pending |
+| PAY-DECISION | — | Resolve UD-03. **Complete (2026-12-21): Stripe sandbox; `PAYMENT_GATEWAY=stripe` in `.env.example`.** |
+| AI-DECISION | — | Resolve UD-04. **Complete (2026-12-21): Gemini; `AI_PROVIDER=gemini` in `.env.example`.** |
 | SLOT-MODEL | — | Slot document + unique `(doctorId, date, startTime)` index. **Complete (typecheck/lint/build pass).** `ensureSlotIndexes()` exported but not wired yet (SLOT-INDEX-STARTUP). |
 | SLOT-INDEX-STARTUP | SLOT-MODEL | Call `ensureSlotIndexes()` in `server.ts` before `listen()`. **Complete (typecheck/lint/build pass); Atlas confirms `doctorId_1_date_1_startTime_1` on `slots`.** |
 | SLOT-SERVICE | — | Slot CRUD service with overlap rejection (409), time-order check (422), session-derived identity passed in by controller. **Complete (typecheck/lint/build pass).** |
-| APPT-MODEL | — | Appointment document (status, payment, prescription, feedback) | Pending |
-| APPT-INDEX-a | APPT-INDEX | Define partial unique index on confirmed appointments | Pending |
-| APPT-INDEX-b | APPT-INDEX | Create that index at startup | Pending |
+| APPT-MODEL | — | Appointment document (status, payment, prescription, feedback). **Complete (typecheck/lint/build pass).** |
+| APPT-REF-INDEX | APPT-MODEL | Unique index on `bookingReference`. **Pending — registered 2026-12-21.** |
+| APPT-INDEX-a | APPT-INDEX | `ensureAppointmentIndexes()` defines unique `(doctorId, date, startTime)` with partial filter `status: Confirmed`. **Complete (typecheck/lint/build pass).** Not wired yet. |
+| APPT-INDEX-b | APPT-INDEX | Call `ensureAppointmentIndexes()` in `server.ts` before `listen()`. **Complete (typecheck/lint/build pass); Atlas confirms unique partial index `doctorId_1_date_1_startTime_1` with `status: Confirmed`.** |
 
 ### Proposed 2026-12-20 — still Pending unless noted
 
@@ -281,13 +282,19 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 | SLOT-UI (parent) | Split into SLOT-UI-a/b/c with owner approval 2026-12-20. |
 | SLOT-UI-a | Typed `client/src/api/slots.ts` (list/create/update/delete) with credentials + error envelope. **Complete (build/lint/typecheck pass).** |
 | SLOT-UI-b | Slot form component with shadcn `Input`/`Select`/`Button`: date, mode, start/end, fee, optional cancel. Calls parent `onSubmit`; no API call inside. **Complete (build/lint/typecheck pass).** |
+| SLOT-UI-b1 | Date picker must not allow past dates (`min` = today, local time). **Complete (build/lint/typecheck pass).** |
+| SLOT-UI-b2 | Server-side rejection of past slot dates using Asia/Dhaka "today" in `slot.routes.ts`. **Complete (typecheck/lint/build pass; smoke: past 422, future 201).** |
 | SLOT-UI-c1/c2/c3 | `/dashboard/operator/slots` page: list, create via `SlotForm`, edit and delete with Sonner feedback. Done together with owner approval 2026-12-21. **Complete (build/lint/typecheck pass).** |
-| APPT-SERVICE | — | Booking service with confirmed-slot collision check | Pending |
-| APPT-API | — | Booking, cancel, status, attendance, prescription endpoints | Pending |
-| APPT-PATIENT-UI | — | Patient appointments page, status badges, cancel | Pending |
+| APPT-SERVICE | — | Patient-side booking service: create with confirmed-slot collision check (409), list own, detail, cancel pending only. Reference `NIR-YYYYMMDD-XXXXXX` (OD-04 still open). **Complete (typecheck/lint/build pass).** |
+| APPT-SERVICE-OP | APPT-SERVICE | Operator operations (queue, status, attendance, prescription, note). **Pending — registered 2026-12-21.** |
+| APPT-API | — | Patient `POST/GET /api/appointments`, `GET /api/appointments/:id`, `PATCH /api/appointments/:id/cancel`. **Complete (typecheck/lint/build pass; full smoke: create Pending/Unpaid, list, cancel → Cancelled).** Operator endpoints remain in APPT-SERVICE-OP. |
+| APPT-PATIENT-UI (parent) | Split into a/b/c by owner 2026-12-21; all done together. |
+| APPT-PATIENT-UI-a | Typed `client/src/api/appointments.ts` (create/list/cancel). **Complete.** |
+| APPT-PATIENT-UI-b | `/dashboard/patient/appointments` page with list + status badges. **Complete.** |
+| APPT-PATIENT-UI-c | Cancel action (Pending only) with Sonner feedback. **Complete (build/lint/typecheck pass for all three).** |
 | APPT-QUEUE-UI | — | Operator patient queue with notes/prescription UI | Pending |
-| S-09a-1 | S-09a | Guard slot routes with session + role | Pending |
-| S-09a-2 | S-09a | Guard appointment/admin routes with session + role | Pending |
+| S-09a-1 | S-09a | Guard slot routes with session + role | **Complete** (covered by S-09a) |
+| S-09a-2 | S-09a | Guard appointment/admin routes with session + role | **Complete** (covered by S-09a) |
 | PAY-MODULE | — | Gateway adapter + `POST /api/payments/init` | Pending |
 | PAY-CALLBACKS | — | success/fail/cancel + transaction record | Pending |
 | PAY-HISTORY-API | — | `GET /api/payments/history` | Pending |

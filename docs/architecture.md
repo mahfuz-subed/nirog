@@ -20,8 +20,8 @@ Vercel — server/  (Express as a Vercel function, TypeScript)
    ├── auth + role middleware  →  feature modules
    └── native MongoDB driver  →  MongoDB Atlas
                 │
-                ├── sandbox payment gateway  (TBD — UD-03)
-                ├── AI provider SDK           (TBD — UD-04)
+                ├── Stripe sandbox gateway    (UD-03 resolved 2026-12-21)
+                ├── Gemini / Google AI SDK    (UD-04 resolved 2026-12-21)
                 └── ImgBB API                 (avatar upload)
 ```
 
@@ -115,7 +115,7 @@ appointment for the same doctor/date/time hits the partial unique index →
 `Client → POST /api/payments/init → gateway sandbox → gateway redirects to
 /api/payments/success | /fail | /cancel → transaction saved → redirect back to
 the client page`. Gateway-specific code stays inside the `payments` module so
-the choice (UD-03) can change without touching other modules (FR-36…FR-38).
+the gateway can change without touching other modules (FR-36…FR-38).
 
 **AI assistant**
 `Chat UI → POST /api/ai/chat → ai service calls chosen SDK → response includes
@@ -128,8 +128,8 @@ department suggestion, relevant specialists, and the safety disclaimer
 | --- | --- | --- |
 | MongoDB Atlas | `db/`, every model | Native driver accepted (ADR-002) |
 | BetterAuth | `modules/auth/` | Mount point accepted (ADR-003); version pending UD-06 |
-| Payment gateway | `modules/payments/` | UD-03 — adapter keeps it swappable |
-| AI provider | `modules/ai/` | UD-04 |
+| Payment gateway | `modules/payments/` | Stripe sandbox; adapter keeps it swappable |
+| AI provider | `modules/ai/` | Gemini / Google AI Studio |
 | ImgBB | profile flow | Key required (A-04) |
 | Deployment | Vercel for both (`client/` and `server/` as two projects) | NFR-05 |
 
@@ -155,7 +155,7 @@ department suggestion, relevant specialists, and the safety disclaimer
 
 ## 9. Still open (do not decide here)
 
-UD-03 payment gateway, UD-04 AI provider, UD-05 component kit/test tooling,
+UD-05 test tooling only (UD-03 = Stripe, UD-04 = Gemini, component kit = shadcn),
 UD-06 exact versions, UD-07 Google OAuth, and OD-01…OD-05 in
 `database-design.md`. Any change to the boundaries above needs an ADR and owner
 approval.

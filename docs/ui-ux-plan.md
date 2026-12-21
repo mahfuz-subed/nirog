@@ -214,7 +214,7 @@ Dark/light theme toggle, PDF invoice, wishlist (optional features — see
 
 | ID | Item |
 | --- | --- |
-| UD-05 | Component kit (shadcn / Hero UI / DaisyUI) — decide before building components; no two kits. |
+| UD-05 | Component kit resolved: shadcn (2026-12-19). Test tooling still open. |
 | UI-01 | Map on Contact page: embedded iframe URL vs simple link (no new map SDK). |
 | UI-02 | Google login button visibility until UD-07 is decided. |
 | UI-03 | Testimonial and metric content source — realistic sample data, approved before use. |

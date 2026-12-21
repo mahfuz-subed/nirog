@@ -4,6 +4,7 @@ import { toNodeHandler } from "better-auth/node";
 import { env } from "./config/env.js";
 import { errorHandler } from "./middlewares/error.js";
 import { auth } from "./modules/auth/auth.model.js";
+import { appointmentRoutes } from "./modules/appointment/appointment.routes.js";
 import { adminRoutes } from "./modules/admin/admin.routes.js";
 import { contactRoutes } from "./modules/contact/contact.routes.js";
 import { doctorRoutes } from "./modules/doctor/doctor.routes.js";
@@ -22,6 +23,7 @@ app.get("/api/health", (_request, response) => {
   response.status(200).json({ data: { status: "ok" } });
 });
 
+app.use("/api/appointments", appointmentRoutes);
 app.use("/api/doctors", doctorRoutes);
 app.use("/api/slots", slotRoutes);
 app.use("/api", contactRoutes);

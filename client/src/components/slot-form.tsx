@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { SlotInput } from "@/api/slots";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,6 +29,26 @@ export function SlotForm({ initial, onSubmit, onCancel }: SlotFormProps) {
     initial?.mode ?? "Online",
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [minDate, setMinDate] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    const setToday = async () => {
+      await Promise.resolve();
+      if (!active) return;
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      setMinDate(`${year}-${month}-${day}`);
+    };
+
+    void setToday();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -59,6 +79,7 @@ export function SlotForm({ initial, onSubmit, onCancel }: SlotFormProps) {
           id="slot-date"
           type="date"
           required
+          min={minDate}
           className="mt-1"
           value={date}
           onChange={(event) => setDate(event.target.value)}

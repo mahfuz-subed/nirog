@@ -25,8 +25,8 @@ These are in the PRD but cannot be finished without external input.
 | Item | Status | Needed |
 | --- | --- | --- |
 | Google OAuth (FR-03) | P1, unresolved | OAuth client ID/secret, or an owner decision to document it as a gap (UD-07). |
-| Payment gateway (FR-36) | P0, gateway undecided | Sandbox store/keys; choose before the payment operation (UD-03). |
-| AI provider (FR-39) | P0, provider undecided | API key; choose before the AI operation (UD-04). |
+| Payment gateway (FR-36) | P0, Stripe sandbox | `STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET` to be set by owner. |
+| AI provider (FR-39) | P0, Gemini | `AI_API_KEY` (Google AI Studio) to be set by owner. |
 | ImgBB avatar (FR-21) | P0 | API key (A-04). |
 | Contact map (FR-16) | P0 | Embedded map URL or iframe source; no new map SDK. |
 
@@ -75,9 +75,9 @@ Mirror of `PRD.md` §9 — ask before deciding unilaterally.
 | --- | --- |
 | UD-01 | BetterAuth mounted on Express or Next.js client? **Resolved (OP-003):** Express server, `/api/auth/*`. |
 | UD-02 | Native driver or Mongoose? **Resolved (OP-002):** native driver + `express-validator`; ADR-002 Accepted. |
-| UD-03 | SSLCommerz sandbox or Stripe? |
-| UD-04 | Which AI provider SDK? |
-| UD-05 | Which component kit and test tooling? |
+| UD-03 | **Resolved (2026-12-21): Stripe sandbox.** |
+| UD-04 | **Resolved (2026-12-21): Gemini / Google AI Studio.** |
+| UD-05 | Component kit resolved: shadcn; test tooling still open. |
 | UD-06 | Exact package versions. **Resolved (OP-006):** pinned in both manifests and lockfiles. |
 | UD-07 | Attempt Google OAuth or document as a gap? |
 

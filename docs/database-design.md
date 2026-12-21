@@ -92,7 +92,7 @@ strip or rename it. All dates on the wire are ISO-8601 UTC strings.
 | `appointmentId` | `ObjectId` | Ref `appointment._id`. |
 | `bookingReference` | `string` | Mirrors appointment reference for audit (FR-34). |
 | `patientId` | `ObjectId` | Ref `user._id`. |
-| `gateway` | `"sslcommerz" \| "stripe"` | Chosen later (UD-03). |
+| `gateway` | `"stripe"` | Owner decision 2026-12-21; field kept for audit clarity. |
 | `transactionId` | `string` | Gateway-provided ID; unique per gateway. |
 | `amount` | `number` | Paid amount (OD-03 for unit/rounding). |
 | `paymentStatus` | `"Paid" \| "Unpaid" \| "Failed" \| "Cancelled"` | FR-38. |

@@ -56,8 +56,8 @@ and no unnecessary dependency was added.
 | Backend | **Node.js + Express**, TypeScript |
 | Database | **MongoDB Atlas** |
 | Auth | **BetterAuth** with MongoDB adapter — supplies sessions/JWT and roles |
-| Payment | **TBD**: SSLCommerz sandbox *or* Stripe; keep gateway-agnostic (UD-03) |
-| AI | **TBD** provider SDK: Gemini / OpenAI / Vercel AI SDK / Anthropic (UD-04) |
+| Payment | **Stripe** (owner decision 2026-12-21); gateway code stays in `modules/payments` |
+| AI | **Gemini / Google AI Studio** via `@google/genai` (owner decision 2026-12-21) |
 | Deployment | **Vercel for both** (two separate projects) |
 
 ### Version policy
@@ -266,12 +266,13 @@ API specification exist; the remaining ones do not yet.
 | 4 | MongoDB Atlas; native driver + `express-validator` | ADR-002 Accepted (OP-002) — no package installed until the install operation. |
 | 5 | BetterAuth only (sessions/JWT + roles); no second JWT system | Mentor-confirmed; ADR-003. |
 | 6 | Role chosen at signup; operator starts unverified | ADR-004. |
-| 7 | Payment gateway deferred; keep a swappable module | UD-03 — choose before the payment operation. |
+| 7 | Stripe sandbox | Owner decision 2026-12-21; swappable module in `modules/payments`. |
 | 8 | Tailwind v4 + emerald/lime tokens + semantic status colors | Owner-approved palette; no new CSS framework. |
 | 9 | BetterAuth mounted on Express at `/api/auth/*` | UD-01 resolved by OP-003; ADR-003 amended; no second JWT validator. |
 | 10 | Product name is **Nirog** | Owner decision 2026-12-17; replaces the requirement doc's "CareSync" everywhere. |
 | 11 | Google OAuth enabled; Google signups default to `patient` | Owner decision 2026-12-18; S-06. `admin` can never be self-registered. |
 | 12 | shadcn is the UI component kit | Owner decision 2026-12-19; setup/refactor completed 2026-12-20. **All future UI uses shadcn.** No second kit. |
+| 13 | Gemini / Google AI Studio for AI assistant | Owner decision 2026-12-21; `@google/genai` added when the AI module is built. |
 
 ---
 
