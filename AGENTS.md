@@ -328,6 +328,11 @@ understandable and reviewable.
 15. **Definition of done** for each operation: the code works, its dependencies
     are wired, any follow-ups are in the backlog, and no new dead code remains.
     If a helper is created but never called, the operation is not done.
+16. **Ask before doing a big operation.** If an operation spans more than one
+    page, more than one component, both client and server, or needs a new
+    dependency, I must first present a 3–6 part breakdown and **ask whether the
+    owner wants it split**. Parent approval does not waive this. Do not start
+    implementing until the owner answers.
 
 ### Learning Rules
 - Explain concepts before using unfamiliar patterns.
@@ -344,5 +349,7 @@ Use this cycle:
 
 My approval applies only to the current operation.
 Never interpret it as permission to complete the entire feature.
+If the operation is big (rule 16), present the split and ask **before** planning
+the individual steps — even if a parent ID was already approved.
 If a feature needs several steps, list the micro-operations first, then approve
 and implement them **one at a time** — never together.

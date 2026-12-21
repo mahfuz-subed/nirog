@@ -119,7 +119,7 @@ aggregations, AI assistant, profile/contact, deployment, READMEs, seeds, commits
 - `OP-011` — Department card component: one reusable card (icon + name + link).
   **Complete (build/lint/typecheck pass).**
 - `OP-012` — Department data array and render six cards in the section.
-- `OP-012a` — Home department cards link to `/doctors?department=<slug>` (filtered results) instead of `/departments#slug`. **Pending — bug reported 2026-12-20.**
+- `OP-012a` — Home department cards link to `/doctors?department=<slug>` (filtered results) instead of `/departments#slug`. **Complete (build/lint/typecheck pass) — bug fixed 2026-12-20.**
   **Complete (build/lint/typecheck pass).**
 - `OP-013` — Equal-height responsive grid styling for the six cards.
   **Complete (build/lint/typecheck pass).**
@@ -250,9 +250,84 @@ without an ID.
 | S-12a | Sanitize `/api/doctors/me` response the same way. **No longer required (owner decision 2026-12-19): `_id` is kept as a string; no sanitization. Retained for traceability.** |
 | DOCTOR-DETAIL-PAGE | `/doctors/[id]` page linked from DoctorCard — currently 404. Needed for the booking link (FR-14). Discovered while building C-10. | Pending |
 
-The register holds **operations only**. Day 20 and Day 21 have not been split
-into operation IDs yet — split them before implementing; a "day" is not an
-operation.
+The register holds **operations only**. The Day 20 and Day 21 work was split
+into operation IDs by TRACE-REGISTER — see §6c. A "day" is not an operation.
+
+## 6c. Registered revised-schedule backlog (TRACE-REGISTER, 2026-12-20)
+
+These IDs were proposed in chat on 2026-12-19 but were **never written into
+tracking** until now. They are registered here with their original dates and
+descriptions. Nothing is marked complete unless stated. Parent IDs already in
+§6b are retained; child IDs map back to them.
+
+### Proposed 2026-12-19 — still Pending
+
+| ID | Parent | Description | Status |
+| --- | --- | --- | --- |
+| PAY-DECISION | — | Resolve UD-03 (SSLCommerz vs Stripe) + env keys | Pending |
+| AI-DECISION | — | Resolve UD-04 (AI provider) + env key | Pending |
+| SLOT-MODEL | — | Slot document + unique `(doctorId, date, startTime)` index. **Complete (typecheck/lint/build pass).** `ensureSlotIndexes()` exported but not wired yet (SLOT-INDEX-STARTUP). |
+| SLOT-INDEX-STARTUP | SLOT-MODEL | Call `ensureSlotIndexes()` in `server.ts` before `listen()`. **Complete (typecheck/lint/build pass); Atlas confirms `doctorId_1_date_1_startTime_1` on `slots`.** |
+| SLOT-SERVICE | — | Slot CRUD service with overlap rejection (409), time-order check (422), session-derived identity passed in by controller. **Complete (typecheck/lint/build pass).** |
+| APPT-MODEL | — | Appointment document (status, payment, prescription, feedback) | Pending |
+| APPT-INDEX-a | APPT-INDEX | Define partial unique index on confirmed appointments | Pending |
+| APPT-INDEX-b | APPT-INDEX | Create that index at startup | Pending |
+
+### Proposed 2026-12-20 — still Pending unless noted
+
+| ID | Parent | Description | Status |
+| --- | --- | --- | --- |
+| SLOT-API | — | Operator `GET/POST /api/slots`, `PATCH/DELETE /api/slots/:id`. **Complete (typecheck/lint/build pass; smoke: unauth 401, create 201, duplicate 409, delete ok).** Doctor id/name/clinic from session lookup. |
+| SLOT-UI (parent) | Split into SLOT-UI-a/b/c with owner approval 2026-12-20. |
+| SLOT-UI-a | Typed `client/src/api/slots.ts` (list/create/update/delete) with credentials + error envelope. **Complete (build/lint/typecheck pass).** |
+| SLOT-UI-b | Slot form component with shadcn. **Pending.** |
+| SLOT-UI-c | `/dashboard/operator/slots` page. **Pending.** |
+| APPT-SERVICE | — | Booking service with confirmed-slot collision check | Pending |
+| APPT-API | — | Booking, cancel, status, attendance, prescription endpoints | Pending |
+| APPT-PATIENT-UI | — | Patient appointments page, status badges, cancel | Pending |
+| APPT-QUEUE-UI | — | Operator patient queue with notes/prescription UI | Pending |
+| S-09a-1 | S-09a | Guard slot routes with session + role | Pending |
+| S-09a-2 | S-09a | Guard appointment/admin routes with session + role | Pending |
+| PAY-MODULE | — | Gateway adapter + `POST /api/payments/init` | Pending |
+| PAY-CALLBACKS | — | success/fail/cancel + transaction record | Pending |
+| PAY-HISTORY-API | — | `GET /api/payments/history` | Pending |
+| PAYMENT-UI-a | PAYMENT-UI | Client callback pages | Pending |
+| PAYMENT-UI-b | PAYMENT-UI | Payment history + receipt download UI | Pending |
+| ANALYTICS-OP-API | — | `GET /api/analytics/operator` aggregation (Challenge 1) | Pending |
+| ANALYTICS-ADMIN-API | — | `GET /api/analytics/admin` | Pending |
+| ANALYTICS-UI | — | Operator earnings + admin overview charts | Pending |
+| ADMIN-USERS-API | — | Users list, roles, suspend endpoints | Pending |
+| ADMIN-DEPTS-API | — | Departments CRUD | Pending |
+| ADMIN-BOOKINGS-API | — | All-bookings endpoint | Pending |
+| ADMIN-TX-API | — | Transaction audit endpoint | Pending |
+| ADMIN-UI-a | ADMIN-UI | Pending-doctor verification screen | Pending |
+| ADMIN-UI-b | ADMIN-UI | Users/roles screen | Pending |
+| ADMIN-UI-c | ADMIN-UI | Departments/bookings/transactions screens | Pending |
+| AI-API | — | Chat endpoint with triage, department, specialists, disclaimer | Pending |
+| AI-UI | — | AI chat interface | Pending |
+| CONTACT-API | PUB-PAGES-d | `POST /api/contact` support-ticket endpoint | **Complete** (implemented with PUB-PAGES-d) |
+
+### Proposed 2026-12-21 — still Pending
+
+| ID | Parent | Description | Status |
+| --- | --- | --- | --- |
+| DASH-ROUTES-a | DASH-ROUTES | Patient dashboard shell | Pending |
+| DASH-ROUTES-b | DASH-ROUTES | Operator dashboard shell | Pending |
+| DASH-ROUTES-c | DASH-ROUTES | Admin dashboard shell | Pending |
+| PROFILE-API-a | PROFILE-API | `PATCH /api/profile` | Pending |
+| PROFILE-API-b | PROFILE-API | `POST /api/profile/avatar` (ImgBB upload) | Pending |
+| PROFILE-PAGE-a | PROFILE-PAGE | Profile form (bio, phone) | Pending |
+| PROFILE-PAGE-b | PROFILE-PAGE | Avatar upload UI | Pending |
+| AUTH-GUARD-a | AUTH-GUARD | Client route-guard hook | Pending |
+| AUTH-GUARD-b | AUTH-GUARD | Apply guard to dashboard routes | Pending |
+| SUBMIT-README-a | SUBMIT-README | Client README | Pending |
+| SUBMIT-README-b | SUBMIT-README | Server README | Pending |
+| DEPLOY-a | DEPLOY | Vercel config + production env | Pending |
+| DEPLOY-b | DEPLOY | Deploy both projects | Pending |
+| DEPLOY-c | DEPLOY | Verify hard-refresh, CORS, no 404 | Pending |
+
+`S-05a` and `SUBMIT-COMMITS` were already tracked in §6b and are not duplicated
+here. `DOCTOR-DETAIL-PAGE` is also already tracked in §6b.
 
 After that, each operation follows: **PLAN → WAIT FOR APPROVAL → IMPLEMENT ONE
 OPERATION → EXPLAIN → VERIFY → WAIT FOR NEXT APPROVAL** (`../AGENTS.md` §9).
