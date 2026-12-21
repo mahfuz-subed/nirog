@@ -5,6 +5,7 @@ import { slotCollection } from "../slot/slot.model.js";
 import {
   appointmentCollection,
   type AppointmentDocument,
+  type AppointmentStatus,
 } from "./appointment.model.js";
 
 function bookingReference(date: string): string {
@@ -71,6 +72,81 @@ export async function getPatientAppointment(
   appointmentId: ObjectId,
 ): Promise<AppointmentDocument | null> {
   return appointmentCollection.findOne({ _id: appointmentId, patientId });
+}
+
+export async function listDoctorQueue(
+  doctorId: ObjectId,
+  date?: string,
+): Promise<AppointmentDocument[]> {
+  const filter = date ? { doctorId, date } : { doctorId };
+  return appointmentCollection
+    .find(filter)
+    .sort({ date: 1, startTime: 1 })
+    .toArray();
+}
+
+const allowedNext: Record<AppointmentStatus, AppointmentStatus[]> = {
+  Pending: ["Cancelled"],
+  Confirmed: ["In-Progress"],
+  "In-Progress": ["Completed"],
+  Completed: [],
+  Cancelled: [],
+};
+
+export async function updateAppointmentStatus(
+  doctorId: ObjectId,
+  appointmentId: ObjectId,
+  status: AppointmentStatus,
+): Promise<AppointmentDocument | null> {
+  const appointment = await appointmentCollection.findOne({
+    _id: appointmentId,
+    doctorId,
+  });
+  if (!appointment) return null;
+  if (!allowedNext[appointment.status].includes(status)) {
+    throw new AppError(
+      409,
+      "APPOINTMENT_STATUS_INVALID",
+      `Cannot move from ${appointment.status} to ${status}`,
+    );
+  }
+
+  return appointmentCollection.findOneAndUpdate(
+    { _id: appointmentId, doctorId },
+    { $set: { status, updatedAt: new Date() } },
+    { returnDocument: "after" },
+  );
+}
+
+export async function issuePrescription(
+  doctorId: ObjectId,
+  appointmentId: ObjectId,
+  prescription: string,
+  consultationNoteUrl?: string,
+): Promise<AppointmentDocument | null> {
+  return appointmentCollection.findOneAndUpdate(
+    { _id: appointmentId, doctorId },
+    {
+      $set: {
+        prescription,
+        ...(consultationNoteUrl !== undefined ? { consultationNoteUrl } : {}),
+        updatedAt: new Date(),
+      },
+    },
+    { returnDocument: "after" },
+  );
+}
+
+export async function markAttendance(
+  doctorId: ObjectId,
+  appointmentId: ObjectId,
+  attended: boolean,
+): Promise<AppointmentDocument | null> {
+  return appointmentCollection.findOneAndUpdate(
+    { _id: appointmentId, doctorId },
+    { $set: { attendance: attended, updatedAt: new Date() } },
+    { returnDocument: "after" },
+  );
 }
 
 export async function cancelPatientAppointment(

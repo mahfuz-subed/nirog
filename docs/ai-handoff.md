@@ -249,6 +249,9 @@ without an ID.
 | S-16a | Sanitize `GET /api/doctors` response: remove raw `_id`, expose `id`. **No longer required (owner decision 2026-12-19): `_id` is kept as a string; no sanitization. Retained for traceability.** |
 | S-12a | Sanitize `/api/doctors/me` response the same way. **No longer required (owner decision 2026-12-19): `_id` is kept as a string; no sanitization. Retained for traceability.** |
 | DOCTOR-DETAIL-PAGE | `/doctors/[id]` page linked from DoctorCard — currently 404. Needed for the booking link (FR-14). Discovered while building C-10. | Pending |
+| DOCTOR-DETAIL-API | `GET /api/doctors/:id` — public verified doctor detail for the page. **Missing from tracking until 2026-12-21.** | Pending |
+| PUBLIC-SLOTS-API | Public `GET /api/slots/public?doctorId=&date=` — patient-visible available slots; `GET /api/slots` is operator-only. Needed by booking UI. **Missing from tracking until 2026-12-21.** | Pending |
+| DOCTOR-DETAIL-BOOKING | Slot picker + `POST /api/appointments` on the doctor detail page. Depends on `PUBLIC-SLOTS-API` and `DOCTOR-DETAIL-PAGE`. **Missing from tracking until 2026-12-21.** | Pending |
 
 The register holds **operations only**. The Day 20 and Day 21 work was split
 into operation IDs by TRACE-REGISTER — see §6c. A "day" is not an operation.
@@ -286,13 +289,20 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 | SLOT-UI-b2 | Server-side rejection of past slot dates using Asia/Dhaka "today" in `slot.routes.ts`. **Complete (typecheck/lint/build pass; smoke: past 422, future 201).** |
 | SLOT-UI-c1/c2/c3 | `/dashboard/operator/slots` page: list, create via `SlotForm`, edit and delete with Sonner feedback. Done together with owner approval 2026-12-21. **Complete (build/lint/typecheck pass).** |
 | APPT-SERVICE | — | Patient-side booking service: create with confirmed-slot collision check (409), list own, detail, cancel pending only. Reference `NIR-YYYYMMDD-XXXXXX` (OD-04 still open). **Complete (typecheck/lint/build pass).** |
-| APPT-SERVICE-OP | APPT-SERVICE | Operator operations (queue, status, attendance, prescription, note). **Pending — registered 2026-12-21.** |
+| APPT-SERVICE-OP (parent) | Split into a/b/c with owner approval 2026-12-21. |
+| APPT-SERVICE-OP-a | `listDoctorQueue(doctorId, date?)` + `markAttendance(doctorId, id, attended)` in appointment service. **Complete (typecheck/lint/build pass).** |
+| APPT-SERVICE-OP-b | `updateAppointmentStatus` (allowed transitions), `issuePrescription` (prescription + optional note). **Complete (typecheck/lint/build pass).** |
+| APPT-SERVICE-OP-c | Operator `GET /api/appointments/queue`, PATCH status/attendance/prescription. **Complete (typecheck/lint/build pass; full smoke after re-seed: queue 1, status In-Progress, attendance true, prescription saved).** |
+| DEMO-DATA-REFRESH | Re-ran S-17 seed and verified operator flow. **Complete (2026-12-21).** Test data cleaned up afterwards. |
 | APPT-API | — | Patient `POST/GET /api/appointments`, `GET /api/appointments/:id`, `PATCH /api/appointments/:id/cancel`. **Complete (typecheck/lint/build pass; full smoke: create Pending/Unpaid, list, cancel → Cancelled).** Operator endpoints remain in APPT-SERVICE-OP. |
 | APPT-PATIENT-UI (parent) | Split into a/b/c by owner 2026-12-21; all done together. |
 | APPT-PATIENT-UI-a | Typed `client/src/api/appointments.ts` (create/list/cancel). **Complete.** |
 | APPT-PATIENT-UI-b | `/dashboard/patient/appointments` page with list + status badges. **Complete.** |
 | APPT-PATIENT-UI-c | Cancel action (Pending only) with Sonner feedback. **Complete (build/lint/typecheck pass for all three).** |
-| APPT-QUEUE-UI | — | Operator patient queue with notes/prescription UI | Pending |
+| APPT-QUEUE-UI (parent) | Split into a/b/c by owner 2026-12-21; all done together. |
+| APPT-QUEUE-UI-a | Extended appointments API client: queue, status, attendance, prescription. **Complete.** |
+| APPT-QUEUE-UI-b | `/dashboard/operator/patients` page with queue list, status badges, symptoms/history and date filter. **Complete.** |
+| APPT-QUEUE-UI-c | Start/complete, attendance toggle, prescription + note URL with Sonner feedback. **Complete (build/lint/typecheck pass for all three).** |
 | S-09a-1 | S-09a | Guard slot routes with session + role | **Complete** (covered by S-09a) |
 | S-09a-2 | S-09a | Guard appointment/admin routes with session + role | **Complete** (covered by S-09a) |
 | PAY-MODULE | — | Gateway adapter + `POST /api/payments/init` | Pending |

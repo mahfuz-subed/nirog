@@ -5,6 +5,7 @@ import { env } from "./config/env.js";
 import { errorHandler } from "./middlewares/error.js";
 import { auth } from "./modules/auth/auth.model.js";
 import { appointmentRoutes } from "./modules/appointment/appointment.routes.js";
+import { operatorAppointmentRoutes } from "./modules/appointment/appointment.operator.routes.js";
 import { adminRoutes } from "./modules/admin/admin.routes.js";
 import { contactRoutes } from "./modules/contact/contact.routes.js";
 import { doctorRoutes } from "./modules/doctor/doctor.routes.js";
@@ -23,6 +24,8 @@ app.get("/api/health", (_request, response) => {
   response.status(200).json({ data: { status: "ok" } });
 });
 
+// Operator routes must be mounted before the patient router's `/:id` GET.
+app.use("/api/appointments", operatorAppointmentRoutes);
 app.use("/api/appointments", appointmentRoutes);
 app.use("/api/doctors", doctorRoutes);
 app.use("/api/slots", slotRoutes);
