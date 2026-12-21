@@ -43,6 +43,18 @@ export async function listSlots(date?: string): Promise<Slot[]> {
   return body.data;
 }
 
+export async function listPublicSlots(
+  doctorId: string,
+  date?: string,
+): Promise<Slot[]> {
+  const params = new URLSearchParams({ doctorId });
+  if (date) params.set("date", date);
+  const response = await fetch(`${baseURL}/api/slots/public?${params.toString()}`);
+  if (!response.ok) throw new Error(await readError(response));
+  const body = (await response.json()) as { data: Slot[] };
+  return body.data;
+}
+
 export async function createSlot(input: SlotInput): Promise<Slot> {
   const response = await fetch(`${baseURL}/api/slots`, {
     method: "POST",

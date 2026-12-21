@@ -5,6 +5,7 @@ import { getDoctorByUserId } from "../doctor/doctor.service.js";
 import {
   createSlot,
   deleteSlot,
+  listPublicSlots,
   listSlots,
   updateSlot,
   type SlotInput,
@@ -57,6 +58,18 @@ function slotInput(request: Request): SlotInput {
     mode: request.body.mode,
   };
 }
+
+export const listPublic = asyncHandler(
+  async (request: Request, response: Response): Promise<void> => {
+    const doctorId = request.query.doctorId;
+    if (typeof doctorId !== "string" || !ObjectId.isValid(doctorId)) {
+      throw new AppError(422, "VALIDATION_FAILED", "Invalid doctor id");
+    }
+    const date = typeof request.query.date === "string" ? request.query.date : undefined;
+    const slots = await listPublicSlots(new ObjectId(doctorId), date);
+    response.status(200).json({ data: slots });
+  },
+);
 
 export const listMySlots = asyncHandler(
   async (request: Request, response: Response): Promise<void> => {

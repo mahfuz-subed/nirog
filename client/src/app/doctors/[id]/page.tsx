@@ -1,18 +1,49 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { createAppointment } from "@/api/appointments";
 import { getDoctor, type DoctorDetail } from "@/api/doctors";
+import type { Slot } from "@/api/slots";
 import { Badge } from "@/components/ui/badge";
+import { toast } from "sonner";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { SlotPicker } from "@/components/slot-picker";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function DoctorDetailPage() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
   const [doctor, setDoctor] = useState<DoctorDetail | null>(null);
   const [error, setError] = useState("");
+  const [selectedSlot, setSelectedSlot] = useState<Slot | null>(null);
+  const [symptoms, setSymptoms] = useState("");
+  const [medicalHistory, setMedicalHistory] = useState("");
+  const [isBooking, setIsBooking] = useState(false);
+  const handleSelect = useCallback((slot: Slot | null) => {
+    setSelectedSlot(slot);
+  }, []);
+
+  const handleBooking = async () => {
+    if (!selectedSlot) return;
+    setIsBooking(true);
+    try {
+      await createAppointment({
+        slotId: selectedSlot._id,
+        symptoms: symptoms.trim() || undefined,
+        medicalHistory: medicalHistory.trim() || undefined,
+      });
+      toast.success("Appointment booked. Complete payment to confirm it.");
+      router.push("/dashboard/patient/appointments");
+    } catch (caught) {
+      toast.error(caught instanceof Error ? caught.message : "Unable to book");
+    } finally {
+      setIsBooking(false);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -127,9 +158,50 @@ export default function DoctorDetailPage() {
         <p className="mt-2 text-body text-nirog-ink/70">
           Choose an available slot with {doctor.name} to continue to payment.
         </p>
-        <Button type="button" className="mt-4" disabled>
-          Slot picker coming soon
-        </Button>
+        <div className="mt-4">
+          <SlotPicker doctorId={doctor._id} onSelect={handleSelect} />
+        </div>
+        {selectedSlot && (
+          <>
+            <p className="mt-4 text-small text-nirog-primary">
+              Selected: {selectedSlot.date} {selectedSlot.startTime}–
+              {selectedSlot.endTime} · ৳{selectedSlot.fee}
+            </p>
+            <div className="mt-4 flex max-w-xl flex-col gap-3">
+              <div>
+                <label htmlFor="symptoms" className="text-small text-nirog-ink">
+                  Symptoms
+                </label>
+                <Textarea
+                  id="symptoms"
+                  className="mt-1"
+                  value={symptoms}
+                  onChange={(event) => setSymptoms(event.target.value)}
+                  placeholder="Describe what you are feeling"
+                />
+              </div>
+              <div>
+                <label htmlFor="history" className="text-small text-nirog-ink">
+                  Relevant medical history (optional)
+                </label>
+                <Textarea
+                  id="history"
+                  className="mt-1"
+                  value={medicalHistory}
+                  onChange={(event) => setMedicalHistory(event.target.value)}
+                  placeholder="Past conditions or medicines"
+                />
+              </div>
+              <Button
+                type="button"
+                onClick={() => void handleBooking()}
+                disabled={isBooking}
+              >
+                {isBooking ? "Booking…" : "Book this slot"}
+              </Button>
+            </div>
+          </>
+        )}
       </section>
     </main>
   );

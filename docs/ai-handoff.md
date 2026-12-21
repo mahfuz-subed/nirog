@@ -253,8 +253,10 @@ without an ID.
 | DOCTOR-DETAIL-PAGE-b | `/doctors/[id]` profile display: avatar/initials, name, qualification, department/location badges, bio, fee, rating, registration, clinic. **Complete (build/lint/typecheck pass).** |
 | DOCTOR-DETAIL-PAGE-c | Loading skeleton, not-found/error states with back link, and `#book` entry section with a disabled slot-picker placeholder. **Complete (build/lint/typecheck pass).** |
 | DOCTOR-DETAIL-API | `GET /api/doctors/:id` — public verified/non-suspended doctor detail. **Complete (typecheck/lint/build pass; smoke: 200, invalid id 422, `/me` still 200 after route reorder).** |
-| PUBLIC-SLOTS-API | Public `GET /api/slots/public?doctorId=&date=` — patient-visible available slots; `GET /api/slots` is operator-only. Needed by booking UI. **Missing from tracking until 2026-12-21.** | Pending |
-| DOCTOR-DETAIL-BOOKING | Slot picker + `POST /api/appointments` on the doctor detail page. Depends on `PUBLIC-SLOTS-API` and `DOCTOR-DETAIL-PAGE`. **Missing from tracking until 2026-12-21.** | Pending |
+| PUBLIC-SLOTS-API | Public `GET /api/slots/public?doctorId=&date=` — available slots excluding confirmed bookings. **Complete (2026-12-21; typecheck/lint/build pass; smoke: 200 with slots, invalid id 422, operator routes still guarded).** |
+| DOCTOR-DETAIL-BOOKING (parent) | Split into a/b with owner approval 2026-12-21. |
+| DOCTOR-DETAIL-BOOKING-a | `listPublicSlots` client call + shadcn slot picker on the detail page with date filter and selected-slot summary. **Complete (build/lint/typecheck pass).** |
+| DOCTOR-DETAIL-BOOKING-b | Symptom/history inputs + `POST /api/appointments`, success/error toast, redirect to patient appointments. **Complete (build/lint/typecheck pass).** Booking stays Pending/Unpaid until payment. |
 
 The register holds **operations only**. The Day 20 and Day 21 work was split
 into operation IDs by TRACE-REGISTER — see §6c. A "day" is not an operation.

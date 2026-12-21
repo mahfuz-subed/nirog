@@ -8,12 +8,13 @@ import {
   createMySlot,
   deleteMySlot,
   listMySlots,
+  listPublic,
   updateMySlot,
 } from "./slot.controller.js";
 
 export const slotRoutes = Router();
 
-slotRoutes.use(attachSession, requireRole("operator"));
+const guard = [attachSession, requireRole("operator")];
 
 function checkValidation(
   request: Request,
@@ -55,17 +56,33 @@ const slotRules = [
 ];
 
 slotRoutes.get(
+  "/public",
+  query("doctorId").isMongoId(),
+  query("date").optional().matches(/^\d{4}-\d{2}-\d{2}$/),
+  checkValidation,
+  listPublic,
+);
+
+slotRoutes.get(
   "/",
+  guard,
   query("date").optional().matches(/^\d{4}-\d{2}-\d{2}$/),
   checkValidation,
   listMySlots,
 );
-slotRoutes.post("/", slotRules, checkValidation, createMySlot);
+slotRoutes.post("/", guard, slotRules, checkValidation, createMySlot);
 slotRoutes.patch(
   "/:id",
+  guard,
   param("id").isMongoId(),
   slotRules,
   checkValidation,
   updateMySlot,
 );
-slotRoutes.delete("/:id", param("id").isMongoId(), checkValidation, deleteMySlot);
+slotRoutes.delete(
+  "/:id",
+  guard,
+  param("id").isMongoId(),
+  checkValidation,
+  deleteMySlot,
+);

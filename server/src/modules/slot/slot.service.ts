@@ -1,5 +1,6 @@
 import { ObjectId } from "mongodb";
 import { AppError } from "../../middlewares/error.js";
+import { appointmentCollection } from "../appointment/appointment.model.js";
 import { slotCollection, type SlotDocument } from "./slot.model.js";
 
 export interface SlotInput {
@@ -41,6 +42,26 @@ export async function listSlots(
 ): Promise<SlotDocument[]> {
   const filter = date ? { doctorId, date } : { doctorId };
   return slotCollection.find(filter).sort({ date: 1, startTime: 1 }).toArray();
+}
+
+export async function listPublicSlots(
+  doctorId: ObjectId,
+  date?: string,
+): Promise<SlotDocument[]> {
+  const filter = date ? { doctorId, date } : { doctorId };
+  const slots = await slotCollection
+    .find(filter)
+    .sort({ date: 1, startTime: 1 })
+    .toArray();
+
+  const booked = await appointmentCollection
+    .find({ doctorId, status: "Confirmed" })
+    .toArray();
+  const bookedKeys = new Set(
+    booked.map((appointment) => `${appointment.date}|${appointment.startTime}`),
+  );
+
+  return slots.filter((slot) => !bookedKeys.has(`${slot.date}|${slot.startTime}`));
 }
 
 export async function createSlot(
