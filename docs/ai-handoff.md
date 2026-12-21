@@ -248,7 +248,10 @@ without an ID.
 | UI-SHADCN-c | Refactored only doctors-page components (DoctorCard, DoctorFilters, pagination) to shadcn primitives. Other components unchanged. **Complete (build/lint/typecheck pass).** |
 | S-16a | Sanitize `GET /api/doctors` response: remove raw `_id`, expose `id`. **No longer required (owner decision 2026-12-19): `_id` is kept as a string; no sanitization. Retained for traceability.** |
 | S-12a | Sanitize `/api/doctors/me` response the same way. **No longer required (owner decision 2026-12-19): `_id` is kept as a string; no sanitization. Retained for traceability.** |
-| DOCTOR-DETAIL-PAGE | `/doctors/[id]` page linked from DoctorCard — currently 404. Needed for the booking link (FR-14). Discovered while building C-10. | Pending |
+| DOCTOR-DETAIL-PAGE (parent) | Split into a/b/c with owner approval 2026-12-21. |
+| DOCTOR-DETAIL-PAGE-a | `getDoctor(id)` + `DoctorDetail` type in `client/src/api/doctors.ts`. **Complete (build/lint/typecheck pass).** |
+| DOCTOR-DETAIL-PAGE-b | `/doctors/[id]` profile display: avatar/initials, name, qualification, department/location badges, bio, fee, rating, registration, clinic. **Complete (build/lint/typecheck pass).** |
+| DOCTOR-DETAIL-PAGE-c | Loading skeleton, not-found/error states with back link, and `#book` entry section with a disabled slot-picker placeholder. **Complete (build/lint/typecheck pass).** |
 | DOCTOR-DETAIL-API | `GET /api/doctors/:id` — public verified/non-suspended doctor detail. **Complete (typecheck/lint/build pass; smoke: 200, invalid id 422, `/me` still 200 after route reorder).** |
 | PUBLIC-SLOTS-API | Public `GET /api/slots/public?doctorId=&date=` — patient-visible available slots; `GET /api/slots` is operator-only. Needed by booking UI. **Missing from tracking until 2026-12-21.** | Pending |
 | DOCTOR-DETAIL-BOOKING | Slot picker + `POST /api/appointments` on the doctor detail page. Depends on `PUBLIC-SLOTS-API` and `DOCTOR-DETAIL-PAGE`. **Missing from tracking until 2026-12-21.** | Pending |

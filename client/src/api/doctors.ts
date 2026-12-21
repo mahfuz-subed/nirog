@@ -17,6 +17,25 @@ export interface DoctorSummary {
   profileImage?: string;
 }
 
+export interface DoctorDetail extends DoctorSummary {
+  bio?: string;
+  isVerified: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export async function getDoctor(id: string): Promise<DoctorDetail> {
+  const response = await fetch(`${baseURL}/api/doctors/${encodeURIComponent(id)}`);
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as {
+      error?: { message?: string };
+    } | null;
+    throw new Error(body?.error?.message ?? "Unable to load specialist");
+  }
+  const body = (await response.json()) as { data: DoctorDetail };
+  return body.data;
+}
+
 export interface DoctorSearchResult {
   data: DoctorSummary[];
   meta: {
