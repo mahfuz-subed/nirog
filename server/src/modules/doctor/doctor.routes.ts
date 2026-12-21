@@ -1,11 +1,12 @@
 import { Router } from "express";
-import { body, query, validationResult } from "express-validator";
+import { body, param, query, validationResult } from "express-validator";
 import type { NextFunction, Request, Response } from "express";
 import { AppError } from "../../middlewares/error.js";
 import { attachSession } from "../../middlewares/session.js";
 import { requireRole } from "../../middlewares/require-role.js";
 import {
   getMyDoctorProfile,
+  getPublicDoctor,
   saveMyDoctorProfile,
   searchDoctorsHandler,
 } from "./doctor.controller.js";
@@ -40,7 +41,7 @@ const searchQueryRules = [
 // Public route: placed before attachSession so no session lookup is needed.
 doctorRoutes.get("/", searchQueryRules, checkValidation, searchDoctorsHandler);
 
-doctorRoutes.use(attachSession);
+const guard = [attachSession, requireRole("operator")];
 
 const profileRules = [
   body("name").isString().notEmpty(),
@@ -55,18 +56,26 @@ const profileRules = [
   body("licenseDocumentUrl").optional().isString(),
 ];
 
-doctorRoutes.get("/me", requireRole("operator"), getMyDoctorProfile);
+doctorRoutes.get("/me", guard, getMyDoctorProfile);
 doctorRoutes.post(
   "/me",
-  requireRole("operator"),
+  guard,
   profileRules,
   checkValidation,
   saveMyDoctorProfile,
 );
 doctorRoutes.patch(
   "/me",
-  requireRole("operator"),
+  guard,
   profileRules,
   checkValidation,
   saveMyDoctorProfile,
+);
+
+// Public detail route comes after /me so "me" is never treated as an id.
+doctorRoutes.get(
+  "/:id",
+  param("id").isMongoId(),
+  checkValidation,
+  getPublicDoctor,
 );

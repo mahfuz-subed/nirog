@@ -249,7 +249,7 @@ without an ID.
 | S-16a | Sanitize `GET /api/doctors` response: remove raw `_id`, expose `id`. **No longer required (owner decision 2026-12-19): `_id` is kept as a string; no sanitization. Retained for traceability.** |
 | S-12a | Sanitize `/api/doctors/me` response the same way. **No longer required (owner decision 2026-12-19): `_id` is kept as a string; no sanitization. Retained for traceability.** |
 | DOCTOR-DETAIL-PAGE | `/doctors/[id]` page linked from DoctorCard — currently 404. Needed for the booking link (FR-14). Discovered while building C-10. | Pending |
-| DOCTOR-DETAIL-API | `GET /api/doctors/:id` — public verified doctor detail for the page. **Missing from tracking until 2026-12-21.** | Pending |
+| DOCTOR-DETAIL-API | `GET /api/doctors/:id` — public verified/non-suspended doctor detail. **Complete (typecheck/lint/build pass; smoke: 200, invalid id 422, `/me` still 200 after route reorder).** |
 | PUBLIC-SLOTS-API | Public `GET /api/slots/public?doctorId=&date=` — patient-visible available slots; `GET /api/slots` is operator-only. Needed by booking UI. **Missing from tracking until 2026-12-21.** | Pending |
 | DOCTOR-DETAIL-BOOKING | Slot picker + `POST /api/appointments` on the doctor detail page. Depends on `PUBLIC-SLOTS-API` and `DOCTOR-DETAIL-PAGE`. **Missing from tracking until 2026-12-21.** | Pending |
 

@@ -105,6 +105,16 @@ export interface DoctorProfileInput {
   licenseDocumentUrl?: string;
 }
 
+export async function getPublicDoctorById(
+  doctorId: ObjectId,
+): Promise<DoctorDocument | null> {
+  return doctorCollection.findOne({
+    _id: doctorId,
+    isVerified: true,
+    isSuspended: false,
+  });
+}
+
 export async function getDoctorByUserId(
   userId: ObjectId,
 ): Promise<DoctorDocument | null> {

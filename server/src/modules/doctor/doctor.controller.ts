@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { AppError } from "../../middlewares/error.js";
 import {
   getDoctorByUserId,
+  getPublicDoctorById,
   searchDoctors,
   upsertDoctorProfile,
   type DoctorProfileInput,
@@ -57,6 +58,21 @@ export const searchDoctorsHandler = asyncHandler(
       queryNumber(request.query.pageSize) ?? 12,
     );
     response.status(200).json(result);
+  },
+);
+
+export const getPublicDoctor = asyncHandler(
+  async (request: Request, response: Response): Promise<void> => {
+    const id = request.params.id;
+    if (!ObjectId.isValid(id)) {
+      throw new AppError(422, "VALIDATION_FAILED", "Invalid doctor id");
+    }
+
+    const doctor = await getPublicDoctorById(new ObjectId(id));
+    if (!doctor) {
+      throw new AppError(404, "DOCTOR_NOT_FOUND", "Doctor not found");
+    }
+    response.status(200).json({ data: doctor });
   },
 );
 
