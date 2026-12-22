@@ -4,12 +4,14 @@ import { env } from "./config/env.js";
 import { connectToDatabase } from "./db/mongo.js";
 import { ensureDoctorIndexes } from "./modules/doctor/doctor.model.js";
 import { ensureSlotIndexes } from "./modules/slot/slot.model.js";
+import { ensureTransactionIndexes } from "./modules/payments/transaction.model.js";
 
 async function start(): Promise<void> {
   await connectToDatabase();
   await ensureDoctorIndexes();
   await ensureSlotIndexes();
   await ensureAppointmentIndexes();
+  await ensureTransactionIndexes();
   app.listen(env.port, () => {
     console.log(`Server running on port ${env.port}`);
   });

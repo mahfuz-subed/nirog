@@ -9,6 +9,8 @@ import { operatorAppointmentRoutes } from "./modules/appointment/appointment.ope
 import { adminRoutes } from "./modules/admin/admin.routes.js";
 import { contactRoutes } from "./modules/contact/contact.routes.js";
 import { doctorRoutes } from "./modules/doctor/doctor.routes.js";
+import { paymentRoutes } from "./modules/payments/payment.routes.js";
+import { paymentCallbackRoutes } from "./modules/payments/payment.callback.routes.js";
 import { slotRoutes } from "./modules/slot/slot.routes.js";
 
 export const app = express();
@@ -28,6 +30,8 @@ app.get("/api/health", (_request, response) => {
 app.use("/api/appointments", operatorAppointmentRoutes);
 app.use("/api/appointments", appointmentRoutes);
 app.use("/api/doctors", doctorRoutes);
+app.use("/api/payments", paymentCallbackRoutes);
+app.use("/api/payments", paymentRoutes);
 app.use("/api/slots", slotRoutes);
 app.use("/api", contactRoutes);
 app.use("/api/admin", adminRoutes);

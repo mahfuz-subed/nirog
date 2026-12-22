@@ -310,8 +310,14 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 | APPT-QUEUE-UI-c | Start/complete, attendance toggle, prescription + note URL with Sonner feedback. **Complete (build/lint/typecheck pass for all three).** |
 | S-09a-1 | S-09a | Guard slot routes with session + role | **Complete** (covered by S-09a) |
 | S-09a-2 | S-09a | Guard appointment/admin routes with session + role | **Complete** (covered by S-09a) |
-| PAY-MODULE | — | Gateway adapter + `POST /api/payments/init` | Pending |
-| PAY-CALLBACKS | — | success/fail/cancel + transaction record | Pending |
+| PAY-MODULE (parent) | Split into a/b/c with owner approval 2026-12-21. |
+| PAY-MODULE-a | Install `stripe@23.4.0` pinned; lockfile updated. Keys remain optional in `env.ts` so the server starts without them; validation moves to the payment service. **Complete (typecheck/lint/build pass).** |
+| PAY-MODULE-b | `createCheckoutSession(patientId, appointmentId)`: validates ownership + Pending/Unpaid, creates Stripe Checkout session in BDT, returns URL. Throws `PAYMENT_NOT_CONFIGURED` when keys are blank. **Complete (typecheck/lint/build pass; runtime needs real keys).** |
+| PAY-MODULE-c | `POST /api/payments/init` (patient, owner id from session, returns `{ data: { url } }`). **Complete (typecheck/lint/build pass; smoke: unauth 401, invalid id 422, and with real key returns `checkout.stripe.com` URL).** |
+| PAY-CALLBACKS (parent) | Split into a/b/c with owner approval 2026-12-22. |
+| PAY-CALLBACKS-a | `transaction` model + unique `(gateway, transactionId)` and `bookingReference` indexes wired at startup. **Complete (typecheck/lint/build pass).** |
+| PAY-CALLBACKS-b | `GET /api/payments/success|fail|cancel`: retrieve Stripe session, save transaction (upsert), confirm appointment on success, redirect to client. **Complete (typecheck/lint/build pass; smoke: all three 302).** |
+| PAY-CALLBACKS-c | `/payment/success`, `/payment/fail`, `/payment/cancel` shadcn result pages with link to patient appointments. **Complete (build/lint/typecheck pass).** |
 | PAY-HISTORY-API | — | `GET /api/payments/history` | Pending |
 | PAYMENT-UI-a | PAYMENT-UI | Client callback pages | Pending |
 | PAYMENT-UI-b | PAYMENT-UI | Payment history + receipt download UI | Pending |
