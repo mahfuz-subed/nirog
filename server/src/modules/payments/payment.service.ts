@@ -3,6 +3,19 @@ import Stripe from "stripe";
 import { env } from "../../config/env.js";
 import { AppError } from "../../middlewares/error.js";
 import { appointmentCollection } from "../appointment/appointment.model.js";
+import {
+  transactionCollection,
+  type TransactionDocument,
+} from "./transaction.model.js";
+
+export async function listMyTransactions(
+  patientId: ObjectId,
+): Promise<TransactionDocument[]> {
+  return transactionCollection
+    .find({ patientId })
+    .sort({ createdAt: -1 })
+    .toArray();
+}
 
 export async function createCheckoutSession(
   patientId: ObjectId,

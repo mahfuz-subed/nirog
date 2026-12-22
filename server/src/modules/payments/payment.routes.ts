@@ -4,7 +4,7 @@ import type { NextFunction, Request, Response } from "express";
 import { AppError } from "../../middlewares/error.js";
 import { attachSession } from "../../middlewares/session.js";
 import { requireRole } from "../../middlewares/require-role.js";
-import { initPayment } from "./payment.controller.js";
+import { initPayment, listHistory } from "./payment.controller.js";
 
 export const paymentRoutes = Router();
 
@@ -21,6 +21,8 @@ function checkValidation(
   }
   next();
 }
+
+paymentRoutes.get("/history", guard, listHistory);
 
 paymentRoutes.post(
   "/init",

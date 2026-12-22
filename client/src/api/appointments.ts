@@ -14,6 +14,7 @@ export type AppointmentStatus =
 export interface Appointment {
   _id: string;
   bookingReference: string;
+  doctorId: string;
   doctorName: string;
   date: string;
   startTime: string;

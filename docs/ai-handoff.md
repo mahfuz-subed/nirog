@@ -238,7 +238,7 @@ without an ID.
 | PROFILE-API | `PATCH /api/profile` + `POST /api/profile/avatar` (ImgBB upload) | Pending; split before build |
 | PROFILE-PAGE | Profile page: personal info, bio, phone, avatar (FR-21) | Pending |
 | ADMIN-UI | Admin screen for pending doctors + approve/reject (server S-13 exists) | Pending |
-| PAYMENT-UI | Client callback pages `/payment/success|fail|cancel`, payment history + receipt download (FR-19) | Pending |
+| PAYMENT-UI (parent) | Callback pages done as PAY-CALLBACKS-c; history + receipt done 2026-12-22. |
 | SUBMIT-README | Both READMEs: name, summary, live URL, test credentials, local setup, features (NFR-07) | Pending |
 | DEPLOY | Vercel for both projects, production env, hard-refresh + CORS verification | Pending |
 | SUBMIT-COMMITS | Verify 32 meaningful commits in the single repo — owner makes them | Pending |
@@ -318,12 +318,12 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 | PAY-CALLBACKS-a | `transaction` model + unique `(gateway, transactionId)` and `bookingReference` indexes wired at startup. **Complete (typecheck/lint/build pass).** |
 | PAY-CALLBACKS-b | `GET /api/payments/success|fail|cancel`: retrieve Stripe session, save transaction (upsert), confirm appointment on success, redirect to client. **Complete (typecheck/lint/build pass; smoke: all three 302).** |
 | PAY-CALLBACKS-c | `/payment/success`, `/payment/fail`, `/payment/cancel` shadcn result pages with link to patient appointments. **Complete (build/lint/typecheck pass).** |
-| PAY-HISTORY-API | — | `GET /api/payments/history` | Pending |
-| PAYMENT-UI-a | PAYMENT-UI | Client callback pages | Pending |
-| PAYMENT-UI-b | PAYMENT-UI | Payment history + receipt download UI | Pending |
-| ANALYTICS-OP-API | — | `GET /api/analytics/operator` aggregation (Challenge 1) | Pending |
-| ANALYTICS-ADMIN-API | — | `GET /api/analytics/admin` | Pending |
-| ANALYTICS-UI | — | Operator earnings + admin overview charts | Pending |
+| PAY-HISTORY-API | — | `GET /api/payments/history` — patient-only, newest first. **Complete (typecheck/lint/build pass; smoke: unauth 401, patient 200).** |
+| PAYMENT-UI-a | PAYMENT-UI | Client callback pages | **Complete** (PAY-CALLBACKS-c) |
+| PAYMENT-UI-b | PAYMENT-UI | `client/src/api/payments.ts`, `/dashboard/patient/payments` list, printable HTML receipt with appointment details, doctor registration, fee and payment confirmation. **Complete (build/lint/typecheck pass).** |
+| ANALYTICS-OP-API | — | `GET /api/analytics/operator` using `$match`/`$group`/`$project` + `$sort`: monthly revenue, volume, avg rating, plus summary `meta`. **Complete (typecheck/lint/build pass; smoke: unauth 401, patient 403, operator 200).** |
+| ANALYTICS-ADMIN-API | — | `GET /api/analytics/admin`: total users, paid revenue, active appointments, top 5 specialties via `$lookup`/`$group`. **Complete (typecheck/lint/build pass; smoke: unauth 401, doctor 403, admin 200).** |
+| ANALYTICS-UI | `client/src/api/analytics.ts`, `/dashboard/operator/analytics` (revenue/volume/rating + monthly bars), `/dashboard/admin/analytics` (users/revenue/active + top specialties). Done together with owner approval 2026-12-22. **Complete (build/lint/typecheck pass).** |
 | ADMIN-USERS-API | — | Users list, roles, suspend endpoints | Pending |
 | ADMIN-DEPTS-API | — | Departments CRUD | Pending |
 | ADMIN-BOOKINGS-API | — | All-bookings endpoint | Pending |

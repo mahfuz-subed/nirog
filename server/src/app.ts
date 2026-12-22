@@ -4,6 +4,7 @@ import { toNodeHandler } from "better-auth/node";
 import { env } from "./config/env.js";
 import { errorHandler } from "./middlewares/error.js";
 import { auth } from "./modules/auth/auth.model.js";
+import { analyticsRoutes } from "./modules/analytics/analytics.routes.js";
 import { appointmentRoutes } from "./modules/appointment/appointment.routes.js";
 import { operatorAppointmentRoutes } from "./modules/appointment/appointment.operator.routes.js";
 import { adminRoutes } from "./modules/admin/admin.routes.js";
@@ -27,6 +28,7 @@ app.get("/api/health", (_request, response) => {
 });
 
 // Operator routes must be mounted before the patient router's `/:id` GET.
+app.use("/api/analytics", analyticsRoutes);
 app.use("/api/appointments", operatorAppointmentRoutes);
 app.use("/api/appointments", appointmentRoutes);
 app.use("/api/doctors", doctorRoutes);
