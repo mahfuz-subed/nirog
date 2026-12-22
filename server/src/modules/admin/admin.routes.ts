@@ -1,10 +1,16 @@
 import { Router } from "express";
-import { body, validationResult } from "express-validator";
+import { body, param, validationResult } from "express-validator";
 import type { NextFunction, Request, Response } from "express";
 import { AppError } from "../../middlewares/error.js";
 import { attachSession } from "../../middlewares/session.js";
 import { requireRole } from "../../middlewares/require-role.js";
-import { listPending, reviewDoctor } from "./admin.controller.js";
+import {
+  listAllUsers,
+  listPending,
+  reviewDoctor,
+  setUserRole,
+  suspendUser,
+} from "./admin.controller.js";
 
 export const adminRoutes = Router();
 
@@ -22,6 +28,21 @@ function checkValidation(
   next();
 }
 
+adminRoutes.get("/users", listAllUsers);
+adminRoutes.patch(
+  "/users/:id/role",
+  param("id").isMongoId(),
+  body("role").isIn(["patient", "operator", "admin"]),
+  checkValidation,
+  setUserRole,
+);
+adminRoutes.patch(
+  "/users/:id/suspend",
+  param("id").isMongoId(),
+  body("isSuspended").isBoolean(),
+  checkValidation,
+  suspendUser,
+);
 adminRoutes.get("/doctors/pending", listPending);
 adminRoutes.patch(
   "/doctors/:id/verify",

@@ -324,7 +324,10 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 | ANALYTICS-OP-API | — | `GET /api/analytics/operator` using `$match`/`$group`/`$project` + `$sort`: monthly revenue, volume, avg rating, plus summary `meta`. **Complete (typecheck/lint/build pass; smoke: unauth 401, patient 403, operator 200).** |
 | ANALYTICS-ADMIN-API | — | `GET /api/analytics/admin`: total users, paid revenue, active appointments, top 5 specialties via `$lookup`/`$group`. **Complete (typecheck/lint/build pass; smoke: unauth 401, doctor 403, admin 200).** |
 | ANALYTICS-UI | `client/src/api/analytics.ts`, `/dashboard/operator/analytics` (revenue/volume/rating + monthly bars), `/dashboard/admin/analytics` (users/revenue/active + top specialties). Done together with owner approval 2026-12-22. **Complete (build/lint/typecheck pass).** |
-| ADMIN-USERS-API | — | Users list, roles, suspend endpoints | Pending |
+| ADMIN-USERS-API (parent) | Split into a/b/c with owner approval 2026-12-22. |
+| ADMIN-USERS-API-a | `GET /api/admin/users` — allow-listed fields + role counts in `meta`. **Complete (typecheck/lint/build pass; smoke: unauth 401, admin 200).** |
+| ADMIN-USERS-API-b | `PATCH /api/admin/users/:id/role` — allow-listed role change, self-change blocked (403). **Complete (typecheck/lint/build pass; smoke: role changed/restored, self-change 403).** |
+| ADMIN-USERS-API-c | `PATCH /api/admin/users/:id/suspend` — toggle `isSuspended`, self-suspend blocked (403). **Complete (typecheck/lint/build pass; smoke: suspend/self 403/reactivate).** |
 | ADMIN-DEPTS-API | — | Departments CRUD | Pending |
 | ADMIN-BOOKINGS-API | — | All-bookings endpoint | Pending |
 | ADMIN-TX-API | — | Transaction audit endpoint | Pending |

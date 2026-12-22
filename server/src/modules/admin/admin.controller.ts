@@ -1,7 +1,13 @@
 import type { NextFunction, Request, Response } from "express";
 import { ObjectId } from "mongodb";
 import { AppError } from "../../middlewares/error.js";
-import { listPendingDoctors, setDoctorVerification } from "./admin.service.js";
+import {
+  changeUserRole,
+  listPendingDoctors,
+  listUsers,
+  setDoctorVerification,
+  setUserSuspended,
+} from "./admin.service.js";
 
 type AsyncHandler = (
   request: Request,
@@ -14,6 +20,54 @@ function asyncHandler(handler: AsyncHandler) {
     handler(request, response, next).catch(next);
   };
 }
+
+export const setUserRole = asyncHandler(
+  async (request: Request, response: Response): Promise<void> => {
+    const actor = response.locals.user as { id?: string } | undefined;
+    if (!actor?.id || !ObjectId.isValid(actor.id)) {
+      throw new AppError(401, "AUTH_REQUIRED", "Invalid session");
+    }
+
+    const user = await changeUserRole(
+      new ObjectId(actor.id),
+      new ObjectId(request.params.id),
+      request.body.role,
+    );
+    if (!user) {
+      throw new AppError(404, "USER_NOT_FOUND", "User not found");
+    }
+    response.status(200).json({ data: user });
+  },
+);
+
+export const suspendUser = asyncHandler(
+  async (request: Request, response: Response): Promise<void> => {
+    const actor = response.locals.user as { id?: string } | undefined;
+    if (!actor?.id || !ObjectId.isValid(actor.id)) {
+      throw new AppError(401, "AUTH_REQUIRED", "Invalid session");
+    }
+
+    const user = await setUserSuspended(
+      new ObjectId(actor.id),
+      new ObjectId(request.params.id),
+      request.body.isSuspended,
+    );
+    if (!user) {
+      throw new AppError(404, "USER_NOT_FOUND", "User not found");
+    }
+    response.status(200).json({ data: user });
+  },
+);
+
+export const listAllUsers = asyncHandler(
+  async (_request: Request, response: Response): Promise<void> => {
+    const { users, counts } = await listUsers();
+    response.status(200).json({
+      data: users,
+      meta: { total: users.length, counts },
+    });
+  },
+);
 
 export const listPending = asyncHandler(
   async (_request: Request, response: Response): Promise<void> => {
