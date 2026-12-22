@@ -59,8 +59,8 @@ export async function createCheckoutSession(
         quantity: 1,
       },
     ],
-    success_url: `${env.clientOrigin}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${env.clientOrigin}/payment/cancel`,
+    success_url: `${env.serverOrigin}/api/payments/success?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${env.serverOrigin}/api/payments/cancel`,
     metadata: {
       appointmentId: appointment._id?.toString() ?? "",
       bookingReference: appointment.bookingReference,

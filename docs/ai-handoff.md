@@ -328,8 +328,8 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 | ADMIN-USERS-API-a | `GET /api/admin/users` — allow-listed fields + role counts in `meta`. **Complete (typecheck/lint/build pass; smoke: unauth 401, admin 200).** |
 | ADMIN-USERS-API-b | `PATCH /api/admin/users/:id/role` — allow-listed role change, self-change blocked (403). **Complete (typecheck/lint/build pass; smoke: role changed/restored, self-change 403).** |
 | ADMIN-USERS-API-c | `PATCH /api/admin/users/:id/suspend` — toggle `isSuspended`, self-suspend blocked (403). **Complete (typecheck/lint/build pass; smoke: suspend/self 403/reactivate).** |
-| ADMIN-DEPTS-API | — | Departments CRUD | Pending |
-| ADMIN-BOOKINGS-API | — | All-bookings endpoint | Pending |
+| ADMIN-DEPTS-API | — | Admin `GET/POST/PATCH /api/admin/departments` (departments collection + unique `slug` index; no DELETE, use `isActive`). **Complete (typecheck/lint/build pass; smoke: unauth 401, patient 403, admin GET 200, POST 201 with lowercase slug, duplicate 409 `DEPARTMENT_EXISTS`, PATCH 200/404/422, slug immutable, Atlas unique `slug_1` index).** Spec: `docs/operations/admin-depts-api.md`. |
+| ADMIN-BOOKINGS-API | — | `GET /api/admin/bookings` — all appointments newest first with `patientName`/`patientEmail` via `$lookup` on `user`. **Complete (typecheck/lint/build pass; smoke: unauth 401, patient/operator 403, admin 200 with `patientEmail` and no raw `patient` field).** Spec: `docs/operations/admin-bookings-api.md`. |
 | ADMIN-TX-API | — | Transaction audit endpoint | Pending |
 | ADMIN-UI-a | ADMIN-UI | Pending-doctor verification screen | Pending |
 | ADMIN-UI-b | ADMIN-UI | Users/roles screen | Pending |
@@ -337,6 +337,36 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 | AI-API | — | Chat endpoint with triage, department, specialists, disclaimer | Pending |
 | AI-UI | — | AI chat interface | Pending |
 | CONTACT-API | PUB-PAGES-d | `POST /api/contact` support-ticket endpoint | **Complete** (implemented with PUB-PAGES-d) |
+
+### Bug fixes 2026-12-22 (done together with owner approval)
+
+| ID | Description | Status |
+| --- | --- | --- |
+| FIX-DEPT-LINKS | Navbar popover department links in `client/src/components/navbar.tsx` changed from `/departments#<slug>` to `/doctors?department=<slug>` so they open the filtered specialist list. | **Complete** |
+| FIX-SLOT-PICKER | `client/src/components/slot-picker.tsx` loads all available slots for the doctor at once, auto-selects the earliest available date (today if slots exist), and renders clickable available-date chips alongside the date input. | **Complete (build/lint/typecheck pass)** |
+| FIX-DEMO-SLOTS | `server/src/db/seed.ts` idempotently seeds 3 upcoming slots per doctor (54 total) using deterministic `_id`s and `ensureSlotIndexes()`, preserving operator-created slots. Re-ran seed. | **Complete (typecheck/lint/build pass; booking smoke 201 + slot removal verified)** |
+
+### Demo photos & department section 2026-12-22 (owner-approved, slots deferred)
+
+| ID | Description | Status |
+| --- | --- | --- |
+| DEMO-DOCTOR-PHOTOS | `client/next.config.ts` allows `images.pexels.com` (Unsplash already allowed); `server/src/db/seed.ts` assigns 18 distinct free HD doctor portraits (Unsplash + Pexels, matched to each doctor's gender/name) via `profileImage`. No new dependency. Re-ran seed. | **Complete (typecheck/lint/build pass; API returns 18 unique photos, all 18 URLs HTTP 200; visual check on `/doctors` passes)** |
+| DEPT-SECTION-REDESIGN | `client/src/components/departments-section.tsx` + `department-card.tsx`: photo-led editorial grid with 6 real clinical photographs (ECG, brain scan, pediatric checkup, skin exam, X-ray review, stethoscope + notes), numbered 01–06, clinical scope lines, restrained hover zoom. No gradients/glows/emoji/AI-generated art. | **Complete (typecheck/lint/build pass; browser screenshot + all 6 photo URLs checked)** |
+| DEMO-SLOTS-2027 | Extend seeded daily slots for all 18 doctors through 2027-11-30 (≈18.5k docs, batched inserts, deterministic `_id`s). | **Deferred by owner to end of project** — do not implement yet. |
+
+### Payment wiring 2026-12-22 (orphan from `DOCTOR-DETAIL-BOOKING-b`)
+
+| ID | Description | Status |
+| --- | --- | --- |
+| PAY-CLIENT-a | `client/src/api/payments.ts` — `initPayment(appointmentId)` calls `POST /api/payments/init` and returns the Stripe Checkout URL. | **Complete** |
+| PAY-CLIENT-b | `client/src/app/doctors/[id]/page.tsx` — after booking, calls `initPayment` and sends the browser to Stripe Checkout; on payment-init error, toasts and falls back to `/dashboard/patient/appointments` so the booking is not lost. | **Complete** |
+| PAY-CLIENT-c | `client/src/app/dashboard/patient/appointments/page.tsx` — "Pay now" button for `Pending` + `Unpaid` appointments to resume payment later. | **Complete (build/lint/typecheck pass)** |
+
+### Payment callback wiring 2026-12-22
+
+| ID | Description | Status |
+| --- | --- | --- |
+| PAY-CALLBACK-WIRING | Root cause: `createCheckoutSession` set Stripe `success_url`/`cancel_url` to the static client pages, bypassing `GET /api/payments/success` and `cancel` which verify the session, record the transaction and set the appointment `Confirmed`/`Paid`. Added `SERVER_ORIGIN` to `env.ts` and `.env.example`, and pointed Checkout URLs at `${env.serverOrigin}/api/payments/success?session_id={CHECKOUT_SESSION_ID}` and `/api/payments/cancel` (server still redirects to client result pages). **Complete (typecheck/lint/build pass; new Checkout session URLs verified via Stripe API; paid session `cs_test_a0bDDXQ...` replayed through callback → transaction recorded, appointment `Confirmed`/`Paid`).** Production must set `SERVER_ORIGIN` to the deployed server URL. | **Complete** |
 
 ### Proposed 2026-12-21 — still Pending
 

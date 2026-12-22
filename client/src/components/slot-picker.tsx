@@ -19,7 +19,7 @@ function today(): string {
 
 export function SlotPicker({ doctorId, onSelect }: SlotPickerProps) {
   const [date, setDate] = useState(today);
-  const [slots, setSlots] = useState<Slot[]>([]);
+  const [allSlots, setAllSlots] = useState<Slot[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -29,16 +29,27 @@ export function SlotPicker({ doctorId, onSelect }: SlotPickerProps) {
 
     const load = async () => {
       try {
-        const data = await listPublicSlots(doctorId, date);
-        if (active) {
-          setSlots(data);
-          setSelected(null);
-          onSelect(null);
-          setError("");
-        }
+        const data = await listPublicSlots(doctorId);
+        if (!active) return;
+
+        setAllSlots(data);
+        const availableDates = [...new Set(data.map((slot) => slot.date))].sort();
+        const currentDay = today();
+        setDate(
+          availableDates.includes(currentDay)
+            ? currentDay
+            : (availableDates[0] ?? currentDay),
+        );
+        setSelected(null);
+        onSelect(null);
+        setError("");
       } catch (caught) {
         if (active) {
-          setError(caught instanceof Error ? caught.message : "Unable to load slots");
+          setSelected(null);
+          onSelect(null);
+          setError(
+            caught instanceof Error ? caught.message : "Unable to load slots",
+          );
         }
       } finally {
         if (active) setIsLoading(false);
@@ -49,7 +60,16 @@ export function SlotPicker({ doctorId, onSelect }: SlotPickerProps) {
     return () => {
       active = false;
     };
-  }, [doctorId, date, onSelect]);
+  }, [doctorId, onSelect]);
+
+  const availableDates = [...new Set(allSlots.map((slot) => slot.date))].sort();
+  const slots = allSlots.filter((slot) => slot.date === date);
+
+  const chooseDate = (nextDate: string) => {
+    setDate(nextDate);
+    setSelected(null);
+    onSelect(null);
+  };
 
   const choose = (slot: Slot) => {
     setSelected(slot._id);
@@ -68,9 +88,25 @@ export function SlotPicker({ doctorId, onSelect }: SlotPickerProps) {
           min={today()}
           className="mt-1"
           value={date}
-          onChange={(event) => setDate(event.target.value)}
+          onChange={(event) => chooseDate(event.target.value)}
         />
       </div>
+
+      {availableDates.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {availableDates.map((availableDate) => (
+            <Button
+              key={availableDate}
+              type="button"
+              size="sm"
+              variant={date === availableDate ? "default" : "outline"}
+              onClick={() => chooseDate(availableDate)}
+            >
+              {availableDate}
+            </Button>
+          ))}
+        </div>
+      )}
 
       <div className="mt-4" aria-live="polite">
         {isLoading && <p className="text-small text-nirog-ink/70">Loading…</p>}

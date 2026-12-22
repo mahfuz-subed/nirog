@@ -16,7 +16,7 @@
 | `slot` | Our code | Operator availability with collision prevention. |
 | `appointment` | Our code | Booking, status, symptoms, prescription, feedback. |
 | `transaction` | Our code | Payment records for both possible gateways. |
-| `department` | Our code | Platform categories/departments. |
+| `departments` | Our code | Platform categories/departments. |
 
 BetterAuth collection names and its internal fields are fixed by the library.
 Our fields on `user` are declared through BetterAuth `additionalFields`; the
@@ -99,15 +99,16 @@ strip or rename it. All dates on the wire are ISO-8601 UTC strings.
 | `paidAt` | `Date` | UTC; null until paid. |
 | `createdAt` | `Date` | UTC. |
 
-### 2.6 `department`
+### 2.6 `departments`
 | Field | Type | Notes |
 | --- | --- | --- |
 | `name` | `string` | e.g. `Cardiology`. |
-| `slug` | `string` | Unique; used by `doctor.department`. |
+| `slug` | `string` | Unique, lowercase; used by `doctor.department`. Immutable after create. |
 | `description` | `string` | Real clinical text — no Lorem Ipsum. |
 | `icon` | `string` | Lucide icon name. |
-| `isActive` | `boolean` | Admin toggle. |
+| `isActive` | `boolean` | Admin toggle; deactivate instead of deleting. |
 | `createdAt` | `Date` | UTC. |
+| `updatedAt` | `Date` | UTC. |
 
 ## 3. Indexes and invariants
 
@@ -122,7 +123,7 @@ strip or rename it. All dates on the wire are ISO-8601 UTC strings.
 | `appointment` | `{ patientId: 1, createdAt: -1 }` | normal | Patient's appointments, newest first. |
 | `transaction` | `{ gateway: 1, transactionId: 1 }` | unique | Duplicate callback protection. |
 | `transaction` | `{ bookingReference: 1 }` | normal | Payment history / audit. |
-| `department` | `{ slug: 1 }` | unique | Stable category links. |
+| `departments` | `{ slug: 1 }` | unique | Stable category links. |
 
 The partial unique index on `appointment` is the index referenced by
 `../AGENTS.md` §3.7. The unconditional unique index on `slot` is separate and

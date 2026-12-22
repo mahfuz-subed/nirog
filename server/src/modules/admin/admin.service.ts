@@ -2,9 +2,18 @@ import { ObjectId } from "mongodb";
 import { AppError } from "../../middlewares/error.js";
 import { connectToDatabase } from "../../db/mongo.js";
 import {
+  appointmentCollection,
+  type AppointmentDocument,
+} from "../appointment/appointment.model.js";
+import {
   doctorCollection,
   type DoctorDocument,
 } from "../doctor/doctor.model.js";
+
+export interface AdminBookingView extends AppointmentDocument {
+  patientName?: string;
+  patientEmail?: string;
+}
 
 interface UserRecord {
   _id: ObjectId;
@@ -133,4 +142,28 @@ export async function setDoctorVerification(
   );
 
   return doctor;
+}
+
+export async function listAllBookings(): Promise<AdminBookingView[]> {
+  return appointmentCollection
+    .aggregate<AdminBookingView>([
+      { $sort: { createdAt: -1 } },
+      {
+        $lookup: {
+          from: "user",
+          localField: "patientId",
+          foreignField: "_id",
+          as: "patient",
+        },
+      },
+      { $unwind: { path: "$patient", preserveNullAndEmptyArrays: true } },
+      {
+        $addFields: {
+          patientName: "$patient.name",
+          patientEmail: "$patient.email",
+        },
+      },
+      { $project: { patient: 0 } },
+    ])
+    .toArray();
 }

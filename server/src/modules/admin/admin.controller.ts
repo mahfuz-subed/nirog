@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { AppError } from "../../middlewares/error.js";
 import {
   changeUserRole,
+  listAllBookings,
   listPendingDoctors,
   listUsers,
   setDoctorVerification,
@@ -95,5 +96,15 @@ export const reviewDoctor = asyncHandler(
     }
 
     response.status(200).json({ data: doctor });
+  },
+);
+
+export const listBookings = asyncHandler(
+  async (_request: Request, response: Response): Promise<void> => {
+    const bookings = await listAllBookings();
+    response.status(200).json({
+      data: bookings,
+      meta: { count: bookings.length },
+    });
   },
 );

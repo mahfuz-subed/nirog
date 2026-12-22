@@ -2,8 +2,8 @@
 
 > **Status: Created by DOC-01 (2026-12-19).** Governing rules: `../AGENTS.md`.
 > Decisions: ADR-001…ADR-004, `database-design.md`, `PRD.md`.
-> Only `/api/health` and `/api/auth/*` are implemented so far; everything else
-> below is the agreed contract to build against, one operation at a time.
+> Endpoints are implemented one operation at a time; see the per-operation specs
+> in `operations/` for the agreed contract of each built endpoint.
 
 ## 1. Conventions
 
@@ -24,12 +24,13 @@
 
 ### Status codes
 `200` OK · `201` Created · `204` No Content · `400` Bad Request · `401` No
-session · `403` Wrong role · `404` Not Found · `409` Conflict (double-booking) ·
+session · `403` Wrong role · `404` Not Found · `409` Conflict (slot/booking/slug) ·
 `422` Validation failed · `500` Genuine fault only.
 
 ### Error codes
 `AUTH_REQUIRED` · `ROLE_FORBIDDEN` · `VALIDATION_FAILED` · `NOT_FOUND` ·
-`SLOT_CONFLICT` · `BOOKING_CONFLICT` · `PAYMENT_FAILED` · `INTERNAL_ERROR`.
+`SLOT_CONFLICT` · `BOOKING_CONFLICT` · `DEPARTMENT_EXISTS` ·
+`DEPARTMENT_NOT_FOUND` · `PAYMENT_FAILED` · `INTERNAL_ERROR`.
 
 ### Auth and roles
 Session cookie is set by BetterAuth at `/api/auth/*`; the browser must send
@@ -63,7 +64,7 @@ library-owned; our additions are the user fields `role`, `isVerified`,
 `200` example:
 ```json
 {
-  "data": [{ "id": "...", "name": "Dr. Ayesha Rahman", "department": "cardiology", "location": "Dhaka", "fee": 800, "rating": 4.8 }],
+  "data": [{ "_id": "...", "name": "Dr. Ayesha Rahman", "department": "cardiology", "location": "Dhaka", "fee": 800, "rating": 4.8 }],
   "meta": { "page": 1, "pageSize": 12, "total": 48, "totalPages": 4 }
 }
 ```
@@ -121,10 +122,11 @@ Status values: `Pending`, `Confirmed`, `In-Progress`, `Completed`, `Cancelled`
 | `PATCH /api/admin/users/:id/suspend` | `admin` | Toggle `isSuspended`. |
 | `PATCH /api/admin/users/:id/role` | `admin` | Role change; never from signup. |
 | `GET /api/admin/users` | `admin` | Accounts with role counts. |
-| `GET /api/admin/bookings` | `admin` | All bookings. |
+| `GET /api/admin/bookings` | `admin` | All appointments, newest first, enriched with `patientName`/`patientEmail`. |
 | `GET /api/admin/transactions` | `admin` | Transaction audit. |
-| `POST /api/admin/departments` | `admin` | Create department. |
-| `PATCH /api/admin/departments/:id` | `admin` | Update / toggle active. |
+| `GET /api/admin/departments` | `admin` | List all departments (sorted by name). |
+| `POST /api/admin/departments` | `admin` | Create department; `name`, `slug`, `description`, `icon`, `isActive?`. Slug normalized lowercase; duplicate → `409 DEPARTMENT_EXISTS`. |
+| `PATCH /api/admin/departments/:id` | `admin` | Update / toggle active; `name`, `description`, `icon`, `isActive`. Slug immutable; empty update → `422`. |
 
 ### AI assistant
 | Endpoint | Auth | Notes |

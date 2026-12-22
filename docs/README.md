@@ -38,8 +38,9 @@ generate them all at once or fill them with placeholders.
 | `getting-started.md` | Planned | Prerequisites, setup, run, build commands. No invented commands. |
 | `testing.md` | Planned | Chosen test tools, commands, coverage. |
 
-Per-operation specs (example shape from the previous project: `admin-users-table.md`)
-are created one at a time as each operation is approved.
+Per-operation specs are created one at a time as each operation is approved:
+- `operations/admin-depts-api.md` — ADMIN-DEPTS-API (GET/POST/PATCH admin departments).
+- `operations/admin-bookings-api.md` — ADMIN-BOOKINGS-API (admin all-bookings endpoint).
 
 ## Decision records
 

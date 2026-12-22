@@ -6,6 +6,7 @@ import { attachSession } from "../../middlewares/session.js";
 import { requireRole } from "../../middlewares/require-role.js";
 import {
   listAllUsers,
+  listBookings,
   listPending,
   reviewDoctor,
   setUserRole,
@@ -29,6 +30,7 @@ function checkValidation(
 }
 
 adminRoutes.get("/users", listAllUsers);
+adminRoutes.get("/bookings", listBookings);
 adminRoutes.patch(
   "/users/:id/role",
   param("id").isMongoId(),

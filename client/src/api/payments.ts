@@ -17,6 +17,23 @@ export interface PaymentTransaction {
   createdAt: string;
 }
 
+export async function initPayment(appointmentId: string): Promise<string> {
+  const response = await fetch(`${baseURL}/api/payments/init`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ appointmentId }),
+  });
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as {
+      error?: { message?: string };
+    } | null;
+    throw new Error(body?.error?.message ?? "Unable to start payment");
+  }
+  const body = (await response.json()) as { data: { url: string } };
+  return body.data.url;
+}
+
 export async function listHistory(): Promise<PaymentTransaction[]> {
   const response = await fetch(`${baseURL}/api/payments/history`, {
     credentials: "include",

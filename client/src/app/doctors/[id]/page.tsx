@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { createAppointment } from "@/api/appointments";
 import { getDoctor, type DoctorDetail } from "@/api/doctors";
+import { initPayment } from "@/api/payments";
 import type { Slot } from "@/api/slots";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
@@ -31,13 +32,22 @@ export default function DoctorDetailPage() {
     if (!selectedSlot) return;
     setIsBooking(true);
     try {
-      await createAppointment({
+      const appointment = await createAppointment({
         slotId: selectedSlot._id,
         symptoms: symptoms.trim() || undefined,
         medicalHistory: medicalHistory.trim() || undefined,
       });
-      toast.success("Appointment booked. Complete payment to confirm it.");
-      router.push("/dashboard/patient/appointments");
+      try {
+        const checkoutUrl = await initPayment(appointment._id);
+        window.location.assign(checkoutUrl);
+      } catch (caught) {
+        toast.error(
+          caught instanceof Error
+            ? `${caught.message} You can pay from My appointments.`
+            : "Unable to start payment. You can pay from My appointments.",
+        );
+        router.push("/dashboard/patient/appointments");
+      }
     } catch (caught) {
       toast.error(caught instanceof Error ? caught.message : "Unable to book");
     } finally {

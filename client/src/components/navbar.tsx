@@ -95,7 +95,7 @@ export function Navbar() {
                 {departments.map((department) => (
                   <li key={department}>
                     <Link
-                      href={`/departments#${department.toLowerCase().replace(/\s+/g, "-")}`}
+                      href={`/doctors?department=${department.toLowerCase().replace(/\s+/g, "-")}`}
                       className="block rounded-md px-2 py-2 text-small text-nirog-ink/70 transition-colors hover:bg-nirog-mint hover:text-nirog-primary"
                     >
                       {department}

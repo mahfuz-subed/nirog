@@ -5,6 +5,11 @@ import {
   ensureDoctorIndexes,
   type DoctorDocument,
 } from "../modules/doctor/doctor.model.js";
+import {
+  ensureSlotIndexes,
+  slotCollection,
+  type SlotDocument,
+} from "../modules/slot/slot.model.js";
 import { connectToDatabase } from "./mongo.js";
 
 const database = await connectToDatabase();
@@ -21,6 +26,16 @@ const doctorId = (index: number) =>
   new ObjectId(index.toString(16).padStart(24, "0"));
 const seedUserId = (index: number) =>
   new ObjectId((1000 + index).toString(16).padStart(24, "0"));
+const seedSlotId = (doctorIndex: number, dayIndex: number) =>
+  new ObjectId((20000 + doctorIndex * 10 + dayIndex).toString(16).padStart(24, "0"));
+
+function upcomingDate(daysFromToday: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + daysFromToday);
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
+}
 
 const names = [
   "Dr. Ayesha Rahman",
@@ -63,6 +78,32 @@ const qualifications = [
 
 const locations = ["dhaka", "sylhet", "chittagong", "rajshahi", "khulna"];
 const fees = [800, 1000, 600, 1200, 900, 500, 1500, 700, 1100, 650];
+
+const unsplashPortrait = (id: string) =>
+  `https://images.unsplash.com/${id}?w=800&h=800&fit=crop&crop=faces&q=85`;
+const pexelsPortrait = (id: number) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
+
+const profileImages = [
+  unsplashPortrait("photo-1559839734-2b71ea197ec2"),
+  unsplashPortrait("photo-1612349317150-e413f6a5b16d"),
+  pexelsPortrait(5215024),
+  pexelsPortrait(5452293),
+  unsplashPortrait("photo-1594824476967-48c8b964273f"),
+  unsplashPortrait("photo-1622253692010-333f2da6031d"),
+  pexelsPortrait(4173251),
+  pexelsPortrait(8460157),
+  unsplashPortrait("photo-1537368910025-700350fe46c7"),
+  unsplashPortrait("photo-1582750433449-648ed127bb54"),
+  pexelsPortrait(5998474),
+  pexelsPortrait(8376274),
+  unsplashPortrait("photo-1651008376811-b90baee60c1f"),
+  unsplashPortrait("photo-1622902046580-2b47f47f5471"),
+  pexelsPortrait(6749777),
+  pexelsPortrait(8460159),
+  unsplashPortrait("photo-1623854767648-e7bb8009f0db"),
+  pexelsPortrait(7578803),
+];
 
 async function createAccount(
   name: string,
@@ -123,6 +164,7 @@ const doctors: DoctorDocument[] = names.map((name, index) => {
     ...(rating === undefined ? {} : { rating }),
     qualification: qualifications[departmentIndex],
     registrationNumber: `BMDC-${10000 + index}`,
+    profileImage: profileImages[index],
     isVerified: true,
     isSuspended: false,
     createdAt: now,
@@ -132,10 +174,39 @@ const doctors: DoctorDocument[] = names.map((name, index) => {
 
 await doctorCollection.insertMany(doctors);
 
+await ensureSlotIndexes();
+
+const slotTimes = [
+  { startTime: "09:30", endTime: "10:00", mode: "Online" as const },
+  { startTime: "11:00", endTime: "11:30", mode: "In-Person" as const },
+  { startTime: "15:00", endTime: "15:30", mode: "Online" as const },
+];
+const seededSlotIds = doctors.flatMap((_, doctorIndex) =>
+  slotTimes.map((_, dayIndex) => seedSlotId(doctorIndex + 1, dayIndex + 1)),
+);
+await slotCollection.deleteMany({ _id: { $in: seededSlotIds } });
+
+const slots: SlotDocument[] = doctors.flatMap((doctor, doctorIndex) =>
+  slotTimes.map((time, dayIndex) => ({
+    _id: seedSlotId(doctorIndex + 1, dayIndex + 1),
+    doctorId: doctorId(doctorIndex + 1),
+    doctorName: doctor.name,
+    clinicAffiliation: doctor.clinicAffiliation,
+    date: upcomingDate(dayIndex + 1),
+    startTime: time.startTime,
+    endTime: time.endTime,
+    fee: doctor.fee,
+    mode: time.mode,
+    createdAt: now,
+    updatedAt: now,
+  })),
+);
+await slotCollection.insertMany(slots);
+
 const indexNames = (await doctorCollection.indexes()).map((entry) => entry.name);
 process.stdout.write(
-  `Seeded 3 accounts and ${doctors.length} doctors (admin user: ${adminId}).\n` +
-    `Doctor indexes: ${indexNames.join(", ")}\n`,
+  `Seeded 3 accounts, ${doctors.length} doctors and ${slots.length} slots ` +
+    `(admin user: ${adminId}).\nDoctor indexes: ${indexNames.join(", ")}\n`,
 );
 
 await database.client.close();

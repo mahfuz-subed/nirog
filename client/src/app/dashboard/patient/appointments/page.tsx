@@ -8,6 +8,7 @@ import {
   type Appointment,
   type AppointmentStatus,
 } from "@/api/appointments";
+import { initPayment } from "@/api/payments";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -24,6 +25,7 @@ export default function PatientAppointmentsPage() {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [payingId, setPayingId] = useState<string | null>(null);
 
   const refresh = async () => {
     try {
@@ -80,6 +82,19 @@ export default function PatientAppointmentsPage() {
     }
   };
 
+  const handlePay = async (appointment: Appointment) => {
+    setPayingId(appointment._id);
+    try {
+      const checkoutUrl = await initPayment(appointment._id);
+      window.location.assign(checkoutUrl);
+    } catch (caught) {
+      toast.error(
+        caught instanceof Error ? caught.message : "Unable to start payment",
+      );
+      setPayingId(null);
+    }
+  };
+
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
       <h1 className="font-display text-page font-bold text-nirog-ink">
@@ -126,6 +141,16 @@ export default function PatientAppointmentsPage() {
                     {appointment.status}
                   </Badge>
                   <Badge variant="outline">{appointment.paymentStatus}</Badge>
+                  {appointment.status === "Pending" &&
+                    appointment.paymentStatus === "Unpaid" && (
+                      <Button
+                        type="button"
+                        disabled={payingId === appointment._id}
+                        onClick={() => void handlePay(appointment)}
+                      >
+                        {payingId === appointment._id ? "Opening payment…" : "Pay now"}
+                      </Button>
+                    )}
                   {appointment.status === "Pending" && (
                     <Button
                       type="button"

@@ -19,6 +19,7 @@ export const env = {
   googleClientId: requiredEnv("GOOGLE_CLIENT_ID"),
   googleClientSecret: requiredEnv("GOOGLE_CLIENT_SECRET"),
   clientOrigin: requiredEnv("CLIENT_ORIGIN"),
+  serverOrigin: requiredEnv("SERVER_ORIGIN"),
   port: Number(process.env.PORT ?? "4000"),
 
   imgbbApiKey: optionalEnv("IMGBB_API_KEY"),
