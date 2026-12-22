@@ -123,7 +123,7 @@ Status values: `Pending`, `Confirmed`, `In-Progress`, `Completed`, `Cancelled`
 | `PATCH /api/admin/users/:id/role` | `admin` | Role change; never from signup. |
 | `GET /api/admin/users` | `admin` | Accounts with role counts. |
 | `GET /api/admin/bookings` | `admin` | All appointments, newest first, enriched with `patientName`/`patientEmail`. |
-| `GET /api/admin/transactions` | `admin` | Transaction audit. |
+| `GET /api/admin/transactions` | `admin` | All gateway transactions, newest first, enriched with `patientName`/`patientEmail`; `meta` includes `count`, `paidCount`, `paidTotal`. |
 | `GET /api/admin/departments` | `admin` | List all departments (sorted by name). |
 | `POST /api/admin/departments` | `admin` | Create department; `name`, `slug`, `description`, `icon`, `isActive?`. Slug normalized lowercase; duplicate → `409 DEPARTMENT_EXISTS`. |
 | `PATCH /api/admin/departments/:id` | `admin` | Update / toggle active; `name`, `description`, `icon`, `isActive`. Slug immutable; empty update → `422`. |

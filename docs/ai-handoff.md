@@ -330,7 +330,7 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 | ADMIN-USERS-API-c | `PATCH /api/admin/users/:id/suspend` — toggle `isSuspended`, self-suspend blocked (403). **Complete (typecheck/lint/build pass; smoke: suspend/self 403/reactivate).** |
 | ADMIN-DEPTS-API | — | Admin `GET/POST/PATCH /api/admin/departments` (departments collection + unique `slug` index; no DELETE, use `isActive`). **Complete (typecheck/lint/build pass; smoke: unauth 401, patient 403, admin GET 200, POST 201 with lowercase slug, duplicate 409 `DEPARTMENT_EXISTS`, PATCH 200/404/422, slug immutable, Atlas unique `slug_1` index).** Spec: `docs/operations/admin-depts-api.md`. |
 | ADMIN-BOOKINGS-API | — | `GET /api/admin/bookings` — all appointments newest first with `patientName`/`patientEmail` via `$lookup` on `user`. **Complete (typecheck/lint/build pass; smoke: unauth 401, patient/operator 403, admin 200 with `patientEmail` and no raw `patient` field).** Spec: `docs/operations/admin-bookings-api.md`. |
-| ADMIN-TX-API | — | Transaction audit endpoint | Pending |
+| ADMIN-TX-API | — | `GET /api/admin/transactions` — all gateway transactions newest first with `patientName`/`patientEmail` and `meta` (`count`, `paidCount`, `paidTotal`). **Complete (typecheck/lint/build pass; smoke: unauth 401, patient/operator 403, admin 200 with `paidTotal` and no raw `patient` field).** Spec: `docs/operations/admin-tx-api.md`. |
 | ADMIN-UI-a | ADMIN-UI | Pending-doctor verification screen | Pending |
 | ADMIN-UI-b | ADMIN-UI | Users/roles screen | Pending |
 | ADMIN-UI-c | ADMIN-UI | Departments/bookings/transactions screens | Pending |

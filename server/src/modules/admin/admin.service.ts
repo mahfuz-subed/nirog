@@ -9,8 +9,17 @@ import {
   doctorCollection,
   type DoctorDocument,
 } from "../doctor/doctor.model.js";
+import {
+  transactionCollection,
+  type TransactionDocument,
+} from "../payments/transaction.model.js";
 
 export interface AdminBookingView extends AppointmentDocument {
+  patientName?: string;
+  patientEmail?: string;
+}
+
+export interface AdminTransactionView extends TransactionDocument {
   patientName?: string;
   patientEmail?: string;
 }
@@ -147,6 +156,30 @@ export async function setDoctorVerification(
 export async function listAllBookings(): Promise<AdminBookingView[]> {
   return appointmentCollection
     .aggregate<AdminBookingView>([
+      { $sort: { createdAt: -1 } },
+      {
+        $lookup: {
+          from: "user",
+          localField: "patientId",
+          foreignField: "_id",
+          as: "patient",
+        },
+      },
+      { $unwind: { path: "$patient", preserveNullAndEmptyArrays: true } },
+      {
+        $addFields: {
+          patientName: "$patient.name",
+          patientEmail: "$patient.email",
+        },
+      },
+      { $project: { patient: 0 } },
+    ])
+    .toArray();
+}
+
+export async function listAllTransactions(): Promise<AdminTransactionView[]> {
+  return transactionCollection
+    .aggregate<AdminTransactionView>([
       { $sort: { createdAt: -1 } },
       {
         $lookup: {

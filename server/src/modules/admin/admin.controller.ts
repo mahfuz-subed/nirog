@@ -4,6 +4,7 @@ import { AppError } from "../../middlewares/error.js";
 import {
   changeUserRole,
   listAllBookings,
+  listAllTransactions,
   listPendingDoctors,
   listUsers,
   setDoctorVerification,
@@ -105,6 +106,26 @@ export const listBookings = asyncHandler(
     response.status(200).json({
       data: bookings,
       meta: { count: bookings.length },
+    });
+  },
+);
+
+export const listTransactions = asyncHandler(
+  async (_request: Request, response: Response): Promise<void> => {
+    const transactions = await listAllTransactions();
+    const paid = transactions.filter(
+      (transaction) => transaction.paymentStatus === "Paid",
+    );
+    response.status(200).json({
+      data: transactions,
+      meta: {
+        count: transactions.length,
+        paidCount: paid.length,
+        paidTotal: paid.reduce(
+          (total, transaction) => total + transaction.amount,
+          0,
+        ),
+      },
     });
   },
 );

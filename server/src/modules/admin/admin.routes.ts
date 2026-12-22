@@ -8,6 +8,7 @@ import {
   listAllUsers,
   listBookings,
   listPending,
+  listTransactions,
   reviewDoctor,
   setUserRole,
   suspendUser,
@@ -31,6 +32,7 @@ function checkValidation(
 
 adminRoutes.get("/users", listAllUsers);
 adminRoutes.get("/bookings", listBookings);
+adminRoutes.get("/transactions", listTransactions);
 adminRoutes.patch(
   "/users/:id/role",
   param("id").isMongoId(),

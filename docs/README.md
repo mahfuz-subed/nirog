@@ -41,6 +41,7 @@ generate them all at once or fill them with placeholders.
 Per-operation specs are created one at a time as each operation is approved:
 - `operations/admin-depts-api.md` — ADMIN-DEPTS-API (GET/POST/PATCH admin departments).
 - `operations/admin-bookings-api.md` — ADMIN-BOOKINGS-API (admin all-bookings endpoint).
+- `operations/admin-tx-api.md` — ADMIN-TX-API (admin transaction audit endpoint).
 
 ## Decision records
 
