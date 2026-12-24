@@ -30,8 +30,10 @@ session · `403` Wrong role · `404` Not Found · `409` Conflict (slot/booking/s
 ### Error codes
 `AUTH_REQUIRED` · `ROLE_FORBIDDEN` · `VALIDATION_FAILED` · `NOT_FOUND` ·
 `SLOT_CONFLICT` · `BOOKING_CONFLICT` · `DEPARTMENT_EXISTS` ·
-`DEPARTMENT_NOT_FOUND` · `PAYMENT_FAILED` · `AI_NOT_CONFIGURED` ·
-`AI_UNAVAILABLE` · `AI_RESPONSE_INVALID` · `INTERNAL_ERROR`.
+`DEPARTMENT_NOT_FOUND` · `USER_NOT_FOUND` · `PROFILE_IMAGE_NOT_CONFIGURED` ·
+`IMAGE_UPLOAD_FAILED` · `PAYMENT_FAILED` ·
+`AI_NOT_CONFIGURED` · `AI_UNAVAILABLE` · `AI_RESPONSE_INVALID` ·
+`INTERNAL_ERROR`.
 
 ### Auth and roles
 Session cookie is set by BetterAuth at `/api/auth/*`; the browser must send
@@ -137,8 +139,8 @@ Status values: `Pending`, `Confirmed`, `In-Progress`, `Completed`, `Cancelled`
 ### Profile and contact
 | Endpoint | Auth | Notes |
 | --- | --- | --- |
-| `PATCH /api/profile` | any | Name, bio, phone. |
-| `POST /api/profile/avatar` | any | Uploads to ImgBB; stores URL on `user.image`. |
+| `PATCH /api/profile` | any | Name (1–80), bio (0–500), phone (0–30); session-derived user id; `200` → allow-listed profile view. |
+| `POST /api/profile/avatar` | any | Raw image body (`image/*`, max 2 MB) uploaded to ImgBB; stores URL on `user.image` and returns profile view. |
 | `POST /api/contact` | none | Name, email, subject, message → support ticket. |
 
 ## 4. Same-change rule
