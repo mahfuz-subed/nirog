@@ -47,6 +47,9 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/admin-ui-c.md` — ADMIN-UI-c (departments/bookings/transactions screens).
 - `operations/ai-api.md` — AI-API (Gemini chat endpoint + `@google/genai`).
 - `operations/ai-ui.md` — AI-UI (AI Health Assistant chat page).
+- `operations/auth-guard-a.md` — AUTH-GUARD-a (client route-guard hook).
+- `operations/auth-guard-b.md` — AUTH-GUARD-b (guard applied to dashboard layouts).
+- `operations/auth-guard-c.md` — AUTH-GUARD-c (honor `callbackUrl` on login/register).
 
 ## Decision records
 

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { Suspense, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "@/api/auth";
+import { safeCallbackUrl } from "@/hooks/use-auth-guard";
 
 type SelectedRole = "patient" | "operator";
 
@@ -13,8 +14,9 @@ function dashboardForRole(role: string | undefined): string {
   return "/dashboard/patient";
 }
 
-export default function RegisterPage() {
+function RegisterForm() {
   const router = useRouter();
+  const callbackUrl = safeCallbackUrl(useSearchParams().get("callbackUrl"));
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -42,8 +44,9 @@ export default function RegisterPage() {
       return;
     }
 
-    const createdRole = (result.data?.user as { role?: string } | undefined)?.role;
-    router.push(dashboardForRole(createdRole ?? role));
+    const createdRole = (result.data?.user as { role?: string } | undefined)
+      ?.role;
+    router.push(callbackUrl ?? dashboardForRole(createdRole ?? role));
   };
 
   const handleGoogle = async () => {
@@ -52,7 +55,7 @@ export default function RegisterPage() {
 
     const result = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/dashboard/patient",
+      callbackURL: callbackUrl ?? "/dashboard/patient",
     });
 
     if (result.error) {
@@ -111,7 +114,8 @@ export default function RegisterPage() {
               className="mt-1 w-full rounded-md border border-nirog-mint px-4 py-3 text-body focus:border-nirog-primary focus:outline-none focus:ring-2 focus:ring-nirog-primary/20"
             />
             <p className="mt-1 text-caption text-nirog-ink/60">
-              At least 6 characters, with one uppercase and one lowercase letter.
+              At least 6 characters, with one uppercase and one lowercase
+              letter.
             </p>
           </div>
 
@@ -186,11 +190,32 @@ export default function RegisterPage() {
 
         <p className="mt-6 text-small text-nirog-ink/70">
           Already have an account?{" "}
-          <Link href="/login" className="text-nirog-primary underline">
+          <Link
+            href={
+              callbackUrl
+                ? `/login?callbackUrl=${encodeURIComponent(callbackUrl)}`
+                : "/login"
+            }
+            className="text-nirog-primary underline"
+          >
             Log in
           </Link>
         </p>
       </div>
     </main>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto max-w-md px-4 py-12 text-small text-nirog-ink/70">
+          Loading…
+        </main>
+      }
+    >
+      <RegisterForm />
+    </Suspense>
   );
 }

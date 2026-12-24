@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { Suspense, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "@/api/auth";
+import { safeCallbackUrl } from "@/hooks/use-auth-guard";
 
 function dashboardForRole(role: string | undefined): string {
   if (role === "operator") return "/dashboard/operator";
@@ -11,8 +12,9 @@ function dashboardForRole(role: string | undefined): string {
   return "/dashboard/patient";
 }
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
+  const callbackUrl = safeCallbackUrl(useSearchParams().get("callbackUrl"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -32,7 +34,7 @@ export default function LoginPage() {
     }
 
     const role = (result.data?.user as { role?: string } | undefined)?.role;
-    router.push(dashboardForRole(role));
+    router.push(callbackUrl ?? dashboardForRole(role));
   };
 
   const handleGoogle = async () => {
@@ -41,7 +43,7 @@ export default function LoginPage() {
 
     const result = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/dashboard/patient",
+      callbackURL: callbackUrl ?? "/dashboard/patient",
     });
 
     if (result.error) {
@@ -118,11 +120,32 @@ export default function LoginPage() {
 
         <p className="mt-6 text-small text-nirog-ink/70">
           New to Nirog?{" "}
-          <Link href="/register" className="text-nirog-primary underline">
+          <Link
+            href={
+              callbackUrl
+                ? `/register?callbackUrl=${encodeURIComponent(callbackUrl)}`
+                : "/register"
+            }
+            className="text-nirog-primary underline"
+          >
             Create an account
           </Link>
         </p>
       </div>
     </main>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto max-w-md px-4 py-12 text-small text-nirog-ink/70">
+          Loading…
+        </main>
+      }
+    >
+      <LoginForm />
+    </Suspense>
   );
 }

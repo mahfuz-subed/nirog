@@ -233,7 +233,7 @@ without an ID.
 | HOME-SECTIONS-a | Featured verified specialists section on home: fetches `searchDoctors({ sort: "rating_desc", pageSize: 4 })` and renders shadcn `DoctorCard`s. **Complete (build/lint/typecheck pass).** |
 | HOME-SECTIONS-b | Trust metrics banner + testimonial slider (3 realistic patient quotes) using shadcn `Card`/`Button`. Metrics count up 0→target via `motion` `animate`, respecting reduced motion. **Complete (build/lint/typecheck pass).** |
 | HOME-SECTIONS-c | How Nirog Works section: 4 shadcn cards (Find a doctor → Pick a slot → Pay securely → Get consultation) with Lucide icons. **Complete (build/lint/typecheck pass).** |
-| AUTH-GUARD | Client private-route guards so refresh keeps auth state (no 404/504 on reload) | Pending |
+| AUTH-GUARD | Client private-route guards so refresh keeps auth state (no 404/504 on reload) | **Complete** (a + b; callbackUrl wiring tracked as AUTH-GUARD-c) |
 | MOBILE-AUTH | Mobile navbar authenticated state. **Complete (build/lint/typecheck pass).** Mobile menu now shows avatar/initials, name, role Badge, role-based links and shadcn Logout Button; guests still see Login/Register. |
 | PROFILE-API | `PATCH /api/profile` + `POST /api/profile/avatar` (ImgBB upload) | Pending; split before build |
 | PROFILE-PAGE | Profile page: personal info, bio, phone, avatar (FR-21) | Pending |
@@ -379,8 +379,9 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 | PROFILE-API-b | PROFILE-API | `POST /api/profile/avatar` (ImgBB upload) | Pending |
 | PROFILE-PAGE-a | PROFILE-PAGE | Profile form (bio, phone) | Pending |
 | PROFILE-PAGE-b | PROFILE-PAGE | Avatar upload UI | Pending |
-| AUTH-GUARD-a | AUTH-GUARD | Client route-guard hook | Pending |
-| AUTH-GUARD-b | AUTH-GUARD | Apply guard to dashboard routes | Pending |
+| AUTH-GUARD-a | AUTH-GUARD | `client/src/hooks/use-auth-guard.ts` — `useAuthGuard(allowedRoles)` using BetterAuth `useSession`; redirects to `/login?callbackUrl=…` or own role dashboard. **Complete (build/lint/typecheck pass).** Spec: `docs/operations/auth-guard-a.md`. |
+| AUTH-GUARD-b | AUTH-GUARD | Role-segment layouts (`patient`/`operator`/`admin`) calling `useAuthGuard`; covers all dashboard routes. **Complete (build/lint/typecheck pass; browser smoke: logged-out → `/login?callbackUrl=…`, patient on admin route → `/dashboard/patient`, admin hard refresh stays on `/dashboard/admin/users`).** Spec: `docs/operations/auth-guard-b.md`. |
+| AUTH-GUARD-c | AUTH-GUARD | `safeCallbackUrl()` + `callbackUrl` support on `/login` and `/register` (email, Google OAuth, cross-links, Suspense boundary). **Complete (build/lint/typecheck pass; browser smoke: guarded admin route → login with callbackUrl → admin sign-in returns to `/dashboard/admin/users`; unsafe external callbackUrl falls back to `/dashboard/admin`; valid callbackUrl preserved in register link).** Spec: `docs/operations/auth-guard-c.md`. |
 | SUBMIT-README-a | SUBMIT-README | Client README | Pending |
 | SUBMIT-README-b | SUBMIT-README | Server README | Pending |
 | DEPLOY-a | DEPLOY | Vercel config + production env | Pending |
