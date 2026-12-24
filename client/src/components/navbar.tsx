@@ -133,6 +133,7 @@ export function Navbar() {
                     alt={`${user.name ?? "User"} avatar`}
                     width={32}
                     height={32}
+                    unoptimized
                     className="size-8 rounded-full object-cover"
                   />
                 ) : (

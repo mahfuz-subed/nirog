@@ -56,6 +56,7 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/profile-page-a.md` — PROFILE-PAGE-a (profile form).
 - `operations/profile-page-b.md` — PROFILE-PAGE-b (avatar upload UI).
 - `operations/profile-links.md` — PROFILE-LINKS (navbar profile links).
+- `operations/signup-avatar-upload.md` — ImgBB photo upload on `/register`.
 
 ## Decision records
 

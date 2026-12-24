@@ -33,6 +33,8 @@ with `express.raw` already in Express, and the ImgBB call uses Node's built-in
 3. Authenticated valid 1×1 PNG → `200` with an `https://i.ibb.co/...` `image`
    URL; `user.image` updated in MongoDB. Restore demo user's prior `image`
    afterwards. **Status 2026-12-24:** unauth `401`, non-image `422`, >2 MB
-   `422`, and error mapping verified; live ImgBB upload with the owner's key
-   returned ImgBB error `103 ("You have been forbidden to use this website")`
-   twice, so the `200` success path awaits a working ImgBB key/account.
+   `422`, and error mapping verified. Early tests hit ImgBB error `103`, but a
+   real ImgBB URL (`https://i.ibb.co/ccJQD12b/f1f6b70d6ccf.jpg`) was later
+   stored on `hadia@example.com`, confirming the key/account works. Broken
+   avatar rendering was a separate Next.js `/_next/image` upstream timeout,
+   fixed by `unoptimized` (FIX-IMGBB-AVATARS).

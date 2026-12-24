@@ -41,6 +41,24 @@ export async function updateProfile(
   return body.data;
 }
 
+export async function uploadPublicAvatar(file: File): Promise<{ url: string }> {
+  const response = await fetch(`${baseURL}/api/uploads/avatar`, {
+    method: "POST",
+    headers: { "Content-Type": file.type },
+    body: file,
+  });
+
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as {
+      error?: { message?: string };
+    } | null;
+    throw new Error(body?.error?.message ?? "Unable to upload profile photo");
+  }
+
+  const body = (await response.json()) as { data: { url: string } };
+  return body.data;
+}
+
 export async function uploadAvatar(file: File): Promise<UserProfile> {
   const response = await fetch(`${baseURL}/api/profile/avatar`, {
     method: "POST",

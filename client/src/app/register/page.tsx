@@ -1,10 +1,20 @@
 "use client";
 
-import { Suspense, useState, type FormEvent } from "react";
+import {
+  Suspense,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { toast } from "sonner";
 import { authClient } from "@/api/auth";
+import { uploadPublicAvatar } from "@/api/profile";
 import { safeCallbackUrl } from "@/hooks/use-auth-guard";
+import { Button } from "@/components/ui/button";
 
 type SelectedRole = "patient" | "operator";
 
@@ -20,10 +30,40 @@ function RegisterForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [image, setImage] = useState("");
+  const [imageUrl, setImageUrl] = useState("");
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
   const [role, setRole] = useState<SelectedRole>("patient");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleImageFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please choose an image file");
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error("Image must be 2 MB or smaller");
+      return;
+    }
+
+    setIsUploading(true);
+    try {
+      const uploaded = await uploadPublicAvatar(file);
+      setImageUrl(uploaded.url);
+      toast.success("Profile photo uploaded");
+    } catch (caught) {
+      toast.error(
+        caught instanceof Error ? caught.message : "Unable to upload photo",
+      );
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -34,7 +74,7 @@ function RegisterForm() {
       name,
       email,
       password,
-      image,
+      image: imageUrl,
       role,
     });
 
@@ -120,16 +160,50 @@ function RegisterForm() {
           </div>
 
           <div>
-            <label htmlFor="image" className="text-small text-nirog-ink">
-              Profile image URL (optional)
-            </label>
-            <input
-              id="image"
-              type="url"
-              value={image}
-              onChange={(event) => setImage(event.target.value)}
-              className="mt-1 w-full rounded-md border border-nirog-mint px-4 py-3 text-body focus:border-nirog-primary focus:outline-none focus:ring-2 focus:ring-nirog-primary/20"
-            />
+            <p className="text-small text-nirog-ink">
+              Profile photo (optional)
+            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              {imageUrl ? (
+                <Image
+                  src={imageUrl}
+                  alt="Selected profile photo"
+                  width={48}
+                  height={48}
+                  unoptimized
+                  className="rounded-full object-cover"
+                />
+              ) : (
+                <div className="flex size-12 items-center justify-center rounded-full bg-nirog-mint text-small font-medium text-nirog-primary">
+                  {(name.trim().charAt(0) || "U").toUpperCase()}
+                </div>
+              )}
+              <input
+                ref={fileInput}
+                type="file"
+                accept="image/*"
+                aria-label="Choose profile photo"
+                className="hidden"
+                disabled={isUploading}
+                onChange={(event) => void handleImageFile(event)}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                disabled={isUploading}
+                onClick={() => fileInput.current?.click()}
+              >
+                {isUploading
+                  ? "Uploading…"
+                  : imageUrl
+                    ? "Change photo"
+                    : "Upload photo"}
+              </Button>
+            </div>
+            <p className="mt-1 text-caption text-nirog-ink/60">
+              JPG, PNG or WebP, up to 2 MB. Your photo is uploaded before
+              account creation.
+            </p>
           </div>
 
           <fieldset>
@@ -166,7 +240,7 @@ function RegisterForm() {
 
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || isUploading}
             className="rounded-md bg-nirog-primary px-4 py-3 text-small font-medium text-white transition-colors hover:bg-nirog-forest disabled:opacity-60"
           >
             {isSubmitting ? "Creating account…" : "Create account"}

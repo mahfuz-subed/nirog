@@ -142,6 +142,7 @@ Status values: `Pending`, `Confirmed`, `In-Progress`, `Completed`, `Cancelled`
 | `PATCH /api/profile` | any | Name (1–80), bio (0–500), phone (0–30); session-derived user id; `200` → allow-listed profile view. |
 | `POST /api/profile/avatar` | any | Raw image body (`image/*`, max 2 MB) uploaded to ImgBB; stores URL on `user.image` and returns profile view. |
 | `POST /api/contact` | none | Name, email, subject, message → support ticket. |
+| `POST /api/uploads/avatar` | none | Raw `image/*` body ≤2 MB uploaded to ImgBB; `200` → `{ "data": { "url": "..." } }` for use in registration. |
 
 ## 4. Same-change rule
 

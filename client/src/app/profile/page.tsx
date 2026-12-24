@@ -60,6 +60,7 @@ function AvatarCard({ user }: { user: SessionUser }) {
               alt="Profile avatar"
               width={64}
               height={64}
+              unoptimized
               className="rounded-full object-cover"
             />
           ) : (
@@ -231,8 +232,8 @@ export default function ProfilePage() {
       <p className="mt-2 text-body text-nirog-ink/70">
         Keep your contact details and bio up to date.
       </p>
-      <AvatarCard key={user.id} user={user} />
-      <ProfileForm key={user.id} user={user} />
+      <AvatarCard key={`${user.id}-avatar`} user={user} />
+      <ProfileForm key={`${user.id}-form`} user={user} />
       <Link
         href={`/dashboard/${user.role}`}
         className="mt-6 inline-block text-small font-medium text-nirog-primary underline underline-offset-4"

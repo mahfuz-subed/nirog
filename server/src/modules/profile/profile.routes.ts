@@ -32,7 +32,7 @@ profileRoutes.patch(
 
 const readImage = express.raw({ type: "image/*", limit: "2mb" });
 
-function acceptImage(
+export function acceptImage(
   request: Request,
   response: Response,
   next: NextFunction,

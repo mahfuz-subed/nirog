@@ -15,6 +15,7 @@ import { doctorRoutes } from "./modules/doctor/doctor.routes.js";
 import { paymentRoutes } from "./modules/payments/payment.routes.js";
 import { paymentCallbackRoutes } from "./modules/payments/payment.callback.routes.js";
 import { profileRoutes } from "./modules/profile/profile.routes.js";
+import { uploadRoutes } from "./modules/profile/upload.routes.js";
 import { slotRoutes } from "./modules/slot/slot.routes.js";
 
 export const app = express();
@@ -40,6 +41,7 @@ app.use("/api/payments", paymentCallbackRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/slots", slotRoutes);
+app.use("/api/uploads", uploadRoutes);
 app.use("/api", contactRoutes);
 app.use("/api/admin/departments", departmentRoutes);
 app.use("/api/admin", adminRoutes);

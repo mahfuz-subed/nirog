@@ -59,3 +59,19 @@ export const uploadAvatar = asyncHandler(
     response.status(200).json({ data: profile });
   },
 );
+
+export const uploadPublicAvatar = asyncHandler(
+  async (request: Request, response: Response): Promise<void> => {
+    const image = request.body;
+    if (!Buffer.isBuffer(image) || image.length === 0) {
+      throw new AppError(
+        422,
+        "VALIDATION_FAILED",
+        "Provide an image to upload",
+      );
+    }
+
+    const imageUrl = await uploadAvatarToImgBB(image);
+    response.status(200).json({ data: { url: imageUrl } });
+  },
+);
