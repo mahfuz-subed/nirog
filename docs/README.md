@@ -42,6 +42,11 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/admin-depts-api.md` — ADMIN-DEPTS-API (GET/POST/PATCH admin departments).
 - `operations/admin-bookings-api.md` — ADMIN-BOOKINGS-API (admin all-bookings endpoint).
 - `operations/admin-tx-api.md` — ADMIN-TX-API (admin transaction audit endpoint).
+- `operations/admin-ui-a.md` — ADMIN-UI-a (pending-doctor verification screen).
+- `operations/admin-ui-b.md` — ADMIN-UI-b (admin users/roles screen).
+- `operations/admin-ui-c.md` — ADMIN-UI-c (departments/bookings/transactions screens).
+- `operations/ai-api.md` — AI-API (Gemini chat endpoint + `@google/genai`).
+- `operations/ai-ui.md` — AI-UI (AI Health Assistant chat page).
 
 ## Decision records
 

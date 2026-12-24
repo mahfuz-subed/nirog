@@ -237,7 +237,7 @@ without an ID.
 | MOBILE-AUTH | Mobile navbar authenticated state. **Complete (build/lint/typecheck pass).** Mobile menu now shows avatar/initials, name, role Badge, role-based links and shadcn Logout Button; guests still see Login/Register. |
 | PROFILE-API | `PATCH /api/profile` + `POST /api/profile/avatar` (ImgBB upload) | Pending; split before build |
 | PROFILE-PAGE | Profile page: personal info, bio, phone, avatar (FR-21) | Pending |
-| ADMIN-UI | Admin screen for pending doctors + approve/reject (server S-13 exists) | Pending |
+| ADMIN-UI | Pending doctors (a), users/roles (b), departments/bookings/transactions (c) | **Complete** |
 | PAYMENT-UI (parent) | Callback pages done as PAY-CALLBACKS-c; history + receipt done 2026-12-22. |
 | SUBMIT-README | Both READMEs: name, summary, live URL, test credentials, local setup, features (NFR-07) | Pending |
 | DEPLOY | Vercel for both projects, production env, hard-refresh + CORS verification | Pending |
@@ -331,11 +331,11 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 | ADMIN-DEPTS-API | — | Admin `GET/POST/PATCH /api/admin/departments` (departments collection + unique `slug` index; no DELETE, use `isActive`). **Complete (typecheck/lint/build pass; smoke: unauth 401, patient 403, admin GET 200, POST 201 with lowercase slug, duplicate 409 `DEPARTMENT_EXISTS`, PATCH 200/404/422, slug immutable, Atlas unique `slug_1` index).** Spec: `docs/operations/admin-depts-api.md`. |
 | ADMIN-BOOKINGS-API | — | `GET /api/admin/bookings` — all appointments newest first with `patientName`/`patientEmail` via `$lookup` on `user`. **Complete (typecheck/lint/build pass; smoke: unauth 401, patient/operator 403, admin 200 with `patientEmail` and no raw `patient` field).** Spec: `docs/operations/admin-bookings-api.md`. |
 | ADMIN-TX-API | — | `GET /api/admin/transactions` — all gateway transactions newest first with `patientName`/`patientEmail` and `meta` (`count`, `paidCount`, `paidTotal`). **Complete (typecheck/lint/build pass; smoke: unauth 401, patient/operator 403, admin 200 with `paidTotal` and no raw `patient` field).** Spec: `docs/operations/admin-tx-api.md`. |
-| ADMIN-UI-a | ADMIN-UI | Pending-doctor verification screen | Pending |
-| ADMIN-UI-b | ADMIN-UI | Users/roles screen | Pending |
-| ADMIN-UI-c | ADMIN-UI | Departments/bookings/transactions screens | Pending |
-| AI-API | — | Chat endpoint with triage, department, specialists, disclaimer | Pending |
-| AI-UI | — | AI chat interface | Pending |
+| ADMIN-UI-a | ADMIN-UI | `client/src/api/admin.ts` (`listPendingDoctors`, `reviewDoctor`) + `/dashboard/admin/doctors` verification queue with licence link, Approve/Reject and Sonner toasts. **Complete (build/lint/typecheck pass; route 200 with heading, unauth pending API 401, admin GET 200).** Spec: `docs/operations/admin-ui-a.md`. |
+| ADMIN-UI-b | ADMIN-UI | `client/src/api/admin.ts` additions (`listAdminUsers`, `setUserRole`, `setUserSuspended`) + `/dashboard/admin/users` with role counts, role Select, Suspend/Reactivate, self-row disabled, Sonner toasts. **Complete (build/lint/typecheck pass; route 200, unauth GET 401, admin GET 200 with role counts).** Spec: `docs/operations/admin-ui-b.md`. |
+| ADMIN-UI-c | ADMIN-UI | `client/src/api/admin.ts` additions (`listDepartments`, `createDepartment`, `updateDepartment`, `listAdminBookings`, `listAdminTransactions`) + `/dashboard/admin/departments` (create/edit/activate), `/dashboard/admin/bookings`, `/dashboard/admin/transactions`. **Complete (build/lint/typecheck pass; all 3 routes 200, unauth GETs 401, admin GETs 200, department create/duplicate/toggle verified).** Spec: `docs/operations/admin-ui-c.md`. |
+| AI-API | — | `POST /api/ai/chat` (patient-only) via `@google/genai@3.12.0` + Gemini `gemini-2.5-flash` JSON schema; returns triage `guidance`, `suggestedDepartment` (6 FR-12 slugs), real verified `specialists` from `doctors`, fixed `disclaimer`. **Complete (typecheck/lint/build pass; smoke: unauth 401, admin/operator 403, blank/overlong 422, missing key `500 AI_NOT_CONFIGURED`. Honors `AI_MODEL` env with default `gemini-3.5-flash-lite`; live Gemini smoke with owner's `AI_API_KEY` + `AI_MODEL=gemma-4-26b-a4b-it` returned 200 with triage guidance, `general-medicine` and `dermatology` routing, 3 real verified specialists each, and the fixed disclaimer).** Spec: `docs/operations/ai-api.md`. |
+| AI-UI | — | `client/src/api/ai.ts` + `/ai-assistant` chat page (shadcn Card/Textarea/Button, transcript, department label, links to verified specialists, permanent + per-reply disclaimer, Sonner errors). **Complete (build/lint/typecheck pass; route 200 with heading, disclaimer and input).** Spec: `docs/operations/ai-ui.md`. |
 | CONTACT-API | PUB-PAGES-d | `POST /api/contact` support-ticket endpoint | **Complete** (implemented with PUB-PAGES-d) |
 
 ### Bug fixes 2026-12-22 (done together with owner approval)

@@ -32,4 +32,5 @@ export const env = {
 
   aiProvider: optionalEnv("AI_PROVIDER"),
   aiApiKey: optionalEnv("AI_API_KEY"),
+  aiModel: optionalEnv("AI_MODEL"),
 };

@@ -8,6 +8,7 @@ import { analyticsRoutes } from "./modules/analytics/analytics.routes.js";
 import { appointmentRoutes } from "./modules/appointment/appointment.routes.js";
 import { operatorAppointmentRoutes } from "./modules/appointment/appointment.operator.routes.js";
 import { adminRoutes } from "./modules/admin/admin.routes.js";
+import { aiRoutes } from "./modules/ai/ai.routes.js";
 import { contactRoutes } from "./modules/contact/contact.routes.js";
 import { departmentRoutes } from "./modules/department/department.routes.js";
 import { doctorRoutes } from "./modules/doctor/doctor.routes.js";
@@ -29,6 +30,7 @@ app.get("/api/health", (_request, response) => {
 });
 
 // Operator routes must be mounted before the patient router's `/:id` GET.
+app.use("/api/ai", aiRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/appointments", operatorAppointmentRoutes);
 app.use("/api/appointments", appointmentRoutes);

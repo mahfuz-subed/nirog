@@ -30,7 +30,8 @@ session · `403` Wrong role · `404` Not Found · `409` Conflict (slot/booking/s
 ### Error codes
 `AUTH_REQUIRED` · `ROLE_FORBIDDEN` · `VALIDATION_FAILED` · `NOT_FOUND` ·
 `SLOT_CONFLICT` · `BOOKING_CONFLICT` · `DEPARTMENT_EXISTS` ·
-`DEPARTMENT_NOT_FOUND` · `PAYMENT_FAILED` · `INTERNAL_ERROR`.
+`DEPARTMENT_NOT_FOUND` · `PAYMENT_FAILED` · `AI_NOT_CONFIGURED` ·
+`AI_UNAVAILABLE` · `AI_RESPONSE_INVALID` · `INTERNAL_ERROR`.
 
 ### Auth and roles
 Session cookie is set by BetterAuth at `/api/auth/*`; the browser must send
@@ -131,7 +132,7 @@ Status values: `Pending`, `Confirmed`, `In-Progress`, `Completed`, `Cancelled`
 ### AI assistant
 | Endpoint | Auth | Notes |
 | --- | --- | --- |
-| `POST /api/ai/chat` | `patient` | Body: `message`. Returns triage guidance, suggested department, relevant specialists, and a mandatory safety disclaimer. Provider: Gemini / Google AI Studio. |
+| `POST /api/ai/chat` | `patient` | Body: `message` (1–1000 chars). Returns `{ guidance, suggestedDepartment, specialists, disclaimer }` (FR-39…FR-41); specialists come from verified `doctors`, disclaimer always present. Provider: Gemini / Google AI Studio. |
 
 ### Profile and contact
 | Endpoint | Auth | Notes |
