@@ -372,9 +372,9 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 
 | ID | Parent | Description | Status |
 | --- | --- | --- | --- |
-| DASH-ROUTES-a | DASH-ROUTES | Patient dashboard shell | Pending |
-| DASH-ROUTES-b | DASH-ROUTES | Operator dashboard shell | Pending |
-| DASH-ROUTES-c | DASH-ROUTES | Admin dashboard shell | Pending |
+| DASH-ROUTES-a | DASH-ROUTES | `/dashboard/patient` overview: next appointment from `listAppointments()`, summary counts, 4 quick actions. **Complete (build/lint/typecheck pass; browser smoke: patient login via callbackUrl, hard refresh keeps session, 0 appointments empty state, admin redirected to `/dashboard/admin`).** Spec: `docs/operations/dash-routes-a.md`. |
+| DASH-ROUTES-b | DASH-ROUTES | `/dashboard/operator` overview: today's queue from `listQueue()`, earnings snapshot from `getOperatorAnalytics()`, 3 quick actions. **Complete (build/lint/typecheck pass; browser smoke: operator login + hard refresh keeps session, empty today queue, patient redirected to `/dashboard/patient`).** Spec: `docs/operations/dash-routes-b.md`. |
+| DASH-ROUTES-c | DASH-ROUTES | `/dashboard/admin` overview: `getAdminAnalytics()` + pending verification count, 4 metric cards, 6 management shortcuts. **Complete (build/lint/typecheck pass; browser smoke: admin login + hard refresh keeps session, real metrics `4 users / ৳900 / 1 active / 0 pending`, patient redirected to `/dashboard/patient`).** Spec: `docs/operations/dash-routes-c.md`. |
 | PROFILE-API-a | PROFILE-API | `PATCH /api/profile` | Pending |
 | PROFILE-API-b | PROFILE-API | `POST /api/profile/avatar` (ImgBB upload) | Pending |
 | PROFILE-PAGE-a | PROFILE-PAGE | Profile form (bio, phone) | Pending |

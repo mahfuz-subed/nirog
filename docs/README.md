@@ -50,6 +50,9 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/auth-guard-a.md` — AUTH-GUARD-a (client route-guard hook).
 - `operations/auth-guard-b.md` — AUTH-GUARD-b (guard applied to dashboard layouts).
 - `operations/auth-guard-c.md` — AUTH-GUARD-c (honor `callbackUrl` on login/register).
+- `operations/dash-routes-a.md` — DASH-ROUTES-a (patient dashboard shell).
+- `operations/dash-routes-b.md` — DASH-ROUTES-b (operator dashboard shell).
+- `operations/dash-routes-c.md` — DASH-ROUTES-c (admin dashboard shell).
 
 ## Decision records
 
