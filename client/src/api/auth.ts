@@ -35,6 +35,16 @@ export const authClient = createAuthClient({
           defaultValue: false,
           input: false,
         },
+        phone: {
+          type: "string",
+          required: false,
+          input: false,
+        },
+        bio: {
+          type: "string",
+          required: false,
+          input: false,
+        },
       },
     }),
   ],

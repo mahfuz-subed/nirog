@@ -165,7 +165,7 @@ export function Navbar() {
                   </li>
                   <li>
                     <Link
-                      href={`${dashboardPath}/profile`}
+                      href="/profile"
                       className="block rounded-md px-3 py-2 text-small text-nirog-ink hover:bg-nirog-mint"
                     >
                       Profile Settings
@@ -243,7 +243,7 @@ export function Navbar() {
                     </li>
                     <li>
                       <Link
-                        href={`${dashboardPath}/profile`}
+                        href="/profile"
                         className="text-small text-nirog-ink"
                       >
                         Profile Settings

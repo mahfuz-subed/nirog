@@ -53,6 +53,9 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/dash-routes-a.md` — DASH-ROUTES-a (patient dashboard shell).
 - `operations/dash-routes-b.md` — DASH-ROUTES-b (operator dashboard shell).
 - `operations/dash-routes-c.md` — DASH-ROUTES-c (admin dashboard shell).
+- `operations/profile-page-a.md` — PROFILE-PAGE-a (profile form).
+- `operations/profile-page-b.md` — PROFILE-PAGE-b (avatar upload UI).
+- `operations/profile-links.md` — PROFILE-LINKS (navbar profile links).
 
 ## Decision records
 
