@@ -1,8 +1,5 @@
-const baseURL = process.env.NEXT_PUBLIC_API_URL;
-
-if (!baseURL) {
-  throw new Error("Missing NEXT_PUBLIC_API_URL");
-}
+const baseURL =
+  typeof window === "undefined" ? (process.env.NEXT_PUBLIC_API_URL ?? "") : "";
 
 export interface Slot {
   _id: string;

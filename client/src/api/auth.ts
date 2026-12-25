@@ -3,11 +3,8 @@
 import { createAuthClient } from "better-auth/react";
 import { inferAdditionalFields } from "better-auth/client/plugins";
 
-const baseURL = process.env.NEXT_PUBLIC_API_URL;
-
-if (!baseURL) {
-  throw new Error("Missing NEXT_PUBLIC_API_URL");
-}
+const baseURL =
+  typeof window !== "undefined" ? window.location.origin : undefined;
 
 export const authClient = createAuthClient({
   baseURL,
