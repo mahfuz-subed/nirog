@@ -86,7 +86,7 @@ function RegisterForm() {
 
     const createdRole = (result.data?.user as { role?: string } | undefined)
       ?.role;
-    router.push(callbackUrl ?? dashboardForRole(createdRole ?? role));
+    router.push(dashboardForRole(createdRole ?? role));
   };
 
   const handleGoogle = async () => {
@@ -95,7 +95,7 @@ function RegisterForm() {
 
     const result = await authClient.signIn.social({
       provider: "google",
-      callbackURL: callbackUrl ?? "/dashboard/patient",
+      callbackURL: "/dashboard/patient",
     });
 
     if (result.error) {

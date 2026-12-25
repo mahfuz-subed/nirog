@@ -27,6 +27,7 @@ function checkValidation(
 
 const searchQueryRules = [
   query("department").optional().isString(),
+  query("specialty").optional().isString(),
   query("location").optional().isString(),
   query("q").optional().isString(),
   query("minFee").optional().isFloat({ min: 0 }),

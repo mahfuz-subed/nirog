@@ -32,8 +32,9 @@ const sortLabels: Record<NonNullable<DoctorQuery["sort"]>, string> = {
 function departmentLabel(slug: string | undefined): string {
   if (!slug) return "All departments";
   return (
-    departments.find((department) => department.toLowerCase().replace(/\s+/g, "-") === slug) ??
-    "All departments"
+    departments.find(
+      (department) => department.toLowerCase().replace(/\s+/g, "-") === slug,
+    ) ?? "All departments"
   );
 }
 
@@ -49,7 +50,11 @@ interface DoctorFiltersProps {
   onSearch: () => void;
 }
 
-export function DoctorFilters({ value, onChange, onSearch }: DoctorFiltersProps) {
+export function DoctorFilters({
+  value,
+  onChange,
+  onSearch,
+}: DoctorFiltersProps) {
   return (
     <form
       onSubmit={(event) => {
@@ -69,6 +74,25 @@ export function DoctorFilters({ value, onChange, onSearch }: DoctorFiltersProps)
           value={value.q ?? ""}
           onChange={(event) =>
             onChange({ ...value, q: event.target.value || undefined })
+          }
+        />
+      </div>
+
+      <div>
+        <label htmlFor="specialty" className={labelClass}>
+          Specialty (partial match)
+        </label>
+        <Input
+          id="specialty"
+          type="search"
+          placeholder="e.g. cardio, medicine"
+          className="mt-1"
+          value={value.specialty ?? ""}
+          onChange={(event) =>
+            onChange({
+              ...value,
+              specialty: event.target.value || undefined,
+            })
           }
         />
       </div>
@@ -127,7 +151,10 @@ export function DoctorFilters({ value, onChange, onSearch }: DoctorFiltersProps)
           className="mt-1"
           value={value.minFee ?? ""}
           onChange={(event) =>
-            onChange({ ...value, minFee: numberOrUndefined(event.target.value) })
+            onChange({
+              ...value,
+              minFee: numberOrUndefined(event.target.value),
+            })
           }
         />
       </div>
@@ -143,7 +170,10 @@ export function DoctorFilters({ value, onChange, onSearch }: DoctorFiltersProps)
           className="mt-1"
           value={value.maxFee ?? ""}
           onChange={(event) =>
-            onChange({ ...value, maxFee: numberOrUndefined(event.target.value) })
+            onChange({
+              ...value,
+              maxFee: numberOrUndefined(event.target.value),
+            })
           }
         />
       </div>

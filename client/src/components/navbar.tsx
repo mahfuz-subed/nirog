@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { authClient } from "@/api/auth";
 import { useSession } from "@/api/session";
 import { Badge } from "@/components/ui/badge";
+import { HeartPulse } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 
 const links = [
@@ -29,6 +30,10 @@ export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, role, isPending } = useSession();
+  const visibleLinks =
+    role === "operator" || role === "admin"
+      ? links.filter((link) => link.href !== "/ai-assistant")
+      : links;
 
   const handleLogout = async () => {
     try {
@@ -65,13 +70,16 @@ export function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="font-display text-xl font-bold tracking-tight text-nirog-primary"
+          className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-nirog-primary"
         >
+          <span className="flex size-8 items-center justify-center rounded-lg bg-nirog-primary text-white">
+            <HeartPulse className="size-5" aria-hidden="true" />
+          </span>
           Nirog
         </Link>
 
         <ul className="hidden items-center gap-6 md:flex">
-          {links.slice(0, 1).map((link) => (
+          {visibleLinks.slice(0, 1).map((link) => (
             <li key={link.href}>
               <Link href={link.href} className={linkClass(link.href)}>
                 {link.label}
@@ -112,7 +120,7 @@ export function Navbar() {
             </div>
           </li>
 
-          {links.slice(1).map((link) => (
+          {visibleLinks.slice(1).map((link) => (
             <li key={link.href}>
               <Link href={link.href} className={linkClass(link.href)}>
                 {link.label}
@@ -206,7 +214,7 @@ export function Navbar() {
           </summary>
           <div className="absolute right-4 top-full mt-2 w-56 rounded-md border border-nirog-mint bg-nirog-bg p-3 shadow-sm">
             <ul className="flex flex-col gap-3">
-              {links.map((link) => (
+              {visibleLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="text-small text-nirog-ink">
                     {link.label}

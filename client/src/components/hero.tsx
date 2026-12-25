@@ -18,10 +18,10 @@ export function Hero() {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const params = new URLSearchParams();
-    const doctorName = String(data.get("doctor") ?? "").trim();
+    const specialty = String(data.get("specialty") ?? "").trim();
     const city = String(data.get("city") ?? "").trim();
 
-    if (doctorName) params.set("q", doctorName);
+    if (specialty) params.set("specialty", specialty);
     if (city) params.set("city", city);
 
     const query = params.toString();
@@ -72,14 +72,14 @@ export function Hero() {
           className="mt-9 grid gap-3 rounded-lg bg-white p-3 text-left shadow-lg sm:grid-cols-[1fr_1fr_auto]"
         >
           <div>
-            <label htmlFor="doctor" className="sr-only">
-              Doctor name
+            <label htmlFor="specialty" className="sr-only">
+              Specialty
             </label>
             <input
-              id="doctor"
-              name="doctor"
+              id="specialty"
+              name="specialty"
               type="text"
-              placeholder="Doctor name"
+              placeholder="Specialty (e.g. Cardiology)"
               className="w-full rounded-md border border-nirog-mint px-4 py-3 text-body text-nirog-ink placeholder:text-nirog-ink/50 focus:border-nirog-primary focus:outline-none focus:ring-2 focus:ring-nirog-primary/20"
             />
           </div>

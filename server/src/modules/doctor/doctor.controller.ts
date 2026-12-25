@@ -45,6 +45,7 @@ export const searchDoctorsHandler = asyncHandler(
   async (request: Request, response: Response): Promise<void> => {
     const filters: DoctorSearchFilters = {
       department: queryString(request.query.department),
+      specialty: queryString(request.query.specialty),
       location: queryString(request.query.location),
       q: queryString(request.query.q),
       minFee: queryNumber(request.query.minFee),

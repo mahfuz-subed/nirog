@@ -3,6 +3,7 @@ import { doctorCollection, type DoctorDocument } from "./doctor.model.js";
 
 export interface DoctorSearchFilters {
   department?: string;
+  specialty?: string;
   minFee?: number;
   maxFee?: number;
   location?: string;
@@ -23,6 +24,12 @@ export function buildDoctorFilter(
   };
 
   if (filters.department) filter.department = filters.department;
+  if (filters.specialty && !filters.department) {
+    // Case-insensitive partial match on the department slug.
+    // "cardio" -> "cardiology", "general medicine" -> "general-medicine".
+    const slug = filters.specialty.trim().toLowerCase().replace(/\s+/g, "-");
+    filter.department = { $regex: escapeRegex(slug), $options: "i" };
+  }
   if (filters.location) {
     // Prefix match: "sylhet" finds "sylhet city" and "sylhet, bangladesh".
     filter.location = {

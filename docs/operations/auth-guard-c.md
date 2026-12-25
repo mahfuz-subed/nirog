@@ -22,8 +22,13 @@ Exported from `client/src/hooks/use-auth-guard.ts`:
 
 - Both pages read `useSearchParams().get("callbackUrl")` inside a `<Suspense>`
   boundary (required by Next.js 16 for static pages).
-- Email sign-in / sign-up and Google `signIn.social` use
+- On `/login`, email sign-in and Google `signIn.social` use
   `safeCallbackUrl(...) ?? dashboardForRole(role)` as the destination.
+- On `/register`, **sign-up always goes to `dashboardForRole(role)`** (email and
+  Google → `/dashboard/patient`), ignoring `callbackUrl` — owner decision
+  2026-12-24: no assignment doc requires sending new users to `/profile`.
+  `callbackUrl` is still preserved on the "Log in" cross-link so a visitor who
+  switches to login can return to their original page.
 - The "Create an account" / "Log in" cross-link preserves `callbackUrl` so
   switching between the two pages doesn't lose the intended destination.
 - If a user logs into a role that cannot access the callback path, the

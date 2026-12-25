@@ -61,7 +61,7 @@ library-owned; our additions are the user fields `role`, `isVerified`,
 ### Doctors — public discovery
 | Endpoint | Auth | Notes |
 | --- | --- | --- |
-| `GET /api/doctors` | none | Compound filter: `department`, `minFee`, `maxFee`, `location`, `q`, `sort`. `location` is a case-insensitive **prefix** match (`sylhet` matches `sylhet city`); stored values are lowercased on save. Page/limit via `.skip()`/`.limit()`. Only verified, non-suspended doctors. **(Challenge 4)** |
+| `GET /api/doctors` | none | Compound filter: `department` (exact slug), `specialty` (case-insensitive **partial regex** on `department`, e.g. `cardio` → `cardiology`; regex chars escaped), `minFee`, `maxFee`, `location` (case-insensitive prefix), `q` (name), `sort`. Page/limit via `.skip()`/`.limit()`. Only verified, non-suspended doctors. **(Challenge 4)** |
 | `GET /api/doctors/:id` | none | Verified-only public profile. |
 
 `200` example:

@@ -13,7 +13,8 @@ function DoctorsContent() {
 
   const initialQuery = useMemo<DoctorQuery>(
     () => ({
-      q: searchParams.get("specialty") ?? searchParams.get("q") ?? undefined,
+      q: searchParams.get("q") ?? undefined,
+      specialty: searchParams.get("specialty") ?? undefined,
       location:
         searchParams.get("city") ?? searchParams.get("location") ?? undefined,
       department: searchParams.get("department") ?? undefined,

@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import {
+  listAdminUsers,
   listPendingDoctors,
   reviewDoctor,
+  setUserSuspended,
   type PendingDoctor,
 } from "@/api/admin";
 import { Button } from "@/components/ui/button";
@@ -12,10 +14,14 @@ import { Card, CardContent } from "@/components/ui/card";
 
 function DoctorReviewCard({
   doctor,
+  isSuspended,
   onReviewed,
+  onSuspensionChanged,
 }: {
   doctor: PendingDoctor;
+  isSuspended: boolean;
   onReviewed: (id: string) => void;
+  onSuspensionChanged: (userId: string, isSuspended: boolean) => void;
 }) {
   const [isBusy, setIsBusy] = useState(false);
 
@@ -34,6 +40,25 @@ function DoctorReviewCard({
         caught instanceof Error
           ? caught.message
           : "Unable to review application",
+      );
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
+  const toggleSuspension = async () => {
+    setIsBusy(true);
+    try {
+      await setUserSuspended(doctor.userId, !isSuspended);
+      toast.success(
+        isSuspended ? `${doctor.name} reactivated` : `${doctor.name} suspended`,
+      );
+      onSuspensionChanged(doctor.userId, !isSuspended);
+    } catch (caught) {
+      toast.error(
+        caught instanceof Error
+          ? caught.message
+          : "Unable to update suspension",
       );
     } finally {
       setIsBusy(false);
@@ -87,6 +112,14 @@ function DoctorReviewCard({
         >
           Reject
         </Button>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={isBusy}
+          onClick={() => void toggleSuspension()}
+        >
+          {isSuspended ? "Reactivate" : "Suspend"}
+        </Button>
       </CardContent>
     </Card>
   );
@@ -94,6 +127,9 @@ function DoctorReviewCard({
 
 export default function AdminDoctorsPage() {
   const [doctors, setDoctors] = useState<PendingDoctor[]>([]);
+  const [suspendedUsers, setSuspendedUsers] = useState<Record<string, boolean>>(
+    {},
+  );
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -102,9 +138,19 @@ export default function AdminDoctorsPage() {
 
     const initial = async () => {
       try {
-        const data = await listPendingDoctors();
+        const [pending, users] = await Promise.all([
+          listPendingDoctors(),
+          listAdminUsers(),
+        ]);
         if (active) {
-          setDoctors(data);
+          setDoctors(pending);
+          setSuspendedUsers(
+            Object.fromEntries(
+              users.data
+                .filter((user) => user.isSuspended)
+                .map((user) => [user._id, true]),
+            ),
+          );
           setError("");
         }
       } catch (caught) {
@@ -128,6 +174,10 @@ export default function AdminDoctorsPage() {
 
   const removeReviewed = (id: string) => {
     setDoctors((current) => current.filter((doctor) => doctor._id !== id));
+  };
+
+  const updateSuspension = (userId: string, isSuspended: boolean) => {
+    setSuspendedUsers((current) => ({ ...current, [userId]: isSuspended }));
   };
 
   return (
@@ -159,7 +209,9 @@ export default function AdminDoctorsPage() {
             <DoctorReviewCard
               key={doctor._id}
               doctor={doctor}
+              isSuspended={Boolean(suspendedUsers[doctor.userId])}
               onReviewed={removeReviewed}
+              onSuspensionChanged={updateSuspension}
             />
           ))}
         </div>

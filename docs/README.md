@@ -24,6 +24,7 @@ generate them all at once or fill them with placeholders.
 | `README.md` | Created | This index. |
 | `adr/` | Created | Architecture Decision Records; see `adr/README.md`. |
 | `ai-handoff.md` | Created | Orientation for incoming agents: stage, decisions, open items, next operation, constraints. Not a decision record. |
+| `partial-tasks-todo.md` | Created (2026-12-25) | Checklist of partial / strict-assignment-match items with owner-decision flags. |
 | `commands/prepare-question.md` | Created | Paste-ready command to prepare compact code context for another LLM explanation. Not a decision record. |
 | `PRD.md` | Draft for review (OP-001) | Product requirements with stable FR / NFR / BR / AC IDs. |
 | `project-scope.md` | Draft for review (OP-001) | MVP, optional features, out-of-scope, priorities, ambiguity register. |
@@ -36,7 +37,7 @@ generate them all at once or fill them with placeholders.
 | `implementation-backlog.md` | Planned | Task IDs, dependencies, effort, outcomes, completion criteria, testing. |
 | `requirements-traceability.md` | Planned | Requirement → task → test cross-reference. |
 | `getting-started.md` | Planned | Prerequisites, setup, run, build commands. No invented commands. |
-| `testing.md` | Planned | Chosen test tools, commands, coverage. |
+| `testing.md` | Created (2026-12-25) | Role-by-role manual test flows (Mermaid flowchart + ordered checklists) covering every feature. |
 
 Per-operation specs are created one at a time as each operation is approved:
 - `operations/admin-depts-api.md` — ADMIN-DEPTS-API (GET/POST/PATCH admin departments).
@@ -57,6 +58,10 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/profile-page-b.md` — PROFILE-PAGE-b (avatar upload UI).
 - `operations/profile-links.md` — PROFILE-LINKS (navbar profile links).
 - `operations/signup-avatar-upload.md` — ImgBB photo upload on `/register`.
+- `operations/ai-access-ui.md` — AI-ACCESS-UI (patient-only AI UI access).
+- `operations/admin-doctor-suspend-ui.md` — ADMIN-DOCTOR-SUSPEND-UI (doctor card suspend toggle).
+- `operations/ui-brand-icon.md` — UI-BRAND-ICON (brand mark + X SVG logo).
+- `operations/specialty-search.md` — SPECIALTY-SEARCH (partial regex specialty API, filter, hero).
 
 ## Decision records
 

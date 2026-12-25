@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeartPulse } from "lucide-react";
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -12,9 +13,14 @@ export function Footer() {
     <footer className="border-t border-nirog-mint bg-nirog-bg">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
-          <p className="font-display text-lg font-bold tracking-tight text-nirog-primary">
-            Nirog
-          </p>
+          <Link href="/" className="inline-flex items-center gap-2">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-nirog-primary text-white">
+              <HeartPulse className="size-5" aria-hidden="true" />
+            </span>
+            <span className="font-display text-lg font-bold tracking-tight text-nirog-primary">
+              Nirog
+            </span>
+          </Link>
           <p className="mt-3 max-w-sm text-small leading-relaxed text-nirog-ink/70">
             Nirog provides informational guidance only. AI recommendations are
             not a substitute for professional medical advice, diagnosis, or
@@ -50,9 +56,13 @@ export function Footer() {
             rel="noopener noreferrer"
             className="mt-3 inline-flex items-center gap-2 text-small text-nirog-ink/70 transition-colors hover:text-nirog-primary"
           >
-            <span aria-hidden="true" className="text-body font-semibold">
-              X
-            </span>
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="size-4 fill-current"
+            >
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
             Follow Nirog
           </a>
         </div>
