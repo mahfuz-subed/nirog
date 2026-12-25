@@ -21,9 +21,17 @@ compiled TypeScript server the equivalent target is
   Express `app` is already a `(req, res)` handler, and `app.ts` deliberately has
   no `listen()` (ADR-001 / `architecture.md` §7), so it fits `@vercel/node`.
   `server.ts` stays unchanged for local `npm run dev` / `npm start`.
-- `server/vercel.json` — `version: 2`, `builds` → `dist/vercel-handler.js` with
-  `@vercel/node`, `routes` `/(.*)` → `dist/vercel-handler.js` (Express owns
-  `/api/*` plus the JSON 404 handler).
+- `server/vercel.json` — `version: 2`, `buildCommand: "npm run build"`,
+  `builds` → **`src/vercel-handler.ts`** with `@vercel/node`, `routes`
+  `/(.*)` → `/src/vercel-handler.ts` (Express owns `/api/*` plus the JSON 404
+  handler).
+- **Fix 2026-12-25 ("the page doesn't exist" on Vercel):** the first version
+  pointed `builds`/`routes` at compiled `dist/vercel-handler.js`. With legacy
+  `builds`, Vercel does not reliably run the `package.json` `build` script, so
+  `dist/` did not exist in the deployment and every path 404'd. Pointing
+  `@vercel/node` at the TypeScript source lets Vercel compile it directly
+  (`"type": "module"` + `"module": "NodeNext"` in our config supports ESM and
+  top-level await); `buildCommand` is kept explicit for `dist/` diagnostics.
 
 ## Vercel project settings (Root Directory = `server`)
 
