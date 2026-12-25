@@ -62,6 +62,7 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/admin-doctor-suspend-ui.md` — ADMIN-DOCTOR-SUSPEND-UI (doctor card suspend toggle).
 - `operations/ui-brand-icon.md` — UI-BRAND-ICON (brand mark + X SVG logo).
 - `operations/specialty-search.md` — SPECIALTY-SEARCH (partial regex specialty API, filter, hero).
+- `operations/deploy-backend-vercel.md` — DEPLOY-a backend (Vercel `vercel.json` + Express handler).
 
 ## Decision records
 

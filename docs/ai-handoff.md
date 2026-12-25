@@ -398,7 +398,7 @@ descriptions. Nothing is marked complete unless stated. Parent IDs already in
 | AUTH-GUARD-c | AUTH-GUARD | `safeCallbackUrl()` + `callbackUrl` support on `/login` (email, Google OAuth, Suspense boundary) and cross-links; `/register` sign-up always goes to the role dashboard (owner decision 2026-12-24). **Complete (build/lint/typecheck pass; browser smoke: guarded admin route → login with callbackUrl → admin sign-in returns to `/dashboard/admin/users`; unsafe external callbackUrl falls back to `/dashboard/admin`; valid callbackUrl preserved in register link).** Spec: `docs/operations/auth-guard-c.md`. |
 | SUBMIT-README-a | SUBMIT-README | Client README | Pending |
 | SUBMIT-README-b | SUBMIT-README | Server README | Pending |
-| DEPLOY-a | DEPLOY | Vercel config + production env | Pending |
+| DEPLOY-a | DEPLOY | Backend `server/vercel.json` (`@vercel/node` builds/routes, same pattern as owner's PizzaHub server) + `server/src/vercel-handler.ts` exporting `app`. **Complete (typecheck/lint/build pass; local handler smoke via `http.createServer`: `/api/health` 200, unauth `/api/admin/users` 401). Production env vars still to be set in Vercel.** Spec: `docs/operations/deploy-backend-vercel.md`. |
 | DEPLOY-b | DEPLOY | Deploy both projects | Pending |
 | DEPLOY-c | DEPLOY | Verify hard-refresh, CORS, no 404 | Pending |
 
