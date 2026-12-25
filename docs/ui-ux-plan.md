@@ -62,8 +62,14 @@ link back to appointments (FR-37).
 ## 2. Navigation
 
 ### Navbar
-- **Brand:** Nirog wordmark (text only, no icon mark), links to `/`.
+- **Brand:** Nirog wordmark with heart-pulse icon mark (owner reversal, `UI-BRAND-ICON`), links to `/`.
 - **Links:** Home, Find Specialists, Clinics & Departments, How It Works, AI Health Assistant.
+- **Transparent treatment (`UI-NAVBAR-TRANSPARENT`):** fully transparent with no
+  border over the home hero at the top of `/` — white wordmark/links, a subtle
+  translucent active chip, plain-text Login, solid slightly rounded white
+  Register (`rounded-md`). After scrolling past the hero, and on all other
+  routes, a light translucent frost with dark ink links and an emerald Register
+  button keeps the bar readable; dropdowns and mobile menu stay opaque.
 - **Unauthenticated:** prominent Login + Register buttons.
 - **Authenticated:** avatar, name, role badge, dropdown:
   Dashboard (role-specific), My Appointments / Schedule Queue, Profile Settings,
@@ -107,7 +113,10 @@ readable at a glance. Feedback/rating stars may use the Pending amber.
 - Type scale: `12` caption, `14` small, `16` body, `20` h4, `24` h3, `32` h2, `40` hero.
 - Spacing scale: `4, 6, 8, 12, 16, 24, 32` px.
 - Card rule: every card row uses `grid items-stretch` and a fixed `min-h-*`
-  so heights match even with different text lengths (NFR-04).
+  so heights match even with different text lengths (NFR-04). Portrait
+  `DoctorCard` uses `rounded-xl` with `min-h-96` (`UI-DOCTOR-CARD-PORTRAIT`,
+  2026-12-25); both `DoctorCard` and `DepartmentCard` share the same
+  `rounded-md` white CTA with a lucide icon (`UI-DEPARTMENT-CTA`, 2026-12-25).
 - Sections use consistent vertical rhythm (`py-12` / `py-16`).
 - Icons: `lucide-react`. Motion: `motion` (Framer Motion), pinned 14.14.0 — one
   orchestrated hero moment plus action-driven reveals; no fade-and-slide on
@@ -123,7 +132,7 @@ readable at a glance. Feedback/rating stars may use the Pending amber.
 │  Find verified specialist care, near you       │
 │  [ Doctor name / City .......... ] [ Search ]  │
 └─────────────────────────────────────────────────┘
-   FEATURED VERIFIED SPECIALISTS  →  4 equal cards
+   FEATURED VERIFIED SPECIALISTS  →  3 equal cards
    BROWSE BY DEPARTMENT           →  6 category cards
    HOW IT WORKS                   →  4 steps
    TRUST METRICS                  →  10,000+ / 98.4%

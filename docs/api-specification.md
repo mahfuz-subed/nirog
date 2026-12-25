@@ -47,6 +47,11 @@ Meta: `{ "page": 1, "pageSize": 12, "total": 48, "totalPages": 4 }`.
 
 ## 2. Implemented endpoints
 
+### `GET /`
+Backend status for direct visits to the API origin. Public. `200` →
+`{ "data": { "status": "ok", "service": "nirog-api" } }`. The Nirog web UI
+lives on the separate client deployment.
+
 ### `GET /api/health`
 Public. `200` → `{ "data": { "status": "ok" } }`. Used for smoke checks.
 

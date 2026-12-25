@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -8,7 +9,7 @@ import { authClient } from "@/api/auth";
 import { useSession } from "@/api/session";
 import { Badge } from "@/components/ui/badge";
 import { HeartPulse } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
 const links = [
   { href: "/", label: "Home" },
@@ -26,10 +27,33 @@ const departments = [
   "General Medicine",
 ];
 
+const panelClass = "rounded-md border border-nirog-mint bg-nirog-bg shadow-lg";
+
+function subscribeToScroll(callback: () => void) {
+  window.addEventListener("scroll", callback, { passive: true });
+  return () => window.removeEventListener("scroll", callback);
+}
+
+function getIsNearTop() {
+  return window.scrollY < 40;
+}
+
+function getServerIsNearTop() {
+  return true;
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, role, isPending } = useSession();
+  const isNearTop = useSyncExternalStore(
+    subscribeToScroll,
+    getIsNearTop,
+    getServerIsNearTop,
+  );
+  const isHome = pathname === "/";
+  const isOverHero = isHome && isNearTop;
+
   const visibleLinks =
     role === "operator" || role === "admin"
       ? links.filter((link) => link.href !== "/ai-assistant")
@@ -58,27 +82,52 @@ export function Navbar() {
       ? "/dashboard/operator/patients"
       : "/dashboard/patient/appointments";
 
+  const secondaryButtonClass = isOverHero
+    ? "text-white/90 hover:bg-white/12 hover:text-white"
+    : "text-nirog-ink/80 hover:bg-nirog-mint/70 hover:text-nirog-primary";
+  const primaryButtonClass = isOverHero
+    ? "bg-white text-nirog-ink hover:bg-white/90"
+    : "bg-nirog-primary text-white hover:bg-nirog-forest";
+
   const linkClass = (href: string) =>
-    `border-b-2 pb-1 text-small transition-colors ${
+    `rounded-md px-3 py-1.5 text-small transition-colors ${
       pathname === href
-        ? "border-nirog-primary font-medium text-nirog-primary"
-        : "border-transparent text-nirog-ink/80 hover:text-nirog-primary"
+        ? isOverHero
+          ? "bg-white/15 font-medium text-white"
+          : "bg-nirog-mint/70 font-medium text-nirog-primary"
+        : isOverHero
+          ? "text-white/85 hover:bg-white/12 hover:text-white"
+          : "text-nirog-ink/80 hover:bg-nirog-mint/70 hover:text-nirog-primary"
     }`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-nirog-mint bg-nirog-bg/90 backdrop-blur">
+    <header
+      className={`top-0 z-50 border-b transition-colors ${
+        isHome ? "fixed inset-x-0" : "sticky"
+      } ${
+        isOverHero
+          ? "border-transparent bg-transparent text-white"
+          : "border-nirog-mint/60 bg-nirog-bg/80 text-nirog-ink backdrop-blur-md"
+      }`}
+    >
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-nirog-primary"
+          className={`flex items-center gap-2 font-display text-xl font-bold tracking-tight ${
+            isOverHero ? "text-white" : "text-nirog-primary"
+          }`}
         >
-          <span className="flex size-8 items-center justify-center rounded-lg bg-nirog-primary text-white">
+          <span
+            className={`flex size-8 items-center justify-center rounded-lg ${
+              isOverHero ? "bg-white text-nirog-primary" : "bg-nirog-primary text-white"
+            }`}
+          >
             <HeartPulse className="size-5" aria-hidden="true" />
           </span>
           Nirog
         </Link>
 
-        <ul className="hidden items-center gap-6 md:flex">
+        <ul className="hidden items-center gap-2 md:flex">
           {visibleLinks.slice(0, 1).map((link) => (
             <li key={link.href}>
               <Link href={link.href} className={linkClass(link.href)}>
@@ -95,7 +144,9 @@ export function Navbar() {
             >
               Clinics &amp; Departments
             </Link>
-            <div className="invisible absolute left-0 top-full z-50 w-80 rounded-md border border-nirog-mint bg-nirog-bg p-4 opacity-0 shadow-lg transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+            <div
+              className={`invisible absolute left-0 top-full z-50 w-80 p-4 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 ${panelClass}`}
+            >
               <p className="font-display text-title font-semibold text-nirog-ink">
                 Browse by department
               </p>
@@ -129,12 +180,18 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-1 md:flex">
           {isPending ? (
-            <span className="text-small text-nirog-ink/50">…</span>
+            <span className="text-small opacity-60">…</span>
           ) : user ? (
             <details className="relative">
-              <summary className="flex cursor-pointer list-none items-center gap-2 rounded-md border border-nirog-mint px-3 py-2">
+              <summary
+                className={`flex cursor-pointer list-none items-center gap-2 rounded-md px-3 py-1.5 transition-colors ${
+                  isOverHero
+                    ? "text-white hover:bg-white/12"
+                    : "text-nirog-ink hover:bg-nirog-mint/70"
+                }`}
+              >
                 {user.image ? (
                   <Image
                     src={user.image}
@@ -145,16 +202,22 @@ export function Navbar() {
                     className="size-8 rounded-full object-cover"
                   />
                 ) : (
-                  <span className="flex size-8 items-center justify-center rounded-full bg-nirog-primary text-small font-semibold text-white">
+                  <span
+                    className={`flex size-8 items-center justify-center rounded-full text-small font-semibold ${
+                      isOverHero
+                        ? "bg-white text-nirog-primary"
+                        : "bg-nirog-primary text-white"
+                    }`}
+                  >
                     {user.name?.charAt(0).toUpperCase()}
                   </span>
                 )}
-                <span className="text-small text-nirog-ink">{user.name}</span>
+                <span className="text-small">{user.name}</span>
                 <span className="rounded-full bg-nirog-mint px-2 py-0.5 text-caption font-medium text-nirog-primary">
                   {roleLabel}
                 </span>
               </summary>
-              <div className="absolute right-0 top-full mt-2 w-56 rounded-md border border-nirog-mint bg-nirog-bg p-2 shadow-lg">
+              <div className={`absolute right-0 top-full mt-2 w-56 p-2 ${panelClass}`}>
                 <ul className="flex flex-col">
                   <li>
                     <Link
@@ -194,13 +257,13 @@ export function Navbar() {
             <>
               <Link
                 href="/login"
-                className="rounded-md border border-nirog-primary px-4 py-2 text-small font-medium text-nirog-primary transition-colors hover:bg-nirog-mint"
+                className={`rounded-md px-3.5 py-2 text-small font-medium transition-colors ${secondaryButtonClass}`}
               >
                 Login
               </Link>
               <Link
                 href="/register"
-                className="rounded-md bg-nirog-primary px-4 py-2 text-small font-medium text-nirog-bg transition-colors hover:bg-nirog-forest"
+                className={`rounded-md px-4 py-2 text-small font-medium transition-colors ${primaryButtonClass}`}
               >
                 Register
               </Link>
@@ -209,10 +272,16 @@ export function Navbar() {
         </div>
 
         <details className="md:hidden">
-          <summary className="cursor-pointer list-none rounded-md border border-nirog-mint px-3 py-2 text-small font-medium text-nirog-primary">
+          <summary
+            className={`cursor-pointer list-none rounded-md px-3 py-2 text-small font-medium transition-colors ${
+              isOverHero
+                ? "text-white hover:bg-white/12"
+                : "text-nirog-ink hover:bg-nirog-mint/70"
+            }`}
+          >
             Menu
           </summary>
-          <div className="absolute right-4 top-full mt-2 w-56 rounded-md border border-nirog-mint bg-nirog-bg p-3 shadow-sm">
+          <div className={`absolute right-4 top-full mt-2 w-56 p-3 ${panelClass}`}>
             <ul className="flex flex-col gap-3">
               {visibleLinks.map((link) => (
                 <li key={link.href}>
@@ -272,13 +341,13 @@ export function Navbar() {
                 <div className="flex gap-2">
                   <Link
                     href="/login"
-                    className={buttonVariants({ variant: "outline", className: "flex-1" })}
+                    className="flex-1 rounded-md px-3.5 py-2 text-center text-small font-medium text-nirog-ink/80 transition-colors hover:bg-nirog-mint/70 hover:text-nirog-primary"
                   >
                     Login
                   </Link>
                   <Link
                     href="/register"
-                    className={buttonVariants({ className: "flex-1" })}
+                    className="flex-1 rounded-md bg-nirog-primary px-4 py-2 text-center text-small font-medium text-white transition-colors hover:bg-nirog-forest"
                   >
                     Register
                   </Link>

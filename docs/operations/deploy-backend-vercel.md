@@ -52,4 +52,6 @@ compiled TypeScript server the equivalent target is
    HTTP server: `GET /api/health` → `200`, unauthenticated `GET /api/admin/users`
    → `401` (no `listen()` called by the handler itself).
 3. Live Vercel deployment verification is `DEPLOY-b/c` (requires owner's Vercel
-   project + env vars).
+   project + env vars). Opening the backend origin `/` returns
+   `{ "data": { "status": "ok", "service": "nirog-api" } }`; `/api/health`
+   returns `{ "data": { "status": "ok" } }`.

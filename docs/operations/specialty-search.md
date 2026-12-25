@@ -13,10 +13,13 @@
    `Cardiology` matches `cardiology`. Regex metacharacters are escaped.
    Exact `department` (from department-card links) takes precedence when both
    are supplied. `client/src/api/doctors.ts` gains `specialty?: string`.
-2. **Doctor search section (`SPECIALTY-FILTER-UI`)** — `DoctorFilters` gains a
-   "Specialty (partial match)" text input bound to `value.specialty`;
-   `/doctors` reads `?specialty=` into `query.specialty` (no longer aliased to
-   `q`) and passes it to `searchDoctors()`.
+2. **Doctor search section (`SPECIALTY-FILTER-UI`)** — `DoctorFilters` merges
+   Specialty and Department into a single **"Specialty"** text input (partial
+   regex matching; no separate Department Select, no "(partial match)" label).
+   It displays `value.specialty ?? value.department` and clears `department` on
+   edit; `/doctors` reads `?specialty=` into `query.specialty` (no longer
+   aliased to `q`) and passes it to `searchDoctors()`. Department-card links
+   `?department=<slug>` still filter via the exact server parameter.
 3. **Hero (`HERO-SPECIALTY-SEARCH`)** — hero search bar replaces "Doctor name"
    with "Specialty" and pushes `/doctors?specialty=<value>&city=<value>`
    (exact owner-approved layout: two fields, Specialty + City).

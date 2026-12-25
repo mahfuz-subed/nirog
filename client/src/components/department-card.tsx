@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Stethoscope } from "lucide-react";
 
 type DepartmentCardProps = {
   name: string;
@@ -40,8 +41,9 @@ export function DepartmentCard({
         </span>
         <h3 className="mt-1 font-display text-title font-semibold">{name}</h3>
         <p className="mt-1 text-small text-white/85">{focus}</p>
-        <span className="mt-4 inline-flex items-center gap-1 text-small font-medium text-nirog-lime group-hover:underline">
-          View specialists <span aria-hidden="true">→</span>
+        <span className="mt-4 inline-flex w-fit items-center justify-center gap-2 rounded-md bg-white px-4 py-2.5 text-small font-medium text-nirog-ink transition-colors group-hover:bg-white/90">
+          <Stethoscope className="size-4" strokeWidth={1.8} aria-hidden="true" />
+          View specialists
         </span>
       </div>
     </Link>

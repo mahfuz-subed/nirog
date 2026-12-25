@@ -81,7 +81,7 @@ flowchart TD
 ## 0 · Guest / Public
 - [ ] **G1 Home** — `/`: animated hero with **Specialty + City** inputs; Featured Specialists (dynamic); 6 department cards; 4-step How It Works; trust metrics + testimonial slider; navbar links + Login/Register; footer disclaimer, copyright, quick links, brand/X icons.
 - [ ] **G2 Hero specialty search** — enter `cardio` + `dhaka`, submit → `/doctors?specialty=cardio&city=dhaka`; results show `cardiology` doctors in `dhaka`.
-- [ ] **G3 Catalog filters (Challenge 4)** — `/doctors`: specialty partial match (`cardio`, `medicine`, `general medicine`), exact Department select, fee min/max, location prefix, name, sort (rating/fee/name), pagination via `.skip()`/`.limit()`; `.*` returns 0 (regex escaped); sidebar/card heights consistent.
+- [ ] **G3 Catalog filters (Challenge 4)** — `/doctors`: single "Specialty" field with partial match (`cardio`, `medicine`, `general medicine`; Department Select removed; department cards still use exact `?department=<slug>`), fee min/max, location prefix, name, sort (rating/fee/name), pagination via `.skip()`/`.limit()`; `.*` returns 0 (regex escaped); sidebar/card heights consistent.
 - [ ] **G4 Doctor detail** — open a doctor card → `/doctors/:id`: profile, qualification, registration, clinic, rating, available-slot picker; direct `/doctors?department=cardiology` from department cards works.
 - [ ] **G5 About + Contact** — `/about` (vision, mission, advisory team, partners, clinical standards); `/contact` (form Name/Email/Subject/Message → Sonner toast + ticket saved; hotlines, emergency number, map).
 - [ ] **G6 Access control** — visiting `/dashboard/patient` → `/login?callbackUrl=%2Fdashboard%2Fpatient`; `/ai-assistant` shows the patient-login prompt (no chat form).

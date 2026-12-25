@@ -11,15 +11,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const departments = [
-  "Cardiology",
-  "Neurology",
-  "Pediatrics",
-  "Dermatology",
-  "Orthopedics",
-  "General Medicine",
-];
-
 const labelClass = "text-small text-nirog-ink";
 
 const sortLabels: Record<NonNullable<DoctorQuery["sort"]>, string> = {
@@ -28,15 +19,6 @@ const sortLabels: Record<NonNullable<DoctorQuery["sort"]>, string> = {
   fee_desc: "Fee: high to low",
   name_asc: "Name: A to Z",
 };
-
-function departmentLabel(slug: string | undefined): string {
-  if (!slug) return "All departments";
-  return (
-    departments.find(
-      (department) => department.toLowerCase().replace(/\s+/g, "-") === slug,
-    ) ?? "All departments"
-  );
-}
 
 function numberOrUndefined(value: string): number | undefined {
   if (value === "") return undefined;
@@ -80,49 +62,22 @@ export function DoctorFilters({
 
       <div>
         <label htmlFor="specialty" className={labelClass}>
-          Specialty (partial match)
+          Specialty
         </label>
         <Input
           id="specialty"
           type="search"
-          placeholder="e.g. cardio, medicine"
+          placeholder="e.g. Cardiology, Neuro"
           className="mt-1"
-          value={value.specialty ?? ""}
+          value={value.specialty ?? value.department ?? ""}
           onChange={(event) =>
             onChange({
               ...value,
               specialty: event.target.value || undefined,
+              department: undefined,
             })
           }
         />
-      </div>
-
-      <div>
-        <p className={labelClass}>Department</p>
-        <Select
-          value={value.department ?? "all"}
-          onValueChange={(next) =>
-            onChange({
-              ...value,
-              department: !next || next === "all" ? undefined : next,
-            })
-          }
-        >
-          <SelectTrigger className="mt-1 w-full" aria-label="Department">
-            <SelectValue>{departmentLabel(value.department)}</SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All departments</SelectItem>
-            {departments.map((department) => (
-              <SelectItem
-                key={department}
-                value={department.toLowerCase().replace(/\s+/g, "-")}
-              >
-                {department}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
       </div>
 
       <div>

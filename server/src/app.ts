@@ -27,6 +27,10 @@ app.all("/api/auth/*", toNodeHandler(auth));
 
 app.use(express.json());
 
+app.get("/", (_request, response) => {
+  response.status(200).json({ data: { status: "ok", service: "nirog-api" } });
+});
+
 app.get("/api/health", (_request, response) => {
   response.status(200).json({ data: { status: "ok" } });
 });

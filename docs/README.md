@@ -63,6 +63,11 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/ui-brand-icon.md` — UI-BRAND-ICON (brand mark + X SVG logo).
 - `operations/specialty-search.md` — SPECIALTY-SEARCH (partial regex specialty API, filter, hero).
 - `operations/deploy-backend-vercel.md` — DEPLOY-a backend (Vercel `vercel.json` + Express handler).
+- `operations/ui-navbar-transparent.md` — UI-NAVBAR-TRANSPARENT (transparent navbar + contrast-aware buttons).
+- `operations/ui-doctor-card-portrait.md` — UI-DOCTOR-CARD-PORTRAIT (full-bleed portrait specialist card).
+- `operations/ui-featured-three-cards.md` — UI-FEATURED-THREE-CARDS (three featured specialists per row).
+- `operations/ui-department-cta.md` — UI-DEPARTMENT-CTA (shared white CTA on department cards).
+- `operations/ui-hero-full-screen.md` — UI-HERO-FULL-SCREEN (hero photo fills the viewport).
 
 ## Decision records
 

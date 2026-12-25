@@ -17,7 +17,7 @@ export function FeaturedDoctors() {
 
     const load = async () => {
       try {
-        const result = await searchDoctors({ sort: "rating_desc", pageSize: 4 });
+        const result = await searchDoctors({ sort: "rating_desc", pageSize: 3 });
         if (active) setDoctors(result.data);
       } catch (caught) {
         if (active) {
@@ -67,7 +67,7 @@ export function FeaturedDoctors() {
         initial={reducedMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3"
       >
         {doctors.map((doctor) => (
           <DoctorCard key={doctor._id} doctor={doctor} />

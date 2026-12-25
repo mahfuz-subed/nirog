@@ -37,7 +37,7 @@ export function Hero() {
       };
 
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className="relative isolate flex min-h-screen items-center overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <Image
           src={heroImage}
@@ -50,7 +50,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-nirog-ink/60" />
       </div>
 
-      <div className="mx-auto max-w-4xl px-4 py-24 text-center sm:px-6 lg:py-32">
+      <div className="mx-auto w-full max-w-4xl px-4 py-24 text-center sm:px-6 lg:py-32">
         <motion.h1
           {...entrance}
           className="font-display text-hero font-bold leading-tight tracking-tight text-white sm:text-5xl"
