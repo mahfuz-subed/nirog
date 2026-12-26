@@ -175,11 +175,16 @@ export async function generateAiGuidance(
       },
     });
     replyText = response.text;
-  } catch {
+  } catch (caught) {
+    const reason =
+      caught instanceof Error
+        ? `${caught.name}: ${caught.message}`
+        : "UnknownError";
     throw new AppError(
       500,
       "AI_UNAVAILABLE",
       "AI assistant is temporarily unavailable",
+      reason,
     );
   }
 

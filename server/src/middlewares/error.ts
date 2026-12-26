@@ -5,6 +5,7 @@ export class AppError extends Error {
     readonly statusCode: number,
     readonly code: string,
     message: string,
+    readonly cause?: string,
   ) {
     super(message);
     this.name = "AppError";
@@ -29,6 +30,12 @@ export function errorHandler(
   void _next;
 
   if (error instanceof AppError) {
+    if (error.statusCode >= 500) {
+      console.error(
+        `[${new Date().toISOString()}] ${request.method} ${request.originalUrl} ${error.statusCode} ${error.code}`,
+        { cause: error.cause },
+      );
+    }
     response.status(error.statusCode).json({
       error: { code: error.code, message: error.message },
     });
