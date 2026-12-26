@@ -21,8 +21,6 @@ export type DepartmentSlug = (typeof DEPARTMENT_SLUGS)[number];
 export const MEDICAL_DISCLAIMER =
   "AI guidance is for informational purposes only and is not a medical diagnosis or a substitute for professional medical advice. If symptoms are severe or worsening, seek immediate in-person care or contact emergency services.";
 
-const DEFAULT_AI_MODEL = "gemini-3.5-flash-lite";
-
 const SYSTEM_INSTRUCTION = [
   "You are the Nirog AI Health Assistant.",
   "Give brief initial triage guidance in 2-4 short sentences based on the user's symptoms or question.",
@@ -141,7 +139,7 @@ async function listSpecialists(
 export async function generateAiGuidance(
   message: string,
 ): Promise<AiChatResult> {
-  if (!env.aiApiKey) {
+  if (!env.aiApiKey || !env.aiModel) {
     throw new AppError(
       500,
       "AI_NOT_CONFIGURED",
@@ -154,7 +152,7 @@ export async function generateAiGuidance(
   let replyText: string | undefined;
   try {
     const response = await ai.models.generateContent({
-      model: env.aiModel || DEFAULT_AI_MODEL,
+      model: env.aiModel,
       contents: message,
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
@@ -180,6 +178,20 @@ export async function generateAiGuidance(
       caught instanceof Error
         ? `${caught.name}: ${caught.message}`
         : "UnknownError";
+    const isRateLimited =
+      caught instanceof Error &&
+      (caught.message.includes('"code":429') ||
+        caught.message.includes("RESOURCE_EXHAUSTED"));
+
+    if (isRateLimited) {
+      throw new AppError(
+        500,
+        "AI_RATE_LIMITED",
+        "The AI assistant has reached its free usage limit for now — please try again shortly or browse specialists directly.",
+        reason,
+      );
+    }
+
     throw new AppError(
       500,
       "AI_UNAVAILABLE",

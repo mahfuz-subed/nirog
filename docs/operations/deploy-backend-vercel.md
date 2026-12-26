@@ -40,7 +40,7 @@ compiled TypeScript server the equivalent target is
   `BETTER_AUTH_URL` (deployed client URL), `GOOGLE_CLIENT_ID`,
   `GOOGLE_CLIENT_SECRET`, `CLIENT_ORIGIN` (deployed client URL),
   `SERVER_ORIGIN` (deployed server URL), `STRIPE_SECRET_KEY`, `AI_API_KEY`,
-  `AI_MODEL`, `IMGBB_API_KEY`, optional `PORT`.
+  `AI_MODEL` (required, no default), `IMGBB_API_KEY`, optional `PORT`.
 - Google OAuth authorized redirect URI:
   `https://<server-domain>/api/auth/callback/google`; authorized JS origin:
   `https://<client-domain>`.
