@@ -4,13 +4,13 @@ import { HeartPulse } from "lucide-react";
 const quickLinks = [
   { href: "/", label: "Home" },
   { href: "/doctors", label: "Find Specialists" },
-  { href: "/about", label: "About Us" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/ai-assistant", label: "AI Health Assistant" },
 ];
 
 export function Footer() {
   return (
-    <footer className="border-t border-nirog-mint bg-nirog-bg">
+    <footer className="border-t border-nirog-mint bg-nirog-bg/70 backdrop-blur-md">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
           <Link href="/" className="inline-flex items-center gap-2">
@@ -48,8 +48,29 @@ export function Footer() {
 
         <div>
           <p className="font-display text-title font-semibold text-nirog-ink">
-            Connect
+            Company &amp; support
           </p>
+          <ul className="mt-3 flex flex-col gap-2">
+            <li>
+              <Link
+                href="/about"
+                className="text-small font-medium text-nirog-primary underline-offset-4 transition-colors hover:underline"
+              >
+                About Us
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/contact"
+                className="text-small font-medium text-nirog-primary underline-offset-4 transition-colors hover:underline"
+              >
+                Contact &amp; support ticket
+              </Link>
+            </li>
+            <li className="text-caption text-status-cancelled">
+              Emergency: 999
+            </li>
+          </ul>
           <a
             href="https://x.com"
             target="_blank"

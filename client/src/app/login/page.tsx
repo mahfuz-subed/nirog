@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "@/api/auth";
 import { safeCallbackUrl } from "@/hooks/use-auth-guard";
-import { AmbientSurface } from "@/components/ambient-surface";
 
 function dashboardForRole(role: string | undefined): string {
   if (role === "operator") return "/dashboard/operator";
@@ -58,8 +57,6 @@ function LoginForm() {
 
   return (
     <main className="relative isolate flex min-h-screen items-center justify-center px-4 py-24">
-      <AmbientSurface />
-
       <div className="w-full max-w-md rounded-xl border border-white/70 bg-white/40 p-7 text-nirog-ink shadow-sm backdrop-blur-md sm:p-8">
         <div className="flex justify-center gap-1 rounded-md border border-nirog-primary/15 bg-white/30 p-1 text-small">
           <Link
@@ -166,7 +163,6 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <main className="relative isolate flex min-h-screen items-center justify-center text-small text-nirog-ink/70">
-          <AmbientSurface />
           Loading…
         </main>
       }

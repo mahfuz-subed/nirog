@@ -137,23 +137,23 @@ export default function DoctorDetailPage() {
           )}
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-md bg-nirog-bg p-3">
+            <div className="rounded-md bg-white/40 p-3 backdrop-blur-sm">
               <p className="text-caption text-nirog-ink/60">Consultation fee</p>
               <p className="font-display text-title font-semibold text-nirog-primary">
                 ৳{doctor.fee}
               </p>
             </div>
-            <div className="rounded-md bg-nirog-bg p-3">
+            <div className="rounded-md bg-white/40 p-3 backdrop-blur-sm">
               <p className="text-caption text-nirog-ink/60">Patient rating</p>
               <p className="font-display text-title font-semibold text-nirog-primary">
                 {doctor.rating === undefined ? "New" : `★ ${doctor.rating}`}
               </p>
             </div>
-            <div className="rounded-md bg-nirog-bg p-3">
+            <div className="rounded-md bg-white/40 p-3 backdrop-blur-sm">
               <p className="text-caption text-nirog-ink/60">Registration</p>
               <p className="text-small text-nirog-ink">{doctor.registrationNumber}</p>
             </div>
-            <div className="rounded-md bg-nirog-bg p-3">
+            <div className="rounded-md bg-white/40 p-3 backdrop-blur-sm">
               <p className="text-caption text-nirog-ink/60">Clinic</p>
               <p className="text-small text-nirog-ink">{doctor.clinicAffiliation}</p>
             </div>

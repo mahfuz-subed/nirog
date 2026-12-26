@@ -27,7 +27,8 @@ const departments = [
   "General Medicine",
 ];
 
-const panelClass = "rounded-md border border-nirog-mint bg-nirog-bg shadow-lg";
+const panelClass =
+  "rounded-md border border-white/70 bg-white/80 shadow-lg backdrop-blur-md";
 
 function subscribeToScroll(callback: () => void) {
   window.addEventListener("scroll", callback, { passive: true });
@@ -103,7 +104,7 @@ export function Navbar() {
 
   const headerSurfaceClass = isLightHeader
     ? "border-transparent bg-transparent text-white"
-    : "border-nirog-mint/60 bg-nirog-bg/80 text-nirog-ink backdrop-blur-md";
+    : "border-white/70 bg-white/55 text-nirog-ink backdrop-blur-md";
 
   return (
     <header

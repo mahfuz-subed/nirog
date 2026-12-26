@@ -43,7 +43,7 @@ export function DoctorFilters({
         event.preventDefault();
         onSearch();
       }}
-      className="grid gap-4 rounded-lg border border-nirog-mint bg-white p-4 sm:grid-cols-2 lg:grid-cols-3"
+      className="grid gap-4 rounded-lg border border-white/70 bg-white/40 p-4 backdrop-blur-md sm:grid-cols-2 lg:grid-cols-3"
     >
       <div>
         <label htmlFor="q" className={labelClass}>

@@ -4,6 +4,7 @@ import { Manrope, Public_Sans, Geist } from "next/font/google";
 import { Toaster } from "sonner";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
+import { AmbientSurface } from "@/components/ambient-surface";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -33,6 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn(publicSans.variable, manrope.variable, "font-sans", geist.variable)}>
       <body className="flex min-h-screen flex-col">
+        <AmbientSurface />
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />

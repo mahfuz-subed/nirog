@@ -12,7 +12,6 @@ import {
 import { useSession } from "@/api/session";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
-import { AmbientSurface } from "@/components/ambient-surface";
 
 const DISCLAIMER =
   "AI guidance is for informational purposes only and is not a medical diagnosis or a substitute for professional medical advice. If symptoms are severe or worsening, seek immediate in-person care or contact emergency services.";
@@ -82,8 +81,6 @@ export default function AiAssistantPage() {
 
   return (
     <main className="relative isolate flex min-h-screen flex-col px-4 pb-6 pt-24 text-nirog-ink sm:px-6">
-      <AmbientSurface />
-
       {isPending && (
         <p className="mx-auto text-small text-nirog-ink/60">Loading…</p>
       )}

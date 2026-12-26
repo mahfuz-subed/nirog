@@ -105,21 +105,21 @@
 :root {
   --background: #f5faf6;
   --foreground: #101b16;
-  --card: #ffffff;
+  --card: rgba(255, 255, 255, 0.55);
   --card-foreground: #101b16;
-  --popover: #ffffff;
+  --popover: rgba(255, 255, 255, 0.8);
   --popover-foreground: #101b16;
   --primary: #18794e;
   --primary-foreground: #ffffff;
-  --secondary: #ddf4e5;
+  --secondary: rgba(221, 244, 229, 0.65);
   --secondary-foreground: #101b16;
-  --muted: #ddf4e5;
+  --muted: rgba(221, 244, 229, 0.55);
   --muted-foreground: #40544a;
-  --accent: #ddf4e5;
+  --accent: rgba(221, 244, 229, 0.6);
   --accent-foreground: #18794e;
   --destructive: #dc2626;
-  --border: #c9e6d3;
-  --input: #c9e6d3;
+  --border: rgba(24, 121, 78, 0.18);
+  --input: rgba(24, 121, 78, 0.2);
   --ring: #18794e;
   --chart-1: #18794e;
   --chart-2: #69d69b;

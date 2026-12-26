@@ -77,6 +77,7 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/auth-suspension-guard.md` — AUTH-SUSPENSION-GUARD (block suspended accounts on all protected routes).
 - `operations/admin-department-validation.md` — ADMIN-DEPARTMENT-VALIDATION-FEEDBACK (field-specific 422 messages).
 - `operations/dept-public-catalog.md` — DEPT-PUBLIC-CATALOG (public departments from MongoDB).
+- `operations/ui-global-transparent-theme.md` — UI-GLOBAL-TRANSPARENT-THEME (site-wide light green wash + transparent surfaces + footer visibility).
 
 ## Decision records
 

@@ -123,7 +123,7 @@ export default function AboutPage() {
           {standards.map((standard) => (
             <li
               key={standard}
-              className="rounded-md border border-nirog-mint bg-white p-4 text-small text-nirog-ink/70"
+              className="rounded-md border border-white/70 bg-white/40 p-4 text-small text-nirog-ink/70 backdrop-blur-sm"
             >
               {standard}
             </li>

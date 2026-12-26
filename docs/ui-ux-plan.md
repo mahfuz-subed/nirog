@@ -79,10 +79,20 @@ link back to appointments (FR-37).
 
 ### Footer
 Brand logo, health disclaimer ("AI guidance does not replace professional
-medical advice"), copyright, quick navigation links, social links including the
-modern X logo (FR-09, FR-41).
+medical advice"), copyright, Quick navigation (Home, Find Specialists, How It
+Works, AI Health Assistant), a dedicated **Company & support** column with
+prominent About Us / Contact & support ticket links and the emergency number,
+and social links including the modern X logo (FR-09, FR-41).
 
 ## 3. Design system
+
+### Global transparent surface (`UI-GLOBAL-TRANSPARENT-THEME`, 2026-12-26)
+One fixed `AmbientSurface` is mounted in `app/layout.tsx` for every route:
+`bg-nirog-bg` with two soft green light blooms (`bg-nirog-primary/10`,
+`bg-nirog-lime/20`, large blur). Cards use translucent `--card`
+(`rgba(255,255,255,0.55)`) with `backdrop-blur-sm`; solid white/mint surfaces
+in public and dashboard pages became `bg-white/40` / `bg-white/55` with
+`backdrop-blur`. About/Contact stay in the footer with a dedicated column.
 
 ### Color tokens (owner-approved emerald/lime palette)
 | Token | Hex | Use |

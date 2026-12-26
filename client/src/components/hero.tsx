@@ -69,7 +69,7 @@ export function Hero() {
         <motion.form
           {...entrance}
           onSubmit={handleSubmit}
-          className="mt-9 grid gap-3 rounded-lg bg-white p-3 text-left shadow-lg sm:grid-cols-[1fr_1fr_auto]"
+          className="mt-9 grid gap-3 rounded-lg border border-white/70 bg-white/70 p-3 text-left shadow-lg backdrop-blur-md sm:grid-cols-[1fr_1fr_auto]"
         >
           <div>
             <label htmlFor="specialty" className="sr-only">

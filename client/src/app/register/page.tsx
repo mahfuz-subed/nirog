@@ -14,7 +14,6 @@ import { toast } from "sonner";
 import { authClient } from "@/api/auth";
 import { uploadPublicAvatar } from "@/api/profile";
 import { safeCallbackUrl } from "@/hooks/use-auth-guard";
-import { AmbientSurface } from "@/components/ambient-surface";
 
 type SelectedRole = "patient" | "operator";
 
@@ -138,8 +137,6 @@ function RegisterForm() {
 
   return (
     <main className="relative isolate flex min-h-screen items-center justify-center px-4 py-24">
-      <AmbientSurface />
-
       <div className="w-full max-w-md rounded-xl border border-white/70 bg-white/40 p-7 text-nirog-ink shadow-sm backdrop-blur-md sm:p-8">
         <div className="flex justify-center gap-1 rounded-md border border-nirog-primary/15 bg-white/30 p-1 text-small">
           <span className="rounded-sm bg-white/70 px-4 py-1.5 font-medium text-nirog-primary">
@@ -462,7 +459,6 @@ export default function RegisterPage() {
     <Suspense
       fallback={
         <main className="relative isolate flex min-h-screen items-center justify-center text-small text-nirog-ink/70">
-          <AmbientSurface />
           Loading…
         </main>
       }

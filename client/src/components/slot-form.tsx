@@ -69,7 +69,7 @@ export function SlotForm({ initial, onSubmit, onCancel }: SlotFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid gap-4 rounded-lg border border-nirog-mint bg-white p-4 sm:grid-cols-2"
+      className="grid gap-4 rounded-lg border border-white/70 bg-white/40 p-4 backdrop-blur-md sm:grid-cols-2"
     >
       <div>
         <label htmlFor="slot-date" className={labelClass}>

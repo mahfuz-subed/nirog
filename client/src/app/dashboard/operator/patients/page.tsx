@@ -65,7 +65,7 @@ function QueueRow({
         </div>
 
         {(appointment.symptoms || appointment.medicalHistory) && (
-          <div className="rounded-md bg-nirog-bg p-3 text-small text-nirog-ink/70">
+          <div className="rounded-md bg-white/40 p-3 text-small text-nirog-ink/70 backdrop-blur-sm">
             {appointment.symptoms && <p>Symptoms: {appointment.symptoms}</p>}
             {appointment.medicalHistory && (
               <p>History: {appointment.medicalHistory}</p>
