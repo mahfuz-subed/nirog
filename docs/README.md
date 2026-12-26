@@ -20,6 +20,7 @@ generate them all at once or fill them with placeholders.
 
 | Document | Status | Purpose |
 | --- | --- | --- |
+| `../README.md` | Created (2026-12-26) | Repository README: summary, live URLs, test credentials, local setup, key features. |
 | `../AGENTS.md` | Created | Governing rules: purpose, stack, architecture, docs, security scope, anti-overengineering, incremental protocol. |
 | `README.md` | Created | This index. |
 | `adr/` | Created | Architecture Decision Records; see `adr/README.md`. |
