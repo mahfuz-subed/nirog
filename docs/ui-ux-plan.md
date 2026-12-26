@@ -25,7 +25,7 @@
 | Route | Page |
 | --- | --- |
 | `/login` | Email + password, Google option (UD-07), link to register |
-| `/register` | Name, email, password, role (patient/operator), profile image URL |
+| `/register` | Patient/Doctor toggle with distinct fields: basics + optional photo for patients; doctor adds department, location, clinic, fee, qualification, BMDC number (`AUTH-REGISTER-ROLE-FORMS`) |
 
 ### Patient (`/dashboard/patient`)
 | Route | Page | Requirement |

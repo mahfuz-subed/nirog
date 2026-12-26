@@ -1,9 +1,68 @@
+import { ObjectId } from "mongodb";
 import { APIError, betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { env } from "../../config/env.js";
 import { connectToDatabase } from "../../db/mongo.js";
+import { upsertDoctorProfile } from "../doctor/doctor.service.js";
 
 const database = await connectToDatabase();
+
+interface DoctorSignupInput {
+  name: string;
+  department: string;
+  location: string;
+  clinicAffiliation: string;
+  fee: number;
+  qualification: string;
+  registrationNumber: string;
+  bio?: string;
+  profileImage?: string;
+  licenseDocumentUrl?: string;
+}
+
+function parseDoctorSignup(
+  body: Record<string, unknown> | undefined,
+): DoctorSignupInput {
+  const text = (key: string): string =>
+    typeof body?.[key] === "string" ? (body[key] as string).trim() : "";
+  const fee = Number(body?.fee);
+  const name = text("name");
+  const department = text("department");
+  const location = text("location");
+  const clinicAffiliation = text("clinicAffiliation");
+  const qualification = text("qualification");
+  const registrationNumber = text("registrationNumber");
+
+  if (
+    !name ||
+    !department ||
+    !location ||
+    !clinicAffiliation ||
+    !qualification ||
+    !registrationNumber ||
+    !Number.isFinite(fee) ||
+    fee < 0
+  ) {
+    throw new APIError("BAD_REQUEST", {
+      message: "Doctor profile details are required to create a doctor account",
+    });
+  }
+
+  return {
+    name,
+    department,
+    location,
+    clinicAffiliation,
+    fee,
+    qualification,
+    registrationNumber,
+    ...(text("bio") ? { bio: text("bio") } : {}),
+    ...(text("profileImage") ? { profileImage: text("profileImage") } : {}),
+    ...(text("licenseDocumentUrl")
+      ? { licenseDocumentUrl: text("licenseDocumentUrl") }
+      : {}),
+  };
+}
 
 export const auth = betterAuth({
   appName: "Nirog",
@@ -76,6 +135,9 @@ export const auth = betterAuth({
 
           const requestedRole = (user as { role?: string }).role;
           const role = requestedRole === "operator" ? "operator" : "patient";
+          if (role === "operator") {
+            parseDoctorSignup(context?.body as Record<string, unknown> | undefined);
+          }
           return {
             data: {
               ...user,
@@ -84,6 +146,17 @@ export const auth = betterAuth({
               isSuspended: false,
             },
           };
+        },
+        after: async (user, context) => {
+          const requestedRole = (
+            context?.body as { role?: unknown } | undefined
+          )?.role;
+          if (requestedRole !== "operator" || !ObjectId.isValid(user.id)) return;
+
+          const input = parseDoctorSignup(
+            context?.body as Record<string, unknown> | undefined,
+          );
+          await upsertDoctorProfile(new ObjectId(user.id), input);
         },
       },
     },

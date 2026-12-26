@@ -21,6 +21,17 @@ type SelectedRole = "patient" | "operator";
 const inputClass =
   "mt-1 w-full rounded-md border border-nirog-primary/20 bg-white/30 px-4 py-3 text-body text-nirog-ink placeholder:text-nirog-ink/45 focus:border-nirog-primary focus:outline-none focus:ring-2 focus:ring-nirog-primary/20";
 
+const labelClass = "text-small text-nirog-ink/80";
+
+const departments = [
+  { value: "cardiology", label: "Cardiology" },
+  { value: "neurology", label: "Neurology" },
+  { value: "pediatrics", label: "Pediatrics" },
+  { value: "dermatology", label: "Dermatology" },
+  { value: "orthopedics", label: "Orthopedics" },
+  { value: "general-medicine", label: "General Medicine" },
+];
+
 function dashboardForRole(role: string | undefined): string {
   if (role === "operator") return "/dashboard/operator";
   if (role === "admin") return "/dashboard/admin";
@@ -30,13 +41,19 @@ function dashboardForRole(role: string | undefined): string {
 function RegisterForm() {
   const router = useRouter();
   const callbackUrl = safeCallbackUrl(useSearchParams().get("callbackUrl"));
+  const [accountType, setAccountType] = useState<SelectedRole>("patient");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
-  const [role, setRole] = useState<SelectedRole>("patient");
+  const [department, setDepartment] = useState("cardiology");
+  const [location, setLocation] = useState("");
+  const [clinicAffiliation, setClinicAffiliation] = useState("");
+  const [fee, setFee] = useState("");
+  const [qualification, setQualification] = useState("");
+  const [registrationNumber, setRegistrationNumber] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -73,13 +90,25 @@ function RegisterForm() {
     setError("");
     setIsSubmitting(true);
 
-    const result = await authClient.signUp.email({
+    const payload = {
       name,
       email,
       password,
       image: imageUrl,
-      role,
-    });
+      role: accountType,
+      ...(accountType === "operator"
+        ? {
+            department,
+            location,
+            clinicAffiliation,
+            fee: Number(fee),
+            qualification,
+            registrationNumber,
+          }
+        : {}),
+    };
+
+    const result = await authClient.signUp.email(payload);
 
     if (result.error) {
       setError(result.error.message ?? "Unable to create account");
@@ -89,7 +118,7 @@ function RegisterForm() {
 
     const createdRole = (result.data?.user as { role?: string } | undefined)
       ?.role;
-    router.push(dashboardForRole(createdRole ?? role));
+    router.push(dashboardForRole(createdRole ?? accountType));
   };
 
   const handleGoogle = async () => {
@@ -129,16 +158,57 @@ function RegisterForm() {
         </div>
 
         <h1 className="mt-6 text-center font-display text-page font-semibold">
-          Create your account
+          {accountType === "operator"
+            ? "Create your doctor account"
+            : "Create your account"}
         </h1>
         <p className="mt-1 text-center text-small text-nirog-ink/65">
-          Get started with Nirog for free.
+          {accountType === "operator"
+            ? "Add your practice details so patients can find you once verified."
+            : "Get started with Nirog for free."}
         </p>
+
+        <div
+          className="mt-6 flex justify-center gap-1 rounded-md border border-nirog-primary/15 bg-white/30 p-1 text-small"
+          role="group"
+          aria-label="Account type"
+        >
+          <button
+            type="button"
+            aria-pressed={accountType === "patient"}
+            onClick={() => {
+              setAccountType("patient");
+              setError("");
+            }}
+            className={`flex-1 rounded-sm px-3 py-1.5 font-medium transition-colors ${
+              accountType === "patient"
+                ? "bg-nirog-primary text-white"
+                : "text-nirog-ink/60 hover:text-nirog-ink"
+            }`}
+          >
+            Patient
+          </button>
+          <button
+            type="button"
+            aria-pressed={accountType === "operator"}
+            onClick={() => {
+              setAccountType("operator");
+              setError("");
+            }}
+            className={`flex-1 rounded-sm px-3 py-1.5 font-medium transition-colors ${
+              accountType === "operator"
+                ? "bg-nirog-primary text-white"
+                : "text-nirog-ink/60 hover:text-nirog-ink"
+            }`}
+          >
+            Doctor / Clinic
+          </button>
+        </div>
 
         <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
           <div>
-            <label htmlFor="name" className="text-small text-nirog-ink/80">
-              Full name
+            <label htmlFor="name" className={labelClass}>
+              {accountType === "operator" ? "Doctor name" : "Full name"}
             </label>
             <input
               id="name"
@@ -151,7 +221,7 @@ function RegisterForm() {
           </div>
 
           <div>
-            <label htmlFor="email" className="text-small text-nirog-ink/80">
+            <label htmlFor="email" className={labelClass}>
               Email
             </label>
             <input
@@ -165,7 +235,7 @@ function RegisterForm() {
           </div>
 
           <div>
-            <label htmlFor="password" className="text-small text-nirog-ink/80">
+            <label htmlFor="password" className={labelClass}>
               Password
             </label>
             <input
@@ -184,7 +254,7 @@ function RegisterForm() {
           </div>
 
           <div>
-            <p className="text-small text-nirog-ink/80">Profile photo (optional)</p>
+            <p className={labelClass}>Profile photo (optional)</p>
             <div className="mt-2 flex flex-wrap items-center gap-3">
               {imageUrl ? (
                 <Image
@@ -227,33 +297,113 @@ function RegisterForm() {
             </p>
           </div>
 
-          <fieldset>
-            <legend className="text-small text-nirog-ink/80">Register as</legend>
-            <div className="mt-2 flex gap-6">
-              <label className="flex items-center gap-2 text-small text-nirog-ink/85">
+          {accountType === "operator" && (
+            <div className="flex flex-col gap-4 border-t border-nirog-primary/15 pt-4">
+              <div>
+                <h2 className="font-display text-title font-semibold">
+                  Practice details
+                </h2>
+                <p className="mt-1 text-caption text-nirog-ink/60">
+                  Your profile starts unverified and is reviewed by an admin.
+                </p>
+              </div>
+
+              <div>
+                <label htmlFor="department" className={labelClass}>
+                  Department
+                </label>
+                <select
+                  id="department"
+                  required
+                  value={department}
+                  onChange={(event) => setDepartment(event.target.value)}
+                  className={inputClass}
+                >
+                  {departments.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="location" className={labelClass}>
+                  City / Location
+                </label>
                 <input
-                  type="radio"
-                  name="role"
-                  value="patient"
-                  checked={role === "patient"}
-                  onChange={() => setRole("patient")}
-                  className="accent-nirog-primary"
+                  id="location"
+                  type="text"
+                  required
+                  placeholder="Dhaka"
+                  value={location}
+                  onChange={(event) => setLocation(event.target.value)}
+                  className={inputClass}
                 />
-                Patient
-              </label>
-              <label className="flex items-center gap-2 text-small text-nirog-ink/85">
+              </div>
+
+              <div>
+                <label htmlFor="clinic-affiliation" className={labelClass}>
+                  Hospital / Clinic
+                </label>
                 <input
-                  type="radio"
-                  name="role"
-                  value="operator"
-                  checked={role === "operator"}
-                  onChange={() => setRole("operator")}
-                  className="accent-nirog-primary"
+                  id="clinic-affiliation"
+                  type="text"
+                  required
+                  placeholder="Nirog Medical Center"
+                  value={clinicAffiliation}
+                  onChange={(event) => setClinicAffiliation(event.target.value)}
+                  className={inputClass}
                 />
-                Doctor / Clinic
-              </label>
+              </div>
+
+              <div>
+                <label htmlFor="fee" className={labelClass}>
+                  Consultation fee (৳)
+                </label>
+                <input
+                  id="fee"
+                  type="number"
+                  min="0"
+                  required
+                  placeholder="800"
+                  value={fee}
+                  onChange={(event) => setFee(event.target.value)}
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="qualification" className={labelClass}>
+                  Qualification
+                </label>
+                <input
+                  id="qualification"
+                  type="text"
+                  required
+                  placeholder="MBBS, MS (Cardiology)"
+                  value={qualification}
+                  onChange={(event) => setQualification(event.target.value)}
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="registration-number" className={labelClass}>
+                  BMDC registration number
+                </label>
+                <input
+                  id="registration-number"
+                  type="text"
+                  required
+                  placeholder="BMDC-12345"
+                  value={registrationNumber}
+                  onChange={(event) => setRegistrationNumber(event.target.value)}
+                  className={inputClass}
+                />
+              </div>
             </div>
-          </fieldset>
+          )}
 
           {error && (
             <p className="text-small text-status-cancelled" role="alert">
@@ -266,7 +416,11 @@ function RegisterForm() {
             disabled={isSubmitting || isUploading}
             className="rounded-md bg-nirog-primary px-4 py-3 text-small font-medium text-white transition-colors hover:bg-nirog-forest disabled:opacity-60"
           >
-            {isSubmitting ? "Creating account…" : "Create account"}
+            {isSubmitting
+              ? "Creating account…"
+              : accountType === "operator"
+                ? "Create doctor account"
+                : "Create account"}
           </button>
         </form>
 

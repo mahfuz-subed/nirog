@@ -59,7 +59,14 @@ Public. `200` → `{ "data": { "status": "ok" } }`. Used for smoke checks.
 BetterAuth's own handler (sign-up, sign-in, sign-out, session, Google OAuth).
 Mounted before `express.json()` because it reads the raw body. Contract is
 library-owned; our additions are the user fields `role`, `isVerified`,
-`isSuspended`. Sign-up enforces min 6 chars + upper + lower case.
+`isSuspended`. Sign-up enforces min 6 chars + upper + lower case and accepts
+`role: "patient" | "operator"` (`admin` is never self-registered). When
+`role: "operator"`, the body must also include `department`, `location`,
+`clinicAffiliation`, `fee`, `qualification`, and `registrationNumber` (optional
+`bio`, `profileImage`, `licenseDocumentUrl`); missing/invalid doctor fields are
+rejected with `400` before user creation, and `user.create.after` creates the
+linked `doctors` document with `isVerified: false`. See
+`operations/auth-register-role-forms.md`.
 
 ## 3. Planned endpoints
 
