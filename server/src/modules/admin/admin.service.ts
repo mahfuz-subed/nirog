@@ -90,6 +90,10 @@ export async function setUserSuspended(
     { $set: { isSuspended } },
     { returnDocument: "after" },
   );
+  await doctorCollection.updateOne(
+    { userId: targetId },
+    { $set: { isSuspended } },
+  );
   return updated ? toAdminUserView(updated) : null;
 }
 

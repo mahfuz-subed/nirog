@@ -74,6 +74,7 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/ui-chat-focus.md` — UI-CHAT-FOCUS (composer-first AI Health Assistant).
 - `operations/slot-create-error-toast.md` — SLOT-CREATE-ERROR-TOAST (clear slot creation failure toast).
 - `operations/auth-register-role-forms.md` — AUTH-REGISTER-ROLE-FORMS (Patient/Doctor toggle + doctor profile at signup).
+- `operations/auth-suspension-guard.md` — AUTH-SUSPENSION-GUARD (block suspended accounts on all protected routes).
 
 ## Decision records
 

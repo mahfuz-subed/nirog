@@ -39,7 +39,8 @@ session · `403` Wrong role · `404` Not Found · `409` Conflict (slot/booking/s
 Session cookie is set by BetterAuth at `/api/auth/*`; the browser must send
 credentials. `attachSession` reads it into `res.locals`; `requireRole(...)` guards
 routes. Roles: `patient`, `operator`, `admin`. Operator must be verified to appear
-in public listings. Unauthenticated → `401`; wrong role → `403`.
+in public listings. Unauthenticated → `401`; wrong role or suspended account →
+`403` (`ACCOUNT_SUSPENDED` for any suspended role, enforced in `requireRole`).
 
 ### Pagination
 Query: `page` (default 1), `pageSize` (default 12, max 50).
