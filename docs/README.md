@@ -72,6 +72,7 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/ui-auth-login.md` — UI-AUTH-LOGIN (dark glass login card).
 - `operations/ui-auth-register.md` — UI-AUTH-REGISTER (dark glass registration card).
 - `operations/ui-chat-focus.md` — UI-CHAT-FOCUS (composer-first AI Health Assistant).
+- `operations/slot-create-error-toast.md` — SLOT-CREATE-ERROR-TOAST (clear slot creation failure toast).
 
 ## Decision records
 

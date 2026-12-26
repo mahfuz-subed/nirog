@@ -64,7 +64,9 @@ export default function OperatorSlotsPage() {
       toast.success("Slot created");
       await refresh();
     } catch (caught) {
-      toast.error(caught instanceof Error ? caught.message : "Unable to create slot");
+      toast.error(
+        `Could not create slot: ${caught instanceof Error ? caught.message : "Unable to create slot"}`,
+      );
     }
   };
 
