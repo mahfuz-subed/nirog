@@ -10,7 +10,10 @@ import { operatorAppointmentRoutes } from "./modules/appointment/appointment.ope
 import { adminRoutes } from "./modules/admin/admin.routes.js";
 import { aiRoutes } from "./modules/ai/ai.routes.js";
 import { contactRoutes } from "./modules/contact/contact.routes.js";
-import { departmentRoutes } from "./modules/department/department.routes.js";
+import {
+  departmentRoutes,
+  publicDepartmentRoutes,
+} from "./modules/department/department.routes.js";
 import { doctorRoutes } from "./modules/doctor/doctor.routes.js";
 import { paymentRoutes } from "./modules/payments/payment.routes.js";
 import { paymentCallbackRoutes } from "./modules/payments/payment.callback.routes.js";
@@ -40,6 +43,7 @@ app.use("/api/ai", aiRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/appointments", operatorAppointmentRoutes);
 app.use("/api/appointments", appointmentRoutes);
+app.use("/api/departments", publicDepartmentRoutes);
 app.use("/api/doctors", doctorRoutes);
 app.use("/api/payments", paymentCallbackRoutes);
 app.use("/api/payments", paymentRoutes);

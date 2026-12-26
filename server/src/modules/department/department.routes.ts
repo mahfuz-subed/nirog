@@ -6,9 +6,13 @@ import { attachSession } from "../../middlewares/session.js";
 import { requireRole } from "../../middlewares/require-role.js";
 import {
   createDepartmentHandler,
+  listActiveDepartmentsHandler,
   listDepartmentsHandler,
   updateDepartmentHandler,
 } from "./department.controller.js";
+
+export const publicDepartmentRoutes = Router();
+publicDepartmentRoutes.get("/", listActiveDepartmentsHandler);
 
 export const departmentRoutes = Router();
 

@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { listPublicDepartments, type PublicDepartment } from "@/api/departments";
 import { DepartmentCard } from "@/components/department-card";
 
 const pexelsPhoto = (id: number) =>
@@ -5,52 +9,67 @@ const pexelsPhoto = (id: number) =>
 const unsplashPhoto = (id: string) =>
   `https://images.unsplash.com/${id}?w=900&q=80`;
 
-const departments = [
-  {
-    slug: "cardiology",
-    name: "Cardiology",
-    focus: "Heart rhythm, blood pressure and cardiac care",
+const photos: Record<string, { image: string; imageAlt: string }> = {
+  cardiology: {
     image: pexelsPhoto(8460088),
     imageAlt: "ECG machine and anatomical heart model in a treatment room",
   },
-  {
-    slug: "neurology",
-    name: "Neurology",
-    focus: "Headache, epilepsy, stroke and nerve disorders",
+  neurology: {
     image: pexelsPhoto(7088524),
     imageAlt: "Doctor reviewing a brain scan at a clinical workstation",
   },
-  {
-    slug: "pediatrics",
-    name: "Pediatrics",
-    focus: "Infant, child and adolescent health",
+  pediatrics: {
     image: pexelsPhoto(8460049),
     imageAlt: "Pediatrician checking a young child with a parent present",
   },
-  {
-    slug: "dermatology",
-    name: "Dermatology",
-    focus: "Skin, hair and nail conditions",
+  dermatology: {
     image: pexelsPhoto(7446669),
     imageAlt: "Dermatologist examining a patient's skin",
   },
-  {
-    slug: "orthopedics",
-    name: "Orthopedics",
-    focus: "Bone, joint, fracture and sports injuries",
+  orthopedics: {
     image: unsplashPhoto("photo-1588776814546-1ffcf47267a5"),
     imageAlt: "Doctor reviewing orthopedic X-rays",
   },
-  {
-    slug: "general-medicine",
-    name: "General Medicine",
-    focus: "Fever, common illness and ongoing care",
+  "general-medicine": {
     image: unsplashPhoto("photo-1576091160550-2173dba999ef"),
     imageAlt: "Stethoscope and clinical notes on a consultation desk",
   },
-];
+};
 
 export function DepartmentsSection() {
+  const [departments, setDepartments] = useState<PublicDepartment[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    const load = async () => {
+      try {
+        const data = await listPublicDepartments();
+        if (active) {
+          setDepartments(data);
+          setError("");
+        }
+      } catch (caught) {
+        if (active) {
+          setError(
+            caught instanceof Error
+              ? caught.message
+              : "Unable to load departments",
+          );
+        }
+      } finally {
+        if (active) setIsLoading(false);
+      }
+    };
+
+    void load();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-3 border-b border-nirog-mint pb-6 sm:flex-row sm:items-end sm:justify-between">
@@ -63,23 +82,44 @@ export function DepartmentsSection() {
           </h2>
         </div>
         <p className="max-w-sm text-small text-nirog-ink/70">
-          Verified specialists across six clinical departments, available for
+          Verified specialists across our clinical departments, available for
           in-person or online consultation.
         </p>
       </div>
 
+      <div aria-live="polite">
+        {isLoading && (
+          <p className="mt-8 text-small text-nirog-ink/70">
+            Loading departments…
+          </p>
+        )}
+        {error && (
+          <p className="mt-8 text-small text-status-cancelled" role="alert">
+            {error}
+          </p>
+        )}
+        {!isLoading && !error && departments.length === 0 && (
+          <p className="mt-8 text-small text-nirog-ink/70">
+            No departments are active yet.
+          </p>
+        )}
+      </div>
+
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {departments.map((department, position) => (
-          <DepartmentCard
-            key={department.slug}
-            name={department.name}
-            href={`/doctors?department=${department.slug}`}
-            focus={department.focus}
-            image={department.image}
-            imageAlt={department.imageAlt}
-            index={String(position + 1).padStart(2, "0")}
-          />
-        ))}
+        {departments.map((department, position) => {
+          const photo = photos[department.slug];
+          return (
+            <DepartmentCard
+              key={department._id}
+              name={department.name}
+              href={`/doctors?department=${encodeURIComponent(department.slug)}`}
+              focus={department.description}
+              image={photo?.image}
+              imageAlt={photo?.imageAlt}
+              index={String(position + 1).padStart(2, "0")}
+            />
+          );
+        })}
       </div>
     </section>
   );

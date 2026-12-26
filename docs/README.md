@@ -76,6 +76,7 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/auth-register-role-forms.md` — AUTH-REGISTER-ROLE-FORMS (Patient/Doctor toggle + doctor profile at signup).
 - `operations/auth-suspension-guard.md` — AUTH-SUSPENSION-GUARD (block suspended accounts on all protected routes).
 - `operations/admin-department-validation.md` — ADMIN-DEPARTMENT-VALIDATION-FEEDBACK (field-specific 422 messages).
+- `operations/dept-public-catalog.md` — DEPT-PUBLIC-CATALOG (public departments from MongoDB).
 
 ## Decision records
 

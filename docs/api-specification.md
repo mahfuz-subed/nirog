@@ -53,6 +53,12 @@ Backend status for direct visits to the API origin. Public. `200` →
 `{ "data": { "status": "ok", "service": "nirog-api" } }`. The Nirog web UI
 lives on the separate client deployment.
 
+### `GET /api/departments`
+Public. `200` → `{ "data": [ { "_id", "name", "slug", "description",
+"icon", "isActive", "createdAt", "updatedAt" } ], "meta": { "count": n } }`.
+Only `isActive: true` departments, sorted by `name` ascending. Admin
+create/update/deactivate lives at `/api/admin/departments`.
+
 ### `GET /api/health`
 Public. `200` → `{ "data": { "status": "ok" } }`. Used for smoke checks.
 

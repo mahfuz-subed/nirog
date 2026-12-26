@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { AppError } from "../../middlewares/error.js";
 import {
   createDepartment,
+  listActiveDepartments,
   listDepartments,
   updateDepartment,
   type DepartmentInput,
@@ -24,6 +25,16 @@ function asyncHandler(handler: AsyncHandler) {
 export const listDepartmentsHandler = asyncHandler(
   async (_request: Request, response: Response): Promise<void> => {
     const departments = await listDepartments();
+    response.status(200).json({
+      data: departments,
+      meta: { count: departments.length },
+    });
+  },
+);
+
+export const listActiveDepartmentsHandler = asyncHandler(
+  async (_request: Request, response: Response): Promise<void> => {
+    const departments = await listActiveDepartments();
     response.status(200).json({
       data: departments,
       meta: { count: departments.length },

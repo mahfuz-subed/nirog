@@ -41,6 +41,13 @@ export async function listDepartments(): Promise<DepartmentDocument[]> {
   return departmentCollection.find({}).sort({ name: 1 }).toArray();
 }
 
+export async function listActiveDepartments(): Promise<DepartmentDocument[]> {
+  return departmentCollection
+    .find({ isActive: true })
+    .sort({ name: 1 })
+    .toArray();
+}
+
 export async function createDepartment(
   input: DepartmentInput,
 ): Promise<DepartmentDocument> {
