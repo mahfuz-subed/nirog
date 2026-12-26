@@ -82,7 +82,15 @@ export function Navbar() {
   const listPath =
     role === "operator"
       ? "/dashboard/operator/patients"
-      : "/dashboard/patient/appointments";
+      : role === "admin"
+        ? "/dashboard/admin/bookings"
+        : "/dashboard/patient/appointments";
+  const listLabel =
+    role === "operator"
+      ? "Schedule Queue"
+      : role === "admin"
+        ? "All Bookings"
+        : "My Appointments";
 
   const secondaryButtonClass = isLightHeader
     ? "text-white/90 hover:bg-white/12 hover:text-white"
@@ -234,7 +242,7 @@ export function Navbar() {
                       href={listPath}
                       className="block rounded-md px-3 py-2 text-small text-nirog-ink hover:bg-nirog-mint"
                     >
-                      {role === "operator" ? "Schedule Queue" : "My Appointments"}
+                      {listLabel}
                     </Link>
                   </li>
                   <li>
@@ -318,7 +326,7 @@ export function Navbar() {
                     </li>
                     <li>
                       <Link href={listPath} className="text-small text-nirog-ink">
-                        {role === "operator" ? "Schedule Queue" : "My Appointments"}
+                        {listLabel}
                       </Link>
                     </li>
                     <li>

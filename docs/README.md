@@ -81,6 +81,7 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/ui-global-transparent-theme.md` — UI-GLOBAL-TRANSPARENT-THEME (site-wide light green wash + transparent surfaces + footer visibility).
 - `operations/ui-hero-search-arrival.md` — UI-HERO-SEARCH-ARRIVAL (search bar settles into place on hero load).
 - `operations/dept-seed-and-home-cap.md` — DEPT-SEED-AND-HOME-CAP (seed 6 base departments, cap home to 6).
+- `operations/navbar-admin-dropdown-link.md` — NAVBAR-ADMIN-DROPDOWN-LINK (role-correct second dropdown link).
 
 ## Decision records
 
