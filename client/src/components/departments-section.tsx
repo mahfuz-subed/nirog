@@ -48,7 +48,7 @@ export function DepartmentsSection() {
       try {
         const data = await listPublicDepartments();
         if (active) {
-          setDepartments(data);
+          setDepartments(data.slice(0, 6));
           setError("");
         }
       } catch (caught) {

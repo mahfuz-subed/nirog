@@ -10,6 +10,10 @@ import {
   slotCollection,
   type SlotDocument,
 } from "../modules/slot/slot.model.js";
+import {
+  departmentCollection,
+  ensureDepartmentIndexes,
+} from "../modules/department/department.model.js";
 import { connectToDatabase } from "./mongo.js";
 
 const database = await connectToDatabase();
@@ -142,6 +146,61 @@ const doctorUserId = await createAccount(
 await createAccount("Nirog Patient", "patient@nirog.com", "Patient@123", "patient");
 
 await ensureDoctorIndexes();
+await ensureDepartmentIndexes();
+
+const baseDepartments = [
+  {
+    name: "Cardiology",
+    slug: "cardiology",
+    description: "Heart rhythm, blood pressure and cardiac care",
+    icon: "heart-pulse",
+  },
+  {
+    name: "Neurology",
+    slug: "neurology",
+    description: "Headache, epilepsy, stroke and nerve disorders",
+    icon: "brain",
+  },
+  {
+    name: "Pediatrics",
+    slug: "pediatrics",
+    description: "Infant, child and adolescent health",
+    icon: "baby",
+  },
+  {
+    name: "Dermatology",
+    slug: "dermatology",
+    description: "Skin, hair and nail conditions",
+    icon: "sparkles",
+  },
+  {
+    name: "Orthopedics",
+    slug: "orthopedics",
+    description: "Bone, joint, fracture and sports injuries",
+    icon: "bone",
+  },
+  {
+    name: "General Medicine",
+    slug: "general-medicine",
+    description: "Fever, common illness and ongoing care",
+    icon: "stethoscope",
+  },
+];
+
+for (const department of baseDepartments) {
+  await departmentCollection.updateOne(
+    { slug: department.slug },
+    {
+      $setOnInsert: {
+        ...department,
+        isActive: true,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+    },
+    { upsert: true },
+  );
+}
 
 const seedIds = Array.from({ length: DOCTOR_COUNT }, (_, index) =>
   doctorId(index + 1),
@@ -205,7 +264,7 @@ await slotCollection.insertMany(slots);
 
 const indexNames = (await doctorCollection.indexes()).map((entry) => entry.name);
 process.stdout.write(
-  `Seeded 3 accounts, ${doctors.length} doctors and ${slots.length} slots ` +
+  `Seeded 3 accounts, ${baseDepartments.length} base departments, ${doctors.length} doctors and ${slots.length} slots ` +
     `(admin user: ${adminId}).\nDoctor indexes: ${indexNames.join(", ")}\n`,
 );
 
