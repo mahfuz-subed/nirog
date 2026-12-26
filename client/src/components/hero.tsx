@@ -36,6 +36,18 @@ export function Hero() {
         transition: { duration: 0.6, ease: "easeOut" as const },
       };
 
+  const searchEntrance = reducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 36, scale: 0.96 },
+        animate: { opacity: 1, y: 0, scale: 1 },
+        transition: {
+          duration: 0.7,
+          delay: 0.18,
+          ease: [0.22, 1, 0.36, 1] as const,
+        },
+      };
+
   return (
     <section className="relative isolate flex min-h-screen items-center overflow-hidden">
       <div className="absolute inset-0 -z-10">
@@ -67,7 +79,7 @@ export function Hero() {
         </motion.p>
 
         <motion.form
-          {...entrance}
+          {...searchEntrance}
           onSubmit={handleSubmit}
           className="mt-9 grid gap-3 rounded-lg border border-white/70 bg-white/70 p-3 text-left shadow-lg backdrop-blur-md sm:grid-cols-[1fr_1fr_auto]"
         >

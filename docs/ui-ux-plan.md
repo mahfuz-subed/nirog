@@ -129,8 +129,10 @@ readable at a glance. Feedback/rating stars may use the Pending amber.
   `rounded-md` white CTA with a lucide icon (`UI-DEPARTMENT-CTA`, 2026-12-25).
 - Sections use consistent vertical rhythm (`py-12` / `py-16`).
 - Icons: `lucide-react`. Motion: `motion` (Framer Motion), pinned 14.14.0 — one
-  orchestrated hero moment plus action-driven reveals; no fade-and-slide on
-  every section, and reduced motion is respected.
+  orchestrated hero moment (headline fade-up, then the search bar slides up and
+  settles into place with a gentle scale — `UI-HERO-SEARCH-ARRIVAL`) plus
+  action-driven reveals; no fade-and-slide on every section, and reduced motion
+  is respected.
 
 ## 4. Wireframes (ASCII)
 

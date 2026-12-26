@@ -79,6 +79,7 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/admin-department-validation.md` — ADMIN-DEPARTMENT-VALIDATION-FEEDBACK (field-specific 422 messages).
 - `operations/dept-public-catalog.md` — DEPT-PUBLIC-CATALOG (public departments from MongoDB).
 - `operations/ui-global-transparent-theme.md` — UI-GLOBAL-TRANSPARENT-THEME (site-wide light green wash + transparent surfaces + footer visibility).
+- `operations/ui-hero-search-arrival.md` — UI-HERO-SEARCH-ARRIVAL (search bar settles into place on hero load).
 
 ## Decision records
 
