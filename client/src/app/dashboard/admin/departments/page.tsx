@@ -302,6 +302,10 @@ export default function AdminDepartmentsPage() {
               Create department
             </Button>
           </div>
+          <p className="text-caption text-nirog-ink/60">
+            Slug: letters, numbers and hyphens only (e.g. radiology). Icon: a
+            Lucide icon name (e.g. scan-line).
+          </p>
         </CardContent>
       </Card>
 
