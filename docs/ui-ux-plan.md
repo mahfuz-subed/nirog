@@ -17,7 +17,7 @@
 | `/doctors/[id]` | Specialist detail: profile, licence, fee, slots, Book button | FR-14, FR-24 |
 | `/departments` | Clinics & Departments catalog | FR-12, FR-32 |
 | `/#how-it-works` | Navbar link to the home section (no separate page — owner decision 2026-12-20) | FR-08, FR-13 |
-| `/ai-assistant` | AI chat interface + disclaimer | FR-39…FR-41 |
+| `/ai-assistant` | Composer-first AI chat interface + quiet disclaimer on the fixed Nirog ambient surface (`UI-CHAT-FOCUS`) | FR-39…FR-41 |
 | `/about` | Vision, mission, advisory team, partners, standards | FR-15 |
 | `/contact` | Contact form, hotlines, emergency number, map, ticket submit | FR-16 |
 

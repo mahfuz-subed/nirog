@@ -1,28 +1,26 @@
-# UI-AUTH-SURFACE — Fixed Nirog ambient surface + transparent navbar wiring
+# UI-AUTH-SURFACE — Fixed light Nirog ambient surface
 
-> **Status: Approved 2026-12-25 (owner, "do all together").**
+> **Status: Approved 2026-12-25; revised to light theme 2026-12-26 (owner).**
 > Governing rules: `../../AGENTS.md`. No new dependency, no server change.
 
 ## Scope
 
-- New `client/src/components/ambient-surface.tsx` — reusable fixed background
-  for dark-surface pages.
-- `client/src/components/navbar.tsx` — extend the existing transparent-header
-  mode to `/login`, `/register`, and `/ai-assistant` so no light strip appears
-  above the ambient surface.
+- `client/src/components/ambient-surface.tsx` — reusable fixed background for
+  auth and AI chat pages.
+- `client/src/components/navbar.tsx` — keeps the normal light-page navbar on
+  those routes (dark ink links, emerald Register, light frost on scroll).
 
 ## Visual rules
 
 - `AmbientSurface`: `fixed inset-0 -z-10` inside a `relative isolate` page
-  wrapper, base `bg-nirog-dark`, with two soft radial light blooms using
-  `bg-nirog-primary/25` and `bg-nirog-lime/15` plus large `blur-*`. No external
-  image, no new gradient library, no motion.
-- Navbar on those three routes becomes `fixed`, transparent with white text at
-  the top, and switches to `bg-nirog-dark/75 backdrop-blur-md` with white text
-  after scrolling 40px. Home and light pages keep their existing behavior.
+  wrapper. Base is the owner-approved light `--color-nirog-bg` (`#F5FAF6`)
+  with two soft green blooms (`bg-nirog-primary/10` and `bg-nirog-lime/20`,
+  large `blur-*`). No dark background, no external image, no motion.
+- A dark-glass variant was tried and reverted on 2026-12-26 because it changed
+  the whole website's theme. Forms sit transparently on this light wash instead.
 
 ## Smoke checks
 
-1. No light strip above the ambient background on `/login`, `/register`,
-   `/ai-assistant`; navbar links remain legible at top and after scroll.
-2. Home and light pages still use the previous navbar contrast rules.
+1. `/login`, `/register`, `/ai-assistant` show the light green wash with the
+   standard light navbar and no dark strip or dark card.
+2. Home, `/doctors`, and dashboards are visually unchanged.

@@ -52,7 +52,8 @@ export function Navbar() {
     getServerIsNearTop,
   );
   const isHome = pathname === "/";
-  const isOverHero = isHome && isNearTop;
+  const isOverlayRoute = isHome;
+  const isLightHeader = isHome && isNearTop;
 
   const visibleLinks =
     role === "operator" || role === "admin"
@@ -82,44 +83,44 @@ export function Navbar() {
       ? "/dashboard/operator/patients"
       : "/dashboard/patient/appointments";
 
-  const secondaryButtonClass = isOverHero
+  const secondaryButtonClass = isLightHeader
     ? "text-white/90 hover:bg-white/12 hover:text-white"
     : "text-nirog-ink/80 hover:bg-nirog-mint/70 hover:text-nirog-primary";
-  const primaryButtonClass = isOverHero
+  const primaryButtonClass = isLightHeader
     ? "bg-white text-nirog-ink hover:bg-white/90"
     : "bg-nirog-primary text-white hover:bg-nirog-forest";
 
   const linkClass = (href: string) =>
     `rounded-md px-3 py-1.5 text-small transition-colors ${
       pathname === href
-        ? isOverHero
+        ? isLightHeader
           ? "bg-white/15 font-medium text-white"
           : "bg-nirog-mint/70 font-medium text-nirog-primary"
-        : isOverHero
+        : isLightHeader
           ? "text-white/85 hover:bg-white/12 hover:text-white"
           : "text-nirog-ink/80 hover:bg-nirog-mint/70 hover:text-nirog-primary"
     }`;
 
+  const headerSurfaceClass = isLightHeader
+    ? "border-transparent bg-transparent text-white"
+    : "border-nirog-mint/60 bg-nirog-bg/80 text-nirog-ink backdrop-blur-md";
+
   return (
     <header
       className={`top-0 z-50 border-b transition-colors ${
-        isHome ? "fixed inset-x-0" : "sticky"
-      } ${
-        isOverHero
-          ? "border-transparent bg-transparent text-white"
-          : "border-nirog-mint/60 bg-nirog-bg/80 text-nirog-ink backdrop-blur-md"
-      }`}
+        isOverlayRoute ? "fixed inset-x-0" : "sticky"
+      } ${headerSurfaceClass}`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className={`flex items-center gap-2 font-display text-xl font-bold tracking-tight ${
-            isOverHero ? "text-white" : "text-nirog-primary"
+            isLightHeader ? "text-white" : "text-nirog-primary"
           }`}
         >
           <span
             className={`flex size-8 items-center justify-center rounded-lg ${
-              isOverHero ? "bg-white text-nirog-primary" : "bg-nirog-primary text-white"
+              isLightHeader ? "bg-white text-nirog-primary" : "bg-nirog-primary text-white"
             }`}
           >
             <HeartPulse className="size-5" aria-hidden="true" />
@@ -187,7 +188,7 @@ export function Navbar() {
             <details className="relative">
               <summary
                 className={`flex cursor-pointer list-none items-center gap-2 rounded-md px-3 py-1.5 transition-colors ${
-                  isOverHero
+                  isLightHeader
                     ? "text-white hover:bg-white/12"
                     : "text-nirog-ink hover:bg-nirog-mint/70"
                 }`}
@@ -204,7 +205,7 @@ export function Navbar() {
                 ) : (
                   <span
                     className={`flex size-8 items-center justify-center rounded-full text-small font-semibold ${
-                      isOverHero
+                      isLightHeader
                         ? "bg-white text-nirog-primary"
                         : "bg-nirog-primary text-white"
                     }`}
@@ -274,7 +275,7 @@ export function Navbar() {
         <details className="md:hidden">
           <summary
             className={`cursor-pointer list-none rounded-md px-3 py-2 text-small font-medium transition-colors ${
-              isOverHero
+              isLightHeader
                 ? "text-white hover:bg-white/12"
                 : "text-nirog-ink hover:bg-nirog-mint/70"
             }`}

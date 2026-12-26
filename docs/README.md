@@ -68,6 +68,10 @@ Per-operation specs are created one at a time as each operation is approved:
 - `operations/ui-featured-three-cards.md` — UI-FEATURED-THREE-CARDS (three featured specialists per row).
 - `operations/ui-department-cta.md` — UI-DEPARTMENT-CTA (shared white CTA on department cards).
 - `operations/ui-hero-full-screen.md` — UI-HERO-FULL-SCREEN (hero photo fills the viewport).
+- `operations/ui-auth-surface.md` — UI-AUTH-SURFACE (fixed Nirog ambient surface + navbar wiring).
+- `operations/ui-auth-login.md` — UI-AUTH-LOGIN (dark glass login card).
+- `operations/ui-auth-register.md` — UI-AUTH-REGISTER (dark glass registration card).
+- `operations/ui-chat-focus.md` — UI-CHAT-FOCUS (composer-first AI Health Assistant).
 
 ## Decision records
 

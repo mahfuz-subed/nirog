@@ -1,6 +1,6 @@
-# UI-CHAT-FOCUS — Composer-first AI Health Assistant
+# UI-CHAT-FOCUS — Composer-first AI Health Assistant (light theme)
 
-> **Status: Approved 2026-12-25 (owner, "do all together").**
+> **Status: Approved 2026-12-25; revised to transparent/light 2026-12-26.**
 > Governing rules: `../../AGENTS.md`. No new dependency, no server change.
 
 ## Scope
@@ -11,20 +11,18 @@ medical disclaimer are unchanged.
 
 ## Visual rules
 
-- Full-viewport `relative isolate` main with `AmbientSurface` and the
-  transparent navbar from `UI-AUTH-SURFACE`.
+- Full-viewport `relative isolate` main with the light `AmbientSurface` and the
+  standard light navbar.
 - **Empty state:** one centered greeting, a short hint, and a single wide
-  translucent composer (`rounded-2xl border border-white/15 bg-white/10
-  backdrop-blur-lg`) with a dark circular send button (`ArrowUp`). Most of the
-  screen stays empty so sending a message is the obvious action.
+  transparent composer (`rounded-2xl border border-white/70 bg-white/40
+  backdrop-blur-md`) with an emerald circular send button (`ArrowUp`). Most of
+  the screen stays empty so sending a message is the obvious action.
 - The medical safety notice remains visible but quiet as a small caption under
   the composer (required by FR-41); the top banner, long introductory copy,
   and character counter are removed.
-- **Conversation state:** messages scroll above a sticky bottom composer.
-  User messages are right-aligned translucent bubbles; assistant messages are
-  left-aligned dark glass bubbles with the department badge, specialist links,
-  and per-message disclaimer. Focus stays on the send box.
-- Patient-only guard keeps its message and links, restyled for the dark surface.
+- **Conversation state:** messages scroll above a sticky bottom composer. User
+  and assistant messages are translucent light bubbles with dark ink; focus
+  stays on the send box. Patient-only guard is restyled to match.
 
 ## Smoke checks
 
